@@ -68,43 +68,52 @@ a{color:var(--acc);font-weight:600}.flag{margin:8px 0;padding:10px 12px;border-r
 .mark{width:36px;height:36px;border-radius:11px;background:#fff;color:#0f1c2b;display:grid;place-items:center;font-weight:800;font-size:.8rem;letter-spacing:.02em}
 .bname{font-weight:700;letter-spacing:-.01em;font-size:1.02rem}
 .credit{text-align:center;padding-top:8px}
+
+.in{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg);color:var(--fg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button,.back{border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:99px;cursor:pointer}
+.chips button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:inherit;cursor:pointer;box-shadow:var(--sh)}
+.item b{display:block;font-size:1.02rem}.item span.s{display:block;color:var(--mut);font-size:.85rem;margin-top:2px}
+.tag{font-size:.75rem;font-weight:700;white-space:nowrap;color:var(--acc)}.tag.importer{color:var(--impfg)}
+table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line);font-size:.88rem;text-align:left}
+.cmp th.r{color:var(--mut);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;width:84px}
+.rank{list-style:none;padding:0;margin:8px 0}.rank li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank .n{font-weight:700;color:var(--mut);width:24px}.rank .v{margin-left:auto;font-weight:700;white-space:nowrap;color:var(--acc)}
+.sel2{display:grid;gap:8px;margin-bottom:12px}.sel2 select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--card);color:var(--fg)}
 </style></head><body><main>
 <section class="hero">
   <div class="brandbar"><span class="mark">MR</span><span class="bname">Mark Robbins</span></div>
   <div class="eyebrow">New cars · Ireland and United Kingdom</div>
   <h1>Car Brand Guide</h1>
   <p>See who runs each brand in your country, plus the warranty, mileage limits and benefits that come with it.</p>
-  <div class="seg" id="seg"></div>
-  <select id="brand" aria-label="Choose a manufacturer"></select>
+  <div class="seg" id="seg" style="margin-bottom:0"></div>
 </section>
-<div id="out" hidden>
-  <div class="card"><h2 id="bn"></h2><span id="bb" class="badge"></span>
-    <p id="bw" style="margin:8px 0 0"></p><p id="bnote" class="mut" style="margin:6px 0 0"></p></div>
-  <div class="card"><h2>Warranty and mileage limits</h2><ul id="wty"></ul>
-    <h2 style="margin-top:12px">Other benefits</h2><ul id="perk"></ul>
-    <div class="mut" id="wsrc"></div></div>
+<div class="tabs" id="tabs" style="margin-top:14px"></div>
+<div id="v-brands">
+  <div class="card"><input class="in" id="q" type="search" placeholder="Search brands…" aria-label="Search brands"><div class="chips" id="chips"></div></div>
+  <div id="list"></div>
+  <div id="detail" hidden>
+    <button class="back" id="back">← All brands</button>
+    <div class="card"><h2 id="bn"></h2><span id="bb" class="badge"></span>
+      <p id="bw" style="margin:8px 0 0"></p><p id="bnote" class="mut" style="margin:6px 0 0"></p><div class="chips" id="links"></div></div>
+    <div class="card"><h2>Warranty and mileage limits</h2><ul id="wty"></ul>
+      <h2 style="margin-top:12px">Other benefits</h2><ul id="perk"></ul><div class="mut" id="wsrc"></div></div>
+  </div>
 </div>
+<div id="v-support" hidden><div class="card"><h2>Government support and tax</h2><div class="chips" id="sch"></div></div><div id="sl"></div></div>
+<div id="v-compare" hidden><div class="card"><h2>Compare brands</h2><div class="sel2" id="cps"></div><div style="overflow-x:auto" id="ctab"></div></div></div>
+<div id="v-rank" hidden><div class="card"><h2>Rank by warranty</h2><div class="tabs" id="rk"></div><ol class="rank" id="rl"></ol></div></div>
 <p class="mut" id="foot"></p>
 <p class="mut credit">© 2026 Mark Robbins</p>
 </main>
 <script>
-let SEED=[];
 const NF='Not found in my research. Ask a dealer or check the brand site.';
-let D=SEED.slice(),cur=null,C='ie';
+let D=[],C='ie',V='brands',F='all',Q='',SEL=null,RK='sy',CP=['','',''];
 try{C=localStorage.getItem('cc')==='uk'?'uk':'ie'}catch(e){}
 const $=id=>document.getElementById(id);
-const sel=$('brand'),out=$('out');
 const CN={ie:'Ireland',uk:'United Kingdom'};
-const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric'});
-function fill(id,arr){const u=$(id);u.replaceChildren();arr.forEach(x=>{const li=document.createElement('li');li.textContent=x;u.append(li)})}
-function seg(){const s=$('seg');s.replaceChildren();
- ['ie','uk'].forEach(k=>{const b=document.createElement('button');b.textContent=k==='ie'?'Ireland':'United Kingdom';if(k===C)b.className='on';
-  b.onclick=()=>{C=k;try{localStorage.setItem('cc',k)}catch(e){}seg();popBrands()};s.append(b)})}
-function popBrands(){const keep=cur?cur.n:'';sel.replaceChildren();sel.append(new Option('Choose a manufacturer\u2026',''));
- const L=D.filter(b=>b[C]);L.forEach((b,i)=>sel.append(new Option(b.n,i)));
- const i=keep?L.findIndex(b=>b.n===keep):-1;
- if(i>=0){sel.value=i;cur=L[i];render()}else{cur=null;out.hidden=true}
- $('foot').textContent=(C==='uk'?'Mileage limits in the UK are in miles. ':'Irish limits are usually in km (1 mile is about 1.6 km). ')+'Warranty terms vary by model, so check the brand\u2019s '+CN[C]+' site for your car. "Older source" marks figures I couldn\u2019t re-confirm recently.'}
+const fmt=s=>/^\d{4}-\d\d-\d\d$/.test(s)?new Date(s+'T12:00:00').toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric'}):s;
 function parseCSV(t){t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],f='',q=false;
  for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
@@ -122,22 +131,73 @@ function toDocs(rows){const h=rows[0].map(x=>x.trim().toLowerCase());const ix=n=
   const f=iF>=0?(r[iF]||'').trim():'';
   const sfx=f&&f.toLowerCase()!=='researched'&&f.toLowerCase()!=='sources differ'&&!/differ|disagree/i.test(d)?' ('+f.toLowerCase()+')':'';
   if(s==='run by'){x.r=/^imp/i.test(d)?'importer':'direct';x.rc=f}
-  else if(s==='operator')x.w=d;else if(s==='note')x.note=d;
+  else if(s==='website'||s==='offers'){if(/^https:\/\//.test(d))x[s==='offers'?'off':'web']={u:d,c:f}}else if(s==='operator')x.w=d;else if(s==='note')x.note=d;
   else if(s==='warranty')x.wty.push(d+sfx);else if(s==='benefit')x.perks.push(d+sfx);
   const src=iR>=0?(r[iR]||'').trim():'';if(src&&!x.srcs.includes(src))x.srcs.push(src);
   const t=iT>=0?(r[iT]||'').trim():'';if(t&&(!x.checked||t>x.checked))x.checked=t});
  return Object.values(M).sort((a,b)=>a.n.localeCompare(b.n))}
-function loadData(){sel.disabled=true;sel.replaceChildren(new Option('Loading\u2026',''));
- fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{D=toDocs(parseCSV(t));if(!D.length)throw 0;sel.disabled=false;popBrands()})
- .catch(()=>{sel.replaceChildren(new Option('Could not load the data',''));$('foot').textContent='The data file (data.csv) could not be loaded. Check your connection and reload.'})}
 
-function render(){const x=cur[C];out.hidden=false;
- $('bn').textContent=cur.n;const bb=$('bb');bb.className='badge '+x.r;bb.textContent=(x.r==='direct'?'Run directly by the manufacturer':'Run by an import agent')+(x.rc==='Not verified'?' (not verified)':'');
- $('bw').textContent=x.w;$('bnote').textContent=x.note;
- fill('wty',x.wty&&x.wty.length?x.wty:[NF]);fill('perk',x.perks&&x.perks.length?x.perks:['None found in my research.']);
- $('wsrc').textContent=(x.checked?'Researched '+(/^\d{4}-\d\d-\d\d$/.test(x.checked)?fmt(x.checked):x.checked)+'. ':'')+(x.srcs&&x.srcs.length?'Sources: '+x.srcs.join('; ')+'.':'')}
-sel.onchange=()=>{const L=D.filter(b=>b[C]);if(sel.value===''){cur=null;out.hidden=true;return}cur=L[+sel.value];render()};
-seg();loadData();
+const SKIP=/^((ev( and phev)?|hybrid|high-voltage|phev|e vitara)\s+)?battery|^(anti-|corrosion|paint|body)|perforation|body (protection|corrosion)|^plug-in hybrids?:/i;
+const num=t=>[...t.matchAll(/(\d+)[\s-]*years?/gi)].map(m=>+m[1]);
+function derive(x){const w=x.wty||[],core=w.filter(t=>!SKIP.test(t));
+ x.std=core[0]||'';x.sy=x.std?(num(x.std)[0]||0):0;
+ x.my=Math.max(0,...core.flatMap(num),...(x.perks||[]).filter(t=>/up to \d+ years/i.test(t)&&!/battery/i.test(t)).flatMap(num));x.bt=w.filter(t=>/battery/i.test(t));x.by=Math.max(0,...x.bt.flatMap(num));
+ x.other=core.slice(1);x.ext=[...x.other,x.std,...(x.perks||[])].some(t=>/service|relax|up to \d+|extend|we care|renew/i.test(t))}
+const L=()=>D.filter(b=>b[C]);
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e}
+function fill(id,arr){const u=$(id);u.replaceChildren();arr.forEach(x=>u.append(el('li','',x)))}
+function btnRow(id,items,cur,fn){const r=$(id);r.replaceChildren();items.forEach(([k,l])=>{const b=el('button','',l);if(k===cur)b.className='on';b.onclick=()=>fn(k);r.append(b)})}
+function seg(){const s=$('seg');s.replaceChildren();['ie','uk'].forEach(k=>{const b=el('button',k===C?'on':'',k==='ie'?'Ireland':'United Kingdom');
+ b.onclick=()=>{C=k;try{localStorage.setItem('cc',k)}catch(e){}SEL=null;render()};s.append(b)})}
+const FL=[['all','All'],['direct','Direct'],['importer','Importers'],['ext','Extended cover'],['bat','EV battery cover']];
+function pass(b){const x=b[C];return F==='direct'||F==='importer'?x.r===F:F==='ext'?x.ext:F==='bat'?x.by>0:true}
+function rBrands(){const d=SEL&&L().find(b=>b.n===SEL);
+ $('list').hidden=!!d;$('detail').hidden=!d;$('q').parentElement.hidden=!!d;
+ if(d){const x=d[C];$('bn').textContent=d.n;const bb=$('bb');bb.className='badge '+x.r;
+  bb.textContent=(x.r==='direct'?'Run directly by the manufacturer':'Run by an import agent')+(x.rc==='Not verified'?' (not verified)':'');
+  $('bw').textContent=x.w;$('bnote').textContent=x.note;const lk=$('links');lk.replaceChildren();[['web','Official website'],['off','Latest offers and finance']].forEach(([k,l])=>{const v=x[k];if(!v)return;const a=el('a','back',l+(v.c==='Not verified'?' (link not checked)':''));a.href=v.u;a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';lk.append(a)});fill('wty',x.wty.length?x.wty:[NF]);fill('perk',x.perks.length?x.perks:['None found in my research.']);
+  $('wsrc').textContent=(x.checked?'Researched '+fmt(x.checked)+'. ':'')+(x.srcs.length?'Sources: '+x.srcs.join('; ')+'.':'');return}
+ btnRow('chips',FL,F,k=>{F=k;rBrands()});
+ const q=Q.trim().toLowerCase(),l=$('list');l.replaceChildren();
+ const rows=L().filter(b=>pass(b)&&b.n.toLowerCase().includes(q));
+ if(!rows.length)l.append(el('p','mut','No brands match.'));
+ rows.forEach(b=>{const x=b[C],i=el('button','item');const t=el('div');t.append(el('b','',b.n),el('span','s',x.std||'Warranty not found'));
+  i.append(t,el('span','tag '+x.r,x.r==='direct'?'Direct':'Importer'));i.onclick=()=>{SEL=b.n;rBrands();scrollTo(0,0)};l.append(i)})}
+function rCompare(){const box=$('cps');box.replaceChildren();
+ CP.forEach((v,i)=>{const s=el('select');s.append(new Option(i?'Add another brand (optional)':'Choose a brand',''));
+  L().forEach(b=>s.append(new Option(b.n,b.n)));s.value=v;s.onchange=()=>{CP[i]=s.value;rCompare()};box.append(s)});
+ const cols=CP.map(n=>L().find(b=>b.n===n)).filter(Boolean),t=$('ctab');t.replaceChildren();
+ if(cols.length<2){t.append(el('p','mut','Pick at least two brands to compare.'));return}
+ const tb=el('table','cmp'),hr=el('tr');hr.append(el('th'));cols.forEach(b=>hr.append(el('th','',b.n)));tb.append(hr);
+ const rows=[['Run by',x=>[(x.r==='direct'?'Direct':'Importer')+(x.rc==='Not verified'?' (not verified)':'')]],['Operator',x=>[x.w]],
+  ['Standard',x=>[x.std||'Not found']],['Other cover',x=>x.other.length?x.other:['None found']],['EV battery',x=>x.bt.length?x.bt:['None found']],['Benefits',x=>x.perks.length?x.perks:['None found']]];
+ rows.forEach(([lab,f])=>{const r=el('tr');r.append(el('th','r',lab));cols.forEach(b=>{const td=el('td');f(b[C]).forEach((s,i)=>{if(i)td.append(el('br'),el('br'));td.append(s)});r.append(td)});tb.append(r)});t.append(tb)}
+const RKL=[['sy','Standard cover'],['my','Longest possible'],['by','EV battery']];
+function rRank(){btnRow('rk',RKL,RK,k=>{RK=k;rRank()});const o=$('rl');o.replaceChildren();
+ L().filter(b=>b[C][RK]>0).sort((a,b)=>b[C][RK]-a[C][RK]||a.n.localeCompare(b.n)).forEach((b,i)=>{const x=b[C];
+  const li=el('li'),d=el('div');d.append(el('b','',b.n));d.append(el('div','mut',RK==='by'?x.bt[0]:x.std));
+  li.append(el('span','n',String(i+1)),d,el('span','v',x[RK]+' years'));o.append(li)});
+ if(!o.children.length)o.append(el('li','mut','No data for this country yet.'))}
+let SC=[],PT='all';
+const PL=[['all','All'],['Electric','Electric'],['Plug-in hybrid','Plug-in hybrid'],['Hybrid','Hybrid'],['Petrol and diesel','Petrol and diesel']];
+function parseSchemes(rows){const h=rows[0].map(x=>x.trim().toLowerCase()),i=n=>h.indexOf(n);
+ return rows.slice(1).map(r=>({c:(r[i('country')]||'').trim(),p:(r[i('powertrain')]||'').trim(),s:(r[i('scheme')]||'').trim(),d:(r[i('detail')]||'').trim(),f:(r[i('confidence')]||'').trim(),src:(r[i('source')]||'').trim(),t:(r[i('last checked')]||'').trim()})).filter(x=>x.c&&x.d)}
+function rSupport(){btnRow('sch',PL,PT,k=>{PT=k;rSupport()});const l=$('sl');l.replaceChildren();
+ const cn=C==='uk'?'UK':'Ireland',rows=SC.filter(x=>x.c.toLowerCase()===cn.toLowerCase()&&(PT==='all'||x.p===PT));
+ if(!rows.length)l.append(el('p','mut','Nothing listed for this selection yet.'));
+ rows.forEach(x=>{const c=el('div','card');c.append(el('h2','',x.p),el('b','',x.s),el('p','',x.d));
+  c.append(el('div','mut',(x.f&&x.f!=='Researched'?x.f+'. ':'')+(x.src?x.src+'. ':'')+(x.t?'Checked '+fmt(x.t)+'.':'')));l.append(c)});
+ l.append(el('p','mut','Schemes and tax rules change often, so check the government website before you buy.'))}
+function render(){seg();
+ btnRow('tabs',[['brands','Brands'],['compare','Compare'],['rank','Ranking'],['support','Support']],V,k=>{V=k;render()});
+ ['brands','compare','rank','support'].forEach(v=>$('v-'+v).hidden=V!==v);
+ ({brands:rBrands,compare:rCompare,rank:rRank,support:rSupport})[V]();
+ $('foot').textContent=(C==='uk'?'Mileage limits in the UK are in miles. ':'Irish limits are usually in km (1 mile is about 1.6 km). ')+'Years are read from the warranty text, so check the brand\u2019s '+CN[C]+' site for your car.'}
+$('q').oninput=e=>{Q=e.target.value;rBrands()};
+$('back').onclick=()=>{SEL=null;rBrands()};
+$('tabs').replaceChildren(el('span','mut','Loading\u2026'));
+fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+ D=toDocs(parseCSV(t));if(!D.length)throw 0;D.forEach(b=>['ie','uk'].forEach(k=>b[k]&&derive(b[k])));render();fetch('schemes.csv',{cache:'no-cache'}).then(r=>r.text()).then(t=>{SC=parseSchemes(parseCSV(t));if(V==='support')rSupport()}).catch(()=>{})})
+ .catch(()=>{$('foot').textContent='The data file (data.csv) could not be loaded. Check your connection and reload.'});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-
 </script></body></html>
