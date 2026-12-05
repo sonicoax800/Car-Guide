@@ -81,6 +81,7 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
 .rank{list-style:none;padding:0;margin:8px 0}.rank li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .rank .n{font-weight:700;color:var(--mut);width:24px}.rank .v{margin-left:auto;font-weight:700;white-space:nowrap;color:var(--acc)}
 .sel2{display:grid;gap:8px;margin-bottom:12px}.sel2 select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--card);color:var(--fg)}
+#tabs{overflow-x:auto}#tabs button{padding:9px 4px;font-size:.82rem;white-space:nowrap;min-width:0}
 </style></head><body><main>
 <section class="hero">
   <div class="brandbar"><span class="mark"><svg viewBox="40 60 432 400" width="32" height="30" aria-hidden="true"><path fill="#0b2239" fill-rule="evenodd" d="M166.7 440.3A204.8 204.8 0 1 1 345.3 440.3Z M256 111.6A144.4 144.4 0 1 0 256 400.4A144.4 144.4 0 1 0 256 111.6Z"/>
@@ -106,6 +107,7 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
   </div>
 </div>
 <div id="v-support" hidden><div class="card"><h2>Government support and tax</h2><div class="chips" id="sch"></div></div><div id="sl"></div></div>
+<div id="v-value" hidden><div class="card"><h2>Rough trade-in value</h2><div class="sel2" id="vform"></div></div><div id="vres"></div></div>
 <div id="v-compare" hidden><div class="card"><h2>Compare brands</h2><div class="sel2" id="cps"></div><div style="overflow-x:auto" id="ctab"></div></div></div>
 <div id="v-rank" hidden><div class="card"><h2>Rank by warranty</h2><div class="tabs" id="rk"></div><ol class="rank" id="rl"></ol></div></div>
 <p class="mut" id="foot"></p>
@@ -192,10 +194,63 @@ function rSupport(){btnRow('sch',PL,PT,k=>{PT=k;rSupport()});const l=$('sl');l.r
  rows.forEach(x=>{const c=el('div','card');c.append(el('h2','',x.p),el('b','',x.s),el('p','',x.d));
   c.append(el('div','mut',(x.f&&x.f!=='Researched'?x.f+'. ':'')+(x.src?x.src+'. ':'')+(x.t?'Checked '+fmt(x.t)+'.':'')));l.append(c)});
  l.append(el('p','mut','Schemes and tax rules change often, so check the government website before you buy.'))}
+
+const CURVE=[1,.75,.6375,.561,.516,.475,.437,.415,.394,.374,.355],STRONG=['Toyota','Lexus','Honda','Porsche'];
+const FUELS=[['pd','Petrol, diesel or hybrid',1],['phev','Plug-in hybrid',.95],['ev','Electric',.88]];
+let PLATE=null;
+const ret=a=>{if(a>=10)return CURVE[10]*Math.pow(.97,a-10);const i=Math.floor(a);return CURVE[i]+(CURVE[i+1]-CURVE[i])*(a-i)};
+const yrs=d=>Math.max(0,(Date.now()-d)/31557600000);
+function plateInfo(raw){const s=raw.toUpperCase().replace(/[^A-Z0-9]/g,''),m1=s.match(/^[A-Z]{2}(\d{2})[A-Z]{3}$/);
+ if(C==='uk'){if(!m1)return null;const n=+m1[1];if(n<1||n>99||n===50)return null;const y=2000+(n>50?n-50:n);
+  return{year:y,age:yrs(new Date(y,n>50?11:5,1)),label:n>50?'September '+y+' to February '+(y+1):'March to August '+y}}
+ let m=s.match(/^(\d{2})([12])[A-Z]{1,2}\d{1,6}$/);
+ if(m){const y=2000+ +m[1],h=+m[2];return{year:y,age:yrs(new Date(y,h===1?3:9,1)),label:(h===1?'January to June ':'July to December ')+y}}
+ m=s.match(/^(\d{2})[A-Z]{1,2}\d{1,6}$/);
+ if(m){const yy=+m[1],y=yy<=12?2000+yy:1900+yy;return y<1987?null:{year:y,age:yrs(new Date(y,5,30)),label:String(y)}}
+ return null}
+function estimate(o){const age=o.age,mi=o.avg*Math.max(age,.5),ratio=Math.max(-.6,Math.min(1.2,(o.miles-mi)/mi)),mf=Math.max(.75,Math.min(1.12,1-.2*ratio));
+ const mid=o.price*ret(age)*o.fuel*(STRONG.includes(o.make)?1.08:1)*mf;return{mid,mf,ratio}}
+function buildValue(){const f=$('vform');f.replaceChildren();
+ const fld=(id,lab,node)=>{const w=el('div');w.append(el('div','mut',lab),node);node.id=id;node.oninput=calc;node.onchange=calc;f.append(w);return node};
+ fld('vreg','Registration (optional, fills in the year)',Object.assign(el('input','in'),{placeholder:'e.g. AB21 CDE or 211-D-12345',autocomplete:'off'})).oninput=e=>{const i=plateInfo(e.target.value);PLATE=i;
+  $('vnote').textContent=i?'Plate says: '+i.label+'.':(e.target.value?'Could not read that plate. Enter the year below.':'');if(i)$('vyear').value=i.year;calc()};
+ f.append(Object.assign(el('div','mut'),{id:'vnote'}));
+ fld('vmake','Make',el('select'));fld('vmodel','Model (for your notes)',Object.assign(el('input','in'),{placeholder:'e.g. Golf 1.5 TSI'}));
+ fld('vyear','Year of first registration',Object.assign(el('input','in'),{type:'number',inputMode:'numeric',placeholder:'e.g. 2021'}));
+ const fs=el('select');FUELS.forEach(([k,l])=>fs.append(new Option(l,k)));fld('vfuel','Fuel type',fs);
+ fld('vmiles','Mileage',Object.assign(el('input','in'),{type:'number',inputMode:'numeric'}));
+ fld('vprice','Original price when new (or the price of the same car new today)',Object.assign(el('input','in'),{type:'number',inputMode:'numeric'}));
+ fld('vavg','Typical yearly mileage assumed',Object.assign(el('input','in'),{type:'number',inputMode:'numeric'}))}
+function rValue(){if(!$('vform').children.length)buildValue();
+ const uk=C==='uk',mk=$('vmake'),keep=mk.value;mk.replaceChildren();mk.append(new Option('Choose a make',''));L().forEach(b=>mk.append(new Option(b.n,b.n)));mk.append(new Option('Other','Other'));mk.value=keep;
+ $('vreg').placeholder=uk?'e.g. AB21 CDE':'e.g. 211-D-12345';
+ const u=uk?'miles':'km',cur=uk?'\u00a3':'\u20ac';
+ $('vmiles').previousSibling.textContent='Mileage ('+u+')';$('vprice').previousSibling.textContent='Original price when new ('+cur+'), or the same car new today';
+ $('vavg').previousSibling.textContent='Typical yearly mileage assumed ('+u+')';
+ const av=$('vavg');if(!av.value||av.dataset.c!==C){av.value=uk?8000:16000;av.dataset.c=C}
+ PLATE=plateInfo($('vreg').value);calc()}
+function calc(){const r=$('vres');r.replaceChildren();
+ const price=+$('vprice').value,yr=+$('vyear').value,miles=+$('vmiles').value,avg=+$('vavg').value||1,uk=C==='uk',cur=uk?'\u00a3':'\u20ac',u=uk?'miles':'km';
+ const mt=$('vmiles').value;
+ if(!price||!yr||mt===''||yr<1970){r.append(el('p','mut','Enter the year, mileage and price to see an estimate.'));return}
+ const age=PLATE&&PLATE.year===yr?PLATE.age:yrs(new Date(yr,5,30)),fuel=FUELS.find(x=>x[0]===$('vfuel').value)[2];
+ const e=estimate({age,miles,avg,price,fuel,make:$('vmake').value}),rd=v=>cur+(Math.round(v/50)*50).toLocaleString('en-IE');
+ const c=el('div','card');c.append(el('h2','','Rough estimate'),el('b','','Retail value about '+rd(e.mid*.85)+' to '+rd(e.mid*1.15)),el('p','','Likely trade-in offer about '+rd(e.mid*.75)+' to '+rd(e.mid*.85)));
+ const exp=avg*Math.max(age,.5),d=miles-exp,ul=el('ul');
+ [ 'Age used: about '+age.toFixed(1)+' years.',
+   'Mileage: '+miles.toLocaleString('en-IE')+' '+u+' against about '+Math.round(exp).toLocaleString('en-IE')+' '+u+' typical for that age ('+(d>=0?'above':'below')+' typical, so the value is adjusted '+(e.mf<1?'down':e.mf>1?'up':'by nothing')+').',
+   'Based on a typical UK depreciation curve: about 25% lost in year one, 15% in year two and 12% in year three, slowing after that. Electric cars are reduced by 12% and plug-in hybrids by 5%. Toyota, Lexus, Honda and Porsche are raised by 8% for strong resale values.',
+   'Trade-in is taken as 75% to 85% of the retail value, in line with the gap between retail and trade figures in valuation-service samples.'
+ ].forEach(t=>ul.append(el('li','',t)));c.append(ul);
+ c.append(el('div','mut','A rule-of-thumb estimate, not market data. Condition, trim, options, service history and demand can move the real price a lot. Get a real figure from one of the tools below.'));r.append(c);
+ const lk=el('div','card');lk.append(el('h2','','Get a real valuation'));const row=el('div','chips');
+ (uk?[['Parkers','https://www.parkers.co.uk/car-valuation/'],['Autotrader','https://www.autotrader.co.uk/cars/valuation'],['webuyanycar','https://www.webuyanycar.com']]:[['MotorCheck','https://www.motorcheck.ie'],['Carzone','https://www.carzone.ie'],['DoneDeal','https://www.donedeal.ie'],['Cartell','https://www.cartell.ie']])
+  .forEach(([l,uh])=>{const a=el('a','back',l);a.href=uh;a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';row.append(a)});
+ lk.append(row);r.append(lk)}
 function render(){seg();
- btnRow('tabs',[['brands','Brands'],['compare','Compare'],['rank','Ranking'],['support','Support']],V,k=>{V=k;render()});
- ['brands','compare','rank','support'].forEach(v=>$('v-'+v).hidden=V!==v);
- ({brands:rBrands,compare:rCompare,rank:rRank,support:rSupport})[V]();
+ btnRow('tabs',[['brands','Brands'],['compare','Compare'],['rank','Ranking'],['support','Support'],['value','Value']],V,k=>{V=k;render()});
+ ['brands','compare','rank','support','value'].forEach(v=>$('v-'+v).hidden=V!==v);
+ ({brands:rBrands,compare:rCompare,rank:rRank,support:rSupport,value:rValue})[V]();
  $('foot').textContent=(C==='uk'?'Mileage limits in the UK are in miles. ':'Irish limits are usually in km (1 mile is about 1.6 km). ')+'Years are read from the warranty text, so check the brand\u2019s '+CN[C]+' site for your car.'}
 $('q').oninput=e=>{Q=e.target.value;rBrands()};
 $('back').onclick=()=>{SEL=null;rBrands()};
