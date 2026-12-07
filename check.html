@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data checker</title>
+<style>
+body{margin:0;font:16px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;background:#f2f5f9;color:#0f1c2b}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.3em 0}h2{font-size:1rem;margin:18px 0 6px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:12px 0}
+input[type=file]{width:100%;padding:12px;border:1px dashed #94a3b8;border-radius:12px;background:#f8fafc}
+.ok{color:#0b7a58;font-weight:700}.err{color:#b42318}.wr{color:#8a5a00}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}.s{display:flex;gap:10px;flex-wrap:wrap}
+.s div{flex:1 1 120px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px}.s b{display:block;font-size:1.5rem}
+small{color:#5d6d7e}
+</style></head><body><main>
+<h1>Car Brand Guide: data checker</h1>
+<p>Choose your data.csv and this page checks it for problems before you upload it to GitHub. The file never leaves your device.</p>
+<div class="card"><input type="file" id="f" accept=".csv,text/csv"></div>
+<div id="out"></div>
+<script>
+const SEC=['Run by','Operator','Note','Website','Offers','Warranty','Benefit'],CONF=['Researched','Older source','Sources differ','Not verified'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
+const WC=['Standard','Battery','Corrosion','Paint','Extended','Other'],BC=['Roadside','Charging','Servicing','Other'];
+const HDR=['Brand','Country','Section','Detail','Confidence','Source','Last checked','Category','Source type','Source link'];
+function parse(t){t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){r.push(f);f=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}
+  else f+=c}
+ if(f!==''||r.length){r.push(f);rows.push(r)}return rows}
+function check(text){const E=[],W=[];const rows=parse(text);if(!rows.length)return{E:['The file is empty.'],W,n:0};
+ const h=rows[0].map(x=>x.trim());const ix=n=>h.findIndex(x=>x.toLowerCase()===n.toLowerCase());
+ const need=['Brand','Country','Section','Detail','Confidence','Source','Last checked'];
+ need.forEach(n=>{if(ix(n)<0)E.push('Missing column: '+n)});
+ HDR.slice(7).forEach(n=>{if(ix(n)<0)W.push('Optional column missing: '+n+' (the app still works without it)')});
+ if(E.length)return{E,W,n:rows.length-1};
+ const c={b:ix('Brand'),c:ix('Country'),s:ix('Section'),d:ix('Detail'),f:ix('Confidence'),r:ix('Source'),t:ix('Last checked'),k:ix('Category'),y:ix('Source type'),u:ix('Source link')};
+ const today=new Date();let seen=new Map(),old=0,nolink=0,mojibake=0;const G={};
+ rows.slice(1).forEach((r,i)=>{const n=i+2,g=j=>j<0?'':(r[j]||'').trim(),lab='Row '+n+' ('+g(c.b)+', '+g(c.c)+', '+g(c.s)+')';
+  if(r.length!==h.length)E.push(lab+': has '+r.length+' columns, expected '+h.length);
+  const B=g(c.b),C=g(c.c),S=g(c.s),D=g(c.d);
+  if(!B)E.push(lab+': brand is empty');if(!D)E.push(lab+': detail is empty');
+  if(!CTRY.includes(C))E.push(lab+': country must be Ireland or UK, found "'+C+'"');
+  if(!SEC.includes(S))E.push(lab+': section "'+S+'" is not recognised');
+  if(!CONF.includes(g(c.f)))E.push(lab+': confidence "'+g(c.f)+'" is not recognised');
+  const t=g(c.t);if(!/^\d{4}-\d{2}-\d{2}$/.test(t)||isNaN(new Date(t)))E.push(lab+': last checked must look like 2026-12-04');else{const dt=new Date(t+'T12:00:00');if(dt>today)W.push(lab+': last checked is in the future');if((today-dt)/864e5>90)old++}
+  if(c.k>=0){const k=g(c.k);if(S==='Warranty'&&!WC.includes(k))E.push(lab+': warranty category "'+k+'" is not recognised');if(S==='Benefit'&&!BC.includes(k))E.push(lab+': benefit category "'+k+'" is not recognised')}
+  if(c.y>=0&&!ST.includes(g(c.y)))W.push(lab+': source type "'+g(c.y)+'" is not recognised');
+  if(S==='Run by'&&!['Direct','Importer'].includes(D))E.push(lab+': Run by must be Direct or Importer');
+  if((S==='Website'||S==='Offers')&&!/^https:\/\//.test(D))E.push(lab+': link must start with https://');
+  const u=g(c.u);if(u&&!/^https:\/\/\S+$/.test(u))E.push(lab+': source link must start with https:// and have no spaces');
+  if((S==='Warranty'||S==='Benefit')&&!u)nolink++;
+  if(/â€|Ã.|Â£|â‚¬/.test(r.join(' ')))mojibake++;
+  const key=[B,C,S,D].join('|');if(seen.has(key))E.push(lab+': duplicate of row '+seen.get(key));else seen.set(key,n);
+  const gk=B+'|'+C;(G[gk]=G[gk]||{b:B,c:C,rb:0,op:0,w:0,std:0,rows:[]});const o=G[gk];if(S==='Run by')o.rb++;if(S==='Operator')o.op++;if(S==='Warranty')o.w++;if(S==='Warranty'&&g(c.k)==='Standard')o.std++});
+ Object.values(G).forEach(o=>{const l=o.b+' ('+o.c+')';if(o.rb!==1)E.push(l+': needs exactly one "Run by" row, found '+o.rb);if(o.op!==1)E.push(l+': needs exactly one "Operator" row, found '+o.op);
+  if(!o.w)W.push(l+': no warranty rows, so it will show as "not found"');else if(c.k>=0&&o.std!==1)W.push(l+': has '+o.std+' "Standard" warranty rows (should be 1), so the ranking may skip it')});
+ if(mojibake)E.push(mojibake+' row(s) contain garbled characters. Save the file again as "CSV UTF-8".');
+ if(old)W.push(old+' row(s) were last checked more than 90 days ago.');
+ if(nolink)W.push(nolink+' warranty or benefit row(s) have no source link yet.');
+ const brands=new Set(Object.values(G).map(o=>o.b)).size;
+ return{E,W,n:rows.length-1,groups:Object.keys(G).length,brands,old,nolink}}
+function show(r){const o=document.getElementById('out');
+ const li=a=>a.length?'<ul>'+a.slice(0,200).map(x=>'<li>'+x.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))+'</li>').join('')+(a.length>200?'<li>... and '+(a.length-200)+' more</li>':'')+'</ul>':'<p><small>None.</small></p>';
+ o.innerHTML='<div class="card"><div class="s"><div><b>'+r.n+'</b>rows</div><div><b>'+(r.brands||0)+'</b>brands</div><div><b class="'+(r.E.length?'err':'ok')+'">'+r.E.length+'</b>errors</div><div><b class="'+(r.W.length?'wr':'ok')+'">'+r.W.length+'</b>warnings</div></div>'+
+ '<p class="'+(r.E.length?'err':'ok')+'">'+(r.E.length?'Fix the errors before uploading.':'No errors. Safe to upload.')+'</p></div>'+
+ '<div class="card"><h2>Errors</h2>'+li(r.E)+'</div><div class="card"><h2>Warnings</h2>'+li(r.W)+'</div>'}
+document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>show(check(rd.result));rd.readAsText(f,'utf-8')};
+</script></main></body></html>
