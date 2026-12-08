@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>Car Brand Guide by Mark Robbins</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -40,10 +41,11 @@ select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid 
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:24px;padding:26px 20px 20px;margin:8px 0 14px;box-shadow:var(--sh)}
 .hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
 .hero p{margin:0 0 18px;opacity:.82;font-size:.95rem;max-width:34em}
-.eyebrow{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:600;padding-right:48px}
+.eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600;padding-right:92px}
 .logo{display:block;width:min(100%,340px);height:auto;margin:10px 0 16px;position:relative;z-index:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hbtn{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.12);color:#fff;font:700 17px/1 Inter,Helvetica,Arial,sans-serif;cursor:pointer;z-index:2}
+#themebtn{right:60px;font-size:15px;font-weight:400}
 .seg{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:14px;margin:0 0 12px;position:relative;z-index:1}
 .seg button{flex:1;border:0;background:transparent;color:#fff;font:inherit;font-weight:600;padding:11px 8px;border-radius:11px;cursor:pointer;opacity:.8}
 .seg button.on{background:#fff;color:#0f1c2b;opacity:1;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -87,9 +89,10 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
 </style></head><body><main>
 <section class="hero">
   
-  <div class="eyebrow">New cars · Ireland and UK</div>
+  <div class="eyebrow">New cars · Ireland & UK</div>
   <h1 class="sr">Car Brand Guide</h1><svg class="logo" viewBox="0 0 310 118" role="img" aria-label="Mark Robbins, Car Brand Guide"><g transform="translate(4 0)"><path fill="#fff" d="M4 58C40 50 80 22 130 14C170 8 205 16 232 34C248 44 262 52 280 56C262 54 246 50 230 42C204 28 168 20 130 26C84 32 46 54 4 58Z"/><path fill="#3fd0a0" d="M30 68C90 60 150 56 205 60C240 62 266 66 296 62C268 70 236 70 205 68C150 64 92 68 30 68Z"/><path d="M54 64a15 15 0 0 1 30-3M196 60a15 15 0 0 1 30 1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></g><text x="2" y="96" font-family="Inter,'DM Sans',Helvetica,Arial,sans-serif" font-size="27.5" font-weight="800" letter-spacing="2.2" fill="#fff">MARK <tspan fill="#3fd0a0">ROBBINS</tspan></text><text x="3" y="113" font-family="Inter,'DM Sans',Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="6.2" fill="#9fe3c8">CAR BRAND GUIDE</text></svg>
   <p>See who runs each brand in your country, plus the warranty, mileage limits and benefits that come with it.</p>
+  <button class="hbtn" id="themebtn" aria-label="Theme" title="Theme">◐</button>
   <button class="hbtn" id="helpbtn" aria-label="Help" title="Help">?</button>
   <div class="seg" id="seg" style="margin-bottom:0"></div>
   <div class="pills" id="pills"></div>
@@ -396,6 +399,12 @@ fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let shown=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;toast('A new version is available.','Refresh',()=>location.reload(),true)});
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+const THEMES=['auto','light','dark'],TIC={auto:'\u25D0',light:'\u2600\uFE0F',dark:'\u{1F319}'},TNM={auto:'Automatic',light:'Light',dark:'Dark'};
+function theme(){try{const t=localStorage.getItem('theme');return t==='light'||t==='dark'?t:'auto'}catch(e){return'auto'}}
+function applyTheme(t){if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}
+ const b=$('themebtn');b.textContent=TIC[t];b.title='Theme: '+TNM[t]+' (tap to change)';b.setAttribute('aria-label','Theme: '+TNM[t]+'. Tap to change.')}
+$('themebtn').onclick=()=>{const n=THEMES[(THEMES.indexOf(theme())+1)%3];applyTheme(n);toast('Theme: '+TNM[n])};
+applyTheme(theme());
 let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;$('install').hidden=false});
 $('install').onclick=async()=>{if(!IP)return;IP.prompt();await IP.userChoice.catch(()=>{});IP=null;$('install').hidden=true};
 </script></body></html>
