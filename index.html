@@ -144,7 +144,7 @@ function toDocs(rows){const h=rows[0].map(x=>x.trim().toLowerCase());const ix=n=
  rows.slice(1).forEach(r=>{const n=(r[iB]||'').trim(),c=(r[iC]||'').trim().toLowerCase(),s=(r[iS]||'').trim().toLowerCase(),d=(r[iD]||'').trim();
   if(!n||!d)return;const k=c==='ireland'?'ie':(c==='uk'||c==='united kingdom')?'uk':null;if(!k)return;
   const b=M[n]=M[n]||{n};const x=b[k]=b[k]||{r:'direct',w:'',note:'',wty:[],perks:[],srcs:[],items:[],slinks:{}};
-  const f=iF>=0?(r[iF]||'').trim():'';
+  const CM={Verified:'Researched',Unconfirmed:'Not verified','Conflicting sources':'Sources differ',Assumed:'Not verified'},f0=iF>=0?(r[iF]||'').trim():'',f=CM[f0]||f0;
   const sfx=f&&f.toLowerCase()!=='researched'&&f.toLowerCase()!=='sources differ'&&!/differ|disagree/i.test(d)?' ('+f.toLowerCase()+')':'';
   if(s==='run by'){x.r=/^imp/i.test(d)?'importer':'direct';x.rc=f}
   else if(s==='website'||s==='offers'){if(/^https:\/\//.test(d))x[s==='offers'?'off':'web']={u:d,c:f}}else if(s==='operator')x.w=d;else if(s==='note')x.note=d;

@@ -17,7 +17,7 @@ small{color:#5d6d7e}
 <div class="card"><input type="file" id="f" accept=".csv,text/csv"></div>
 <div id="out"></div>
 <script>
-const SEC=['Run by','Operator','Note','Website','Offers','Warranty','Benefit'],CONF=['Researched','Older source','Sources differ','Not verified'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
+const SEC=['Run by','Operator','Note','Website','Offers','Warranty','Benefit'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
 const WC=['Standard','Battery','Corrosion','Paint','Extended','Other'],BC=['Roadside','Charging','Servicing','Other'];
 const HDR=['Brand','Country','Section','Detail','Confidence','Source','Last checked','Category','Source type','Source link'];
 function parse(t){t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],f='',q=false;
@@ -42,7 +42,7 @@ function check(text){const E=[],W=[];const rows=parse(text);if(!rows.length)retu
   if(!CTRY.includes(C))E.push(lab+': country must be Ireland or UK, found "'+C+'"');
   if(!SEC.includes(S))E.push(lab+': section "'+S+'" is not recognised');
   if(!CONF.includes(g(c.f)))E.push(lab+': confidence "'+g(c.f)+'" is not recognised');
-  const t=g(c.t);if(!/^\d{4}-\d{2}-\d{2}$/.test(t)||isNaN(new Date(t)))E.push(lab+': last checked must look like 2026-12-04');else{const dt=new Date(t+'T12:00:00');if(dt>today)W.push(lab+': last checked is in the future');if((today-dt)/864e5>90)old++}
+  const t=g(c.t);if(!/^\d{4}-\d{2}-\d{2}$/.test(t)||isNaN(new Date(t)))E.push(lab+': last checked must look like 2026-12-04');else{const dt=new Date(t+'T12:00:00');if(dt>new Date(today.getTime()+2*864e5))W.push(lab+': last checked is more than a day in the future');if((today-dt)/864e5>90)old++}
   if(c.k>=0){const k=g(c.k);if(S==='Warranty'&&!WC.includes(k))E.push(lab+': warranty category "'+k+'" is not recognised');if(S==='Benefit'&&!BC.includes(k))E.push(lab+': benefit category "'+k+'" is not recognised')}
   if(c.y>=0&&!ST.includes(g(c.y)))W.push(lab+': source type "'+g(c.y)+'" is not recognised');
   if(S==='Run by'&&!['Direct','Importer'].includes(D))E.push(lab+': Run by must be Direct or Importer');
