@@ -92,7 +92,7 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
   <div class="eyebrow">New cars · Ireland & UK</div>
   <h1 class="sr">Car Brand Guide</h1><svg class="logo" viewBox="0 0 310 118" role="img" aria-label="Mark Robbins, Car Brand Guide"><g transform="translate(4 0)"><path fill="#fff" d="M4 58C40 50 80 22 130 14C170 8 205 16 232 34C248 44 262 52 280 56C262 54 246 50 230 42C204 28 168 20 130 26C84 32 46 54 4 58Z"/><path fill="#3fd0a0" d="M30 68C90 60 150 56 205 60C240 62 266 66 296 62C268 70 236 70 205 68C150 64 92 68 30 68Z"/><path d="M54 64a15 15 0 0 1 30-3M196 60a15 15 0 0 1 30 1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></g><text x="2" y="96" font-family="Inter,'DM Sans',Helvetica,Arial,sans-serif" font-size="27.5" font-weight="800" letter-spacing="2.2" fill="#fff">MARK <tspan fill="#3fd0a0">ROBBINS</tspan></text><text x="3" y="113" font-family="Inter,'DM Sans',Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="6.2" fill="#9fe3c8">CAR BRAND GUIDE</text></svg>
   <p>See who runs each brand in your country, plus the warranty, mileage limits and benefits that come with it.</p>
-  <button class="hbtn" id="themebtn" aria-label="Theme" title="Theme">◐</button>
+  <button class="hbtn" id="themebtn" aria-label="Theme" title="Theme">🌗</button>
   <button class="hbtn" id="helpbtn" aria-label="Help" title="Help">?</button>
   <div class="seg" id="seg" style="margin-bottom:0"></div>
   <div class="pills" id="pills"></div>
@@ -114,7 +114,7 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
 <div id="v-insights" hidden><div id="ins"></div></div>
 <div id="v-finder" hidden><button class="back" id="fback">← Back to brands</button><div id="fnd" style="margin-top:12px"></div></div>
 <div id="v-support" hidden><div class="card"><h2>Government support and tax</h2><div class="chips" id="sch"></div></div><div id="sl"></div></div>
-<div id="v-value" hidden><div class="card"><h2>Estimate <span class="beta">BETA</span></h2><p class="mut" style="margin:0 0 12px">An experimental rule-of-thumb tool, separate from the researched brand information.</p><div class="sel2" id="vform"></div></div><div id="vres"></div></div>
+<div id="v-value" hidden><div class="card" id="vtools"></div><div class="card"><h2>Estimate <span class="beta">BETA</span></h2><p class="mut" style="margin:0 0 12px">An experimental rule-of-thumb tool, separate from the researched brand information.</p><div class="sel2" id="vform"></div></div><div id="vres"></div></div>
 <div id="v-help" hidden><button class="back" id="helpback">← Back to the guide</button><div class="card" id="helpbody" style="margin-top:12px"></div></div>
 <div id="v-compare" hidden><div class="card"><h2>Compare brands</h2><div class="sel2" id="cps"></div><div style="overflow-x:auto" id="ctab"></div></div></div>
 <div id="v-rank" hidden><div class="card"><h2>Rank by warranty</h2><div class="tabs" id="rk"></div><p class="mut" id="rctx"></p><ol class="rank" id="rl"></ol></div></div>
@@ -352,7 +352,12 @@ function buildValue(){const f=$('vform');f.replaceChildren();
  fld('vmiles','Mileage',Object.assign(el('input','in'),{type:'number',inputMode:'numeric'}));
  fld('vprice','Original price when new (or the price of the same car new today)',Object.assign(el('input','in'),{type:'number',inputMode:'numeric'}));
  fld('vavg','Typical yearly mileage assumed',Object.assign(el('input','in'),{type:'number',inputMode:'numeric'}))}
-function rValue(){if(!$('vform').children.length)buildValue();
+const VT={uk:[['Autotrader','https://www.autotrader.co.uk/cars/valuation','Private-sale and part-exchange values from live listings'],['Parkers','https://www.parkers.co.uk/car-valuation/','Long-established price guide'],['Motorway','https://motorway.co.uk','Free valuation; sells to dealers by online auction'],['webuyanycar','https://www.webuyanycar.com','Free valuation; the online figure is a starting point for negotiation'],['Carwow','https://www.carwow.co.uk','Free valuation; dealers can make offers']],
+ ie:[['DoneDeal','https://www.donedeal.ie/value-my-car','Uses its own listings data'],['Carzone','https://www.carzone.ie','Cartell-powered, from registration and mileage'],['Cartell','https://www.cartell.ie','Price guide from registration and mileage'],['Autoza','https://autoza.ie/value-car','Uses live Irish dealer listings'],['Motorly','https://motorly.ie/value-my-car','Asking-price range from similar live adverts']]};
+function vTools(){const c=$('vtools');c.replaceChildren();c.append(el('h2','','Free valuation tools \u00b7 '+CN[C]),el('div','mut','Free to use at the time of checking (December 2026). Each opens the site in a new tab. Compare two or three, because they can differ a lot.'));
+ const ul=el('ul');VT[C].forEach(([n,u,d])=>{const li=el('li'),a=el('a','',n+' \u2197');a.href=u;a.target='_blank';a.rel='noopener noreferrer';li.append(a,el('span','mut',' \u2013 '+d));ul.append(li)});c.append(ul);
+ c.append(el('div','mut','These sites are independent. This app isn\u2019t affiliated with them.'))}
+function rValue(){vTools();if(!$('vform').children.length)buildValue();
  const uk=C==='uk',mk=$('vmake'),keep=mk.value;mk.replaceChildren();mk.append(new Option('Choose a make',''));L().forEach(b=>mk.append(new Option(b.n,b.n)));mk.append(new Option('Other','Other'));mk.value=keep;
  $('vreg').placeholder=uk?'e.g. AB21 CDE':'e.g. 211-D-12345';
  const u=uk?'miles':'km',cur=uk?'\u00a3':'\u20ac';
@@ -373,11 +378,7 @@ function calc(){const r=$('vres');r.replaceChildren();
    'Based on a typical UK depreciation curve: about 25% lost in year one, 15% in year two and 12% in year three, slowing after that. Electric cars are reduced by 12% and plug-in hybrids by 5%. Toyota, Lexus, Honda and Porsche are raised by 8% for strong resale values.',
    'Trade-in is taken as 75% to 85% of the retail value, in line with the gap between retail and trade figures in valuation-service samples.'
  ].forEach(t=>ul.append(el('li','',t)));c.append(ul);
- c.append(el('div','mut','A rule-of-thumb estimate, not market data. Condition, trim, options, service history and demand can move the real price a lot. Get a real figure from one of the tools below.'));r.append(c);
- const lk=el('div','card');lk.append(el('h2','','Get a real valuation'));const row=el('div','chips');
- (uk?[['Parkers','https://www.parkers.co.uk/car-valuation/'],['Autotrader','https://www.autotrader.co.uk/cars/valuation'],['webuyanycar','https://www.webuyanycar.com']]:[['MotorCheck','https://www.motorcheck.ie'],['Carzone','https://www.carzone.ie'],['DoneDeal','https://www.donedeal.ie'],['Cartell','https://www.cartell.ie']])
-  .forEach(([l,uh])=>{const a=el('a','back',l);a.href=uh;a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';row.append(a)});
- lk.append(row);r.append(lk)}
+ c.append(el('div','mut','A rule-of-thumb estimate, not market data. Condition, trim, options, service history and demand can move the real price a lot. Get a real figure from one of the free tools at the top of this page.'));r.append(c);}
 let HELP=false,HELPLOADED=false;
 function rHelp(){const b=$('helpbody');scrollTo(0,0);if(HELPLOADED)return;
  fetch('help.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{b.innerHTML=t;HELPLOADED=true}).catch(()=>{b.innerHTML='<h2>Disclaimer</h2><p>The information in this app has been sourced from publicly available information and is for general guidance only. It may be incomplete, out of date or wrong. It is not legal, financial or tax advice. Always check with the manufacturer or an authorised dealer and the official government website before making a decision.</p>'})}
@@ -399,7 +400,7 @@ fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let shown=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;toast('A new version is available.','Refresh',()=>location.reload(),true)});
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-const THEMES=['auto','light','dark'],TIC={auto:'\u25D0',light:'\u2600\uFE0F',dark:'\u{1F319}'},TNM={auto:'Automatic',light:'Light',dark:'Dark'};
+const THEMES=['auto','light','dark'],TIC={auto:'\u{1F317}',light:'\u2600\uFE0F',dark:'\u{1F319}'},TNM={auto:'Automatic',light:'Light',dark:'Dark'};
 function theme(){try{const t=localStorage.getItem('theme');return t==='light'||t==='dark'?t:'auto'}catch(e){return'auto'}}
 function applyTheme(t){if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}
  const b=$('themebtn');b.textContent=TIC[t];b.title='Theme: '+TNM[t]+' (tap to change)';b.setAttribute('aria-label','Theme: '+TNM[t]+'. Tap to change.')}
