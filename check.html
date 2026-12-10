@@ -17,7 +17,7 @@ small{color:#5d6d7e}
 <div class="card"><input type="file" id="f" accept=".csv,text/csv"></div>
 <div id="out"></div>
 <script>
-const SEC=['Run by','Operator','Note','Website','Offers','Warranty','Benefit'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
+const SEC=['Run by','Operator','Note','Website','Offers','Approved used','Warranty','Benefit'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
 const WC=['Standard','Battery','Corrosion','Paint','Extended','Other'],BC=['Roadside','Charging','Servicing','Other'];
 const HDR=['Brand','Country','Section','Detail','Confidence','Source','Last checked','Category','Source type','Source link'];
 function parse(t){t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],f='',q=false;
@@ -46,7 +46,7 @@ function check(text){const E=[],W=[];const rows=parse(text);if(!rows.length)retu
   if(c.k>=0){const k=g(c.k);if(S==='Warranty'&&!WC.includes(k))E.push(lab+': warranty category "'+k+'" is not recognised');if(S==='Benefit'&&!BC.includes(k))E.push(lab+': benefit category "'+k+'" is not recognised')}
   if(c.y>=0&&!ST.includes(g(c.y)))W.push(lab+': source type "'+g(c.y)+'" is not recognised');
   if(S==='Run by'&&!['Direct','Importer'].includes(D))E.push(lab+': Run by must be Direct or Importer');
-  if((S==='Website'||S==='Offers')&&!/^https:\/\//.test(D))E.push(lab+': link must start with https://');
+  if((S==='Website'||S==='Offers'||S==='Approved used')&&!/^https:\/\//.test(D))E.push(lab+': link must start with https://');
   const u=g(c.u);if(u&&!/^https:\/\/\S+$/.test(u))E.push(lab+': source link must start with https:// and have no spaces');
   if((S==='Warranty'||S==='Benefit')&&!u)nolink++;
   if(/â€|Ã.|Â£|â‚¬/.test(r.join(' ')))mojibake++;
