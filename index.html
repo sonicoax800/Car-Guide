@@ -385,53 +385,54 @@ function calc(){const r=$('vres');r.replaceChildren();
  c.append(el('div','mut','A rule-of-thumb estimate, not market data. Condition, trim, options, service history and demand can move the real price a lot. Get a real figure from one of the free tools at the top of this page.'));
  const lab=[$('vmake').value&&$('vmake').value!=='Other'?$('vmake').value:'',$('vmodel').value,yr].filter(Boolean).join(' '),row=el('div','chips');
  [['sell','Use as the car I\u2019m selling'],['buy','Use as the car I\u2019m buying']].forEach(([k,l])=>{const b=el('button','',l);b.onclick=()=>{saveUB(k,{label:lab,retail:Math.round(e.mid),trade:Math.round(e.mid*.8),c:C});toast('Saved. Open the Used buyer tab to continue.','Open',()=>{V='used';render();scrollTo(0,0)})};row.append(b)});
- c.append(row);r.append(c);}
+ c.append(el('div','mut','The Used buyer tab uses the trade-in value ('+rd(e.mid*.8)+', the middle of the trade-in range) for both cars.'),row);r.append(c);}
 let HELP=false,HELPLOADED=false;
 function rHelp(){const b=$('helpbody');scrollTo(0,0);if(HELPLOADED)return;
  fetch('help.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{b.innerHTML=t;HELPLOADED=true}).catch(()=>{b.innerHTML='<h2>Disclaimer</h2><p>The information in this app has been sourced from publicly available information and is for general guidance only. It may be incomplete, out of date or wrong. It is not legal, financial or tax advice. Always check with the manufacturer or an authorised dealer and the official government website before making a decision.</p>'})}
 $('helpbtn').onclick=()=>{HELP=true;render()};
 $('helpback').onclick=()=>{HELP=false;render()};
 function ubGet(){try{return JSON.parse(localStorage.getItem('ub')||'{}')}catch(e){return{}}}
-function saveUB(k,v){const o=ubGet();o[k]=v;try{localStorage.setItem('ub',JSON.stringify(o))}catch(e){}if(k==='sell')UB.a=String(v.trade);else UB.b=String(v.retail);UBS=true}
+function saveUB(k,v){const o=ubGet();o[k]=v;try{localStorage.setItem('ub',JSON.stringify(o))}catch(e){}if(k==='sell')UB.a=String(v.trade);else UB.b=String(v.trade);UBS=true}
 const UBL={uk:{prep:[350,1200],war:[150,600]},ie:{prep:[400,1300],war:[175,650]}};
 let UB={a:'',b:'',p:'',t:'',w:'',r:'',m:''},UBS=false;
 function rUsed(){const root=$('ubx'),sv=ubGet();const cs=C==='uk'?'\u00a3':'\u20ac',R=root;
- if(!UBS){UBS=true;if(sv.sell&&sv.sell.c===C)UB.a=String(sv.sell.trade);if(sv.buy&&sv.buy.c===C)UB.b=String(sv.buy.retail)}
+ if(!UBS){UBS=true;if(sv.sell&&sv.sell.c===C)UB.a=String(sv.sell.trade);if(sv.buy&&sv.buy.c===C)UB.b=String(sv.buy.trade)}
  R.replaceChildren();
  const how=el('div','card');how.append(el('h2','','How to use this page'));
- const ol=el('ol');['Open the Estimate tab and value the car you are selling. Tap \u201cUse as the car I\u2019m selling\u201d.','Value the car you want to buy in the same way and tap \u201cUse as the car I\u2019m buying\u201d. You can also type the values in below.','Enter the dealer\u2019s asking price, and the dealer\u2019s offer for your car if you have one.','Read the swap maths, the dealer\u2019s likely costs and the negotiation position at the bottom.'].forEach(t=>ol.append(el('li','',t)));how.append(ol);
+ const ol=el('ol');['Open the Estimate tab and value the car you are selling. Tap \u201cUse as the car I\u2019m selling\u201d.','Value the car you want to buy in the same way and tap \u201cUse as the car I\u2019m buying\u201d. Both cars are used at their trade-in value, with no dealer margin, so they are like for like. You can also type the values in below.','Enter the dealer\u2019s asking price, which is the fully loaded retail price, and the dealer\u2019s offer for your car if you have one.','Read the swap maths and the dealer markup. Then see how much of the markup is reasonable preparation, warranty and margin, and the negotiation position that leaves.'].forEach(t=>ol.append(el('li','',t)));how.append(ol);
  const sn=[sv.sell&&sv.sell.c===C?'Saved selling car: '+(sv.sell.label||'your car'):'',sv.buy&&sv.buy.c===C?'Saved buying car: '+(sv.buy.label||'the car'):''].filter(Boolean);if(sn.length)how.append(el('div','mut',sn.join(' \u00b7 ')));R.append(how);
  const inp=el('div','card');inp.append(el('h2','','Your numbers ('+cs+')'));const g=el('div','sel2');
  const fld=(k,lab,ph)=>{const w=el('div');w.append(el('div','mut',lab));const i=el('input','in');i.type='number';i.inputMode='decimal';i.placeholder=ph||'';i.value=UB[k];i.oninput=()=>{UB[k]=i.value;ubCalc()};w.append(i);g.append(w)};
- fld('a','Trade-in value of the car you are selling','from the Estimate tab');fld('b','Retail value of the car you are buying','from the Estimate tab');fld('p','Dealer\u2019s asking price for that car','');fld('t','Dealer\u2019s offer for your car (optional)','leave blank to use your own estimate');
+ fld('a','Trade-in value of the car you are selling','from the Estimate tab');fld('b','Trade-in value of the car you are buying (no dealer margin)','from the Estimate tab');fld('p','Dealer\u2019s asking price, fully loaded retail price','');fld('t','Dealer\u2019s offer for your car (optional)','leave blank to use your own estimate');
  inp.append(g);R.append(inp);const out=el('div');out.id='ubo';R.append(out);ubCalc()}
 function ubCalc(){const o=$('ubo');if(!o)return;const act=document.activeElement&&document.activeElement.id;o.replaceChildren();const cs=C==='uk'?'\u00a3':'\u20ac',L=UBL[C],M=v=>(v<0?'-':'')+cs+(Math.round(Math.abs(v)/10)*10).toLocaleString('en-IE'),n=k=>UB[k]===''?NaN:+UB[k];
- const A=n('a'),B=n('b'),P=n('p');let T=n('t');if(isNaN(T))T=A;
+ const A=n('a'),B=n('b'),P=n('p');const noOffer=isNaN(n('t'));let T=n('t');if(noOffer)T=A;
  if(isNaN(A)||isNaN(B)||isNaN(P)||!(B>0)||!(P>0)){o.append(el('p','mut','Enter the three values above to see the results.'));return}
- const d1=B-A,net=P-T,d2=net-d1;
+ const d1=B-A,mk=P-B,loss=A-T,tot=(P-T)-d1,mkp=Math.round(mk/B*100);
  const c1=el('div','card');c1.append(el('h2','','Swap maths'));const u1=el('ul');
- [['Delta 1 (fair swap difference)',M(d1),'Value of the car you buy minus the trade-in value of your car: what a fair swap should cost.'],
-  ['What the dealer is asking after your trade-in',M(net),'Asking price '+M(P)+' minus the dealer\u2019s offer of '+M(T)+(isNaN(n('t'))?' (your own estimate, as no offer was entered).':'.')],
-  ['Delta 2 (extra the dealer is asking)',M(d2),d2>0?'The dealer is asking '+M(d2)+' more than the fair swap difference.':d2<0?'The dealer\u2019s deal is '+M(-d2)+' below the fair swap difference, which looks good.':'The deal matches the fair swap difference.']].forEach(([l,v,t])=>{const li=el('li');li.append(el('b','',l+': '+v),el('div','mut',t));u1.append(li)});c1.append(u1);o.append(c1);
- const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v)),acq=.8*B,W=clamp(.025*B,L.war[0],L.war[1]),Rp=clamp(.06*B,L.prep[0],L.prep[1]),Mg=.11*B;
+ [['Delta 1: like-for-like swap difference',M(d1),'Trade-in value of the car you buy minus the trade-in value of your car. Both are on the same basis with no dealer margin, so this is what a swap would cost with no loading.'],
+  ['Delta 2: dealer markup',M(mk)+' ('+mkp+'% on top of its trade-in value)','Asking price '+M(P)+' minus the trade-in value of the car you are buying, '+M(B)+'. This is the loading the dealer has added.'],
+  ['Cash the dealer is asking after your trade-in',M(P-T),'Asking price minus the dealer\u2019s offer of '+M(T)+(noOffer?' (your own estimate, as no offer was entered).':'.')],
+  ['Total extra over a like-for-like swap',M(tot),loss>0?'The markup of '+M(mk)+' plus '+M(loss)+' lost because the dealer\u2019s offer for your car is below your estimate.':(loss<0?'The markup of '+M(mk)+' less '+M(-loss)+' because the dealer\u2019s offer is above your estimate.':'This equals the dealer markup, because your car is valued at your own estimate.')]
+ ].forEach(([l,v,t])=>{const li=el('li');li.append(el('b','',l+': '+v),el('div','mut',t));u1.append(li)});c1.append(u1);o.append(c1);
+ const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v)),R0=B/.8,W=clamp(.025*R0,L.war[0],L.war[1]),Rp=clamp(.06*R0,L.prep[0],L.prep[1]),Mg=.11*R0;
  const wv=isNaN(n('w'))?W:n('w'),rv=isNaN(n('r'))?Rp:n('r'),mv=isNaN(n('m'))?Mg:n('m');
- const c2=el('div','card');c2.append(el('h2','','Dealer costs (estimates)'),el('div','mut','Change any figure to match what you know. Blank fields use the estimate shown.'));
+ const c2=el('div','card');c2.append(el('h2','','Reasonable dealer loading (estimates)'),el('div','mut','What a dealer might reasonably add to the trade-in value of the car. Change any figure to match what you know. Blank fields use the estimate shown.'));
  const g2=el('div','sel2');[['w','Warranty cost to the dealer',W],['r','Preparation cost',Rp],['m','Typical dealer margin',Mg]].forEach(([k,l,v])=>{const w=el('div');w.append(el('div','mut',l));const i=el('input','in');i.id='ubc'+k;i.type='number';i.inputMode='decimal';i.placeholder='about '+M(v);i.value=UB[k];i.oninput=()=>{UB[k]=i.value;ubCalc()};w.append(i);g2.append(w)});c2.append(g2);
- const u2=el('ul');['Dealer buying cost (about 80% of retail value): '+M(acq),'Warranty: '+M(wv)+' \u00b7 Preparation: '+M(rv)+' \u00b7 Margin: '+M(mv)].forEach(t=>u2.append(el('li','',t)));c2.append(u2);
- c2.append(el('div','mut','Where the estimates come from: UK trade sources put preparation at about \u00a3200 to \u00a3800 per car (more if paint or mechanical work is needed), dealer warranty cover at roughly \u00a3150 to \u00a3600 per car, and gross margins at about 8% to 15% of the price. I found no separate Irish figures, so the same levels are used in euros. These come from trade guides and surveys, not official statistics.'));o.append(c2);
- const base=acq+rv+wv,typical=base+mv,floor=base+.03*B,target=base+.5*mv,open=Math.max(floor,base+.25*mv);
+ const tl=rv+wv+mv,excess=mk-tl;const u2=el('ul');['Preparation '+M(rv)+' + warranty '+M(wv)+' + margin '+M(mv)+' = '+M(tl)+' of reasonable loading','Dealer markup '+M(mk)+' minus reasonable loading '+M(tl)+' = '+M(excess)+(excess>0?' above what looks reasonable':' (within what looks reasonable)')].forEach(t=>u2.append(el('li','',t)));c2.append(u2);
+ c2.append(el('div','mut','Where the estimates come from: UK trade sources put preparation at about \u00a3200 to \u00a3800 per car (more if paint or mechanical work is needed), dealer warranty cover at roughly \u00a3150 to \u00a3600 per car, and gross margins at about 8% to 15% of the retail price. The figures here are scaled to the car\u2019s likely retail value. I found no separate Irish figures, so the same levels are used in euros. These come from trade guides and surveys, not official statistics.'));o.append(c2);
+ const base=B+rv+wv,thin=Math.min(Math.max(.03*R0,.25*mv),.5*mv),open=Math.min(P,base+thin),target=Math.min(P,base+.5*mv),walk=Math.min(P,B+tl);
  const c3=el('div','card');c3.append(el('h2','','Negotiation position'));
- const rows=[['Opening offer',open,'Dealer\u2019s costs plus a thin margin'],['Target price',target,'Costs plus half the typical margin'],['Walk-away price',typical,'Costs plus the full typical margin']];
- const u3=el('ul');rows.forEach(([l,v,t])=>{const li=el('li');li.append(el('b','',l+': '+M(v)+'  (after your trade-in: '+M(v-T)+')'),el('div','mut',t));u3.append(li)});c3.append(u3);
- const saving=P-target,mpct=(P-base)/P*100;c3.append(el('p','','Asking price '+M(P)+(saving>0?'. Aiming for the target would save about '+M(saving)+'.':'. It is already at or below the target, so there is little room on price.')));
- const rs=el('ul');const gap=P-B;
- [ 'Market: your estimate puts the car\u2019s retail value at about '+M(B)+'. The dealer is asking '+M(Math.abs(gap))+(gap>0?' above':' below')+' that ('+Math.abs(Math.round(gap/B*100))+'%).',
-   'Dealer costs: a dealer would typically buy this car near '+M(acq)+' and spend about '+M(rv)+' on preparation and '+M(wv)+' on warranty cover, so about '+M(base)+' before any profit.',
-   'Margin: the asking price leaves about '+M(P-base)+' ('+Math.round(mpct)+'% of the price) for margin and overheads. Gross margins of about 8% to 15% are commonly quoted, so this looks '+(mpct>15?'high':mpct<8?'low':'typical')+'.',
-   isNaN(n('t'))?'Trade-in: no dealer offer entered. Ask what they will give for your car, and compare it with your estimate of '+M(A)+'.':'Trade-in: the dealer offers '+M(T)+' for your car against your estimate of '+M(A)+(T<A?', which is '+M(A-T)+' short. Ask them to justify the gap or raise it.':'.'),
-   'What to say: ask the dealer to itemise fees, point to comparable listings, and ask for a longer warranty or a service in place of a price cut if they won\u2019t move on price.'
+ const u3=el('ul');[['Opening offer',open,'Trade-in value plus preparation, warranty and a thin margin'],['Target price',target,'Trade-in value plus preparation, warranty and half the typical margin'],['Walk-away price',walk,'Trade-in value plus the full reasonable loading']].forEach(([l,v,t])=>{const li=el('li');li.append(el('b','',l+': '+M(v)+'  (after your trade-in: '+M(v-T)+')'),el('div','mut',t));u3.append(li)});c3.append(u3);
+ c3.append(el('p','','Asking price '+M(P)+(P-target>0?'. Reaching the target would save about '+M(P-target)+'.':'. It is already at or below the target, so there is little room on price.')));
+ const rs=el('ul');
+ ['Markup: the dealer is asking '+M(P)+' for a car worth about '+M(B)+' at trade, a markup of '+M(mk)+' ('+mkp+'%).',
+  'Reasonable loading: about '+M(rv)+' for preparation, '+M(wv)+' for warranty cover and '+M(mv)+' for margin, '+M(tl)+' in total.',
+  excess>0?'Room to negotiate: '+M(excess)+' of the markup is above that loading, and that is the part to challenge. Anything the dealer cannot itemise is margin.':'Room to negotiate: the markup is within a reasonable loading, so there is little to gain on price. Look at the warranty, servicing and fees instead.',
+  noOffer?'Trade-in: no dealer offer entered. Ask what they will give for your car and compare it with your estimate of '+M(A)+'.':'Trade-in: the dealer offers '+M(T)+' for your car against your estimate of '+M(A)+(T<A?', which is '+M(A-T)+' short. Ask them to justify the gap or raise it.':'.'),
+  'What to say: ask the dealer to itemise preparation, warranty and fees, point to comparable listings, and ask for a longer warranty or a service in place of a price cut if they will not move on price.'
  ].forEach(t=>rs.append(el('li','',t)));c3.append(el('h2','','The reasoning'),rs);
- c3.append(el('div','mut','A rough guide only. Real dealer costs and margins vary a lot, and the market value comes from the Estimate tab, which is itself a rough estimate. It is not financial advice.'));o.append(c3);
+ c3.append(el('div','mut','A rough guide only. Real dealer costs and margins vary a lot, and both car values come from the Estimate tab, which is itself a rough estimate. It is not financial advice.'));o.append(c3);
  if(act&&act.startsWith('ubc')){const f=$(act);if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}}
 function render(){seg();pills();
  btnRow('tabs',[['brands','Brands'],['compare','Compare'],['rank','Ranking'],['insights','Insights'],['support','Support'],['value','Estimate'],['used','Used buyer']],V,k=>{V=k;render()});
