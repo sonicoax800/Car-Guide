@@ -85,6 +85,8 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px}.cta .back{flex:none;background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--fg);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:50;box-shadow:0 8px 28px rgba(0,0,0,.3);font-size:.92rem}.toast button{border:0;background:var(--acc);color:var(--accfg);font:inherit;font-weight:700;border-radius:10px;padding:8px 12px;cursor:pointer}
 #fnd .rank li{cursor:pointer}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}#tabs button:nth-child(7){grid-column:span 2}
+ol{padding-left:22px}
 @media (min-width:720px){main{padding-top:28px}.hero{padding:36px 32px 30px}}
 </style></head><body><main>
 <section class="hero">
@@ -116,6 +118,7 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
 <div id="v-support" hidden><div class="card"><h2>Government support and tax</h2><div class="chips" id="sch"></div></div><div id="sl"></div></div>
 <div id="v-value" hidden><div class="card" id="vtools"></div><div class="card"><h2>Estimate <span class="beta">BETA</span></h2><p class="mut" style="margin:0 0 12px">An experimental rule-of-thumb tool, separate from the researched brand information.</p><div class="sel2" id="vform"></div></div><div id="vres"></div></div>
 <div id="v-help" hidden><button class="back" id="helpback">← Back to the guide</button><div class="card" id="helpbody" style="margin-top:12px"></div></div>
+<div id="v-used" hidden><div id="ubx"></div></div>
 <div id="v-compare" hidden><div class="card"><h2>Compare brands</h2><div class="sel2" id="cps"></div><div style="overflow-x:auto" id="ctab"></div></div></div>
 <div id="v-rank" hidden><div class="card"><h2>Rank by warranty</h2><div class="tabs" id="rk"></div><p class="mut" id="rctx"></p><ol class="rank" id="rl"></ol></div></div>
 <p class="mut" id="foot"></p>
@@ -343,7 +346,7 @@ function plateInfo(raw){const s=raw.toUpperCase().replace(/[^A-Z0-9]/g,''),m1=s.
 function estimate(o){const age=o.age,mi=o.avg*Math.max(age,.5),ratio=Math.max(-.6,Math.min(1.2,(o.miles-mi)/mi)),mf=Math.max(.75,Math.min(1.12,1-.2*ratio));
  const mid=o.price*ret(age)*o.fuel*(STRONG.includes(o.make)?1.08:1)*mf;return{mid,mf,ratio}}
 function buildValue(){const f=$('vform');f.replaceChildren();
- const fld=(id,lab,node)=>{const w=el('div');w.append(el('div','mut',lab),node);node.id=id;node.oninput=calc;node.onchange=calc;f.append(w);return node};
+ const fld=(id,lab,node)=>{const w=el('div');w.append(el('div','mut',lab),node);node.id=id;node.oninput=calc;if(node.tagName==='SELECT')node.onchange=calc;f.append(w);return node};
  fld('vreg','Registration (optional, fills in the year)',Object.assign(el('input','in'),{placeholder:'e.g. AB21 CDE or 211-D-12345',autocomplete:'off'})).oninput=e=>{const i=plateInfo(e.target.value);PLATE=i;
   $('vnote').textContent=i?'Plate says: '+i.label+'.':(e.target.value?'Could not read that plate. Enter the year below.':'');if(i)$('vyear').value=i.year;calc()};
  f.append(Object.assign(el('div','mut'),{id:'vnote'}));
@@ -379,16 +382,61 @@ function calc(){const r=$('vres');r.replaceChildren();
    'Based on a typical UK depreciation curve: about 25% lost in year one, 15% in year two and 12% in year three, slowing after that. Electric cars are reduced by 12% and plug-in hybrids by 5%. Toyota, Lexus, Honda and Porsche are raised by 8% for strong resale values.',
    'Trade-in is taken as 75% to 85% of the retail value, in line with the gap between retail and trade figures in valuation-service samples.'
  ].forEach(t=>ul.append(el('li','',t)));c.append(ul);
- c.append(el('div','mut','A rule-of-thumb estimate, not market data. Condition, trim, options, service history and demand can move the real price a lot. Get a real figure from one of the free tools at the top of this page.'));r.append(c);}
+ c.append(el('div','mut','A rule-of-thumb estimate, not market data. Condition, trim, options, service history and demand can move the real price a lot. Get a real figure from one of the free tools at the top of this page.'));
+ const lab=[$('vmake').value&&$('vmake').value!=='Other'?$('vmake').value:'',$('vmodel').value,yr].filter(Boolean).join(' '),row=el('div','chips');
+ [['sell','Use as the car I\u2019m selling'],['buy','Use as the car I\u2019m buying']].forEach(([k,l])=>{const b=el('button','',l);b.onclick=()=>{saveUB(k,{label:lab,retail:Math.round(e.mid),trade:Math.round(e.mid*.8),c:C});toast('Saved. Open the Used buyer tab to continue.','Open',()=>{V='used';render();scrollTo(0,0)})};row.append(b)});
+ c.append(row);r.append(c);}
 let HELP=false,HELPLOADED=false;
 function rHelp(){const b=$('helpbody');scrollTo(0,0);if(HELPLOADED)return;
  fetch('help.html',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{b.innerHTML=t;HELPLOADED=true}).catch(()=>{b.innerHTML='<h2>Disclaimer</h2><p>The information in this app has been sourced from publicly available information and is for general guidance only. It may be incomplete, out of date or wrong. It is not legal, financial or tax advice. Always check with the manufacturer or an authorised dealer and the official government website before making a decision.</p>'})}
 $('helpbtn').onclick=()=>{HELP=true;render()};
 $('helpback').onclick=()=>{HELP=false;render()};
+function ubGet(){try{return JSON.parse(localStorage.getItem('ub')||'{}')}catch(e){return{}}}
+function saveUB(k,v){const o=ubGet();o[k]=v;try{localStorage.setItem('ub',JSON.stringify(o))}catch(e){}if(k==='sell')UB.a=String(v.trade);else UB.b=String(v.retail);UBS=true}
+const UBL={uk:{prep:[350,1200],war:[150,600]},ie:{prep:[400,1300],war:[175,650]}};
+let UB={a:'',b:'',p:'',t:'',w:'',r:'',m:''},UBS=false;
+function rUsed(){const root=$('ubx'),sv=ubGet();const cs=C==='uk'?'\u00a3':'\u20ac',R=root;
+ if(!UBS){UBS=true;if(sv.sell&&sv.sell.c===C)UB.a=String(sv.sell.trade);if(sv.buy&&sv.buy.c===C)UB.b=String(sv.buy.retail)}
+ R.replaceChildren();
+ const how=el('div','card');how.append(el('h2','','How to use this page'));
+ const ol=el('ol');['Open the Estimate tab and value the car you are selling. Tap \u201cUse as the car I\u2019m selling\u201d.','Value the car you want to buy in the same way and tap \u201cUse as the car I\u2019m buying\u201d. You can also type the values in below.','Enter the dealer\u2019s asking price, and the dealer\u2019s offer for your car if you have one.','Read the swap maths, the dealer\u2019s likely costs and the negotiation position at the bottom.'].forEach(t=>ol.append(el('li','',t)));how.append(ol);
+ const sn=[sv.sell&&sv.sell.c===C?'Saved selling car: '+(sv.sell.label||'your car'):'',sv.buy&&sv.buy.c===C?'Saved buying car: '+(sv.buy.label||'the car'):''].filter(Boolean);if(sn.length)how.append(el('div','mut',sn.join(' \u00b7 ')));R.append(how);
+ const inp=el('div','card');inp.append(el('h2','','Your numbers ('+cs+')'));const g=el('div','sel2');
+ const fld=(k,lab,ph)=>{const w=el('div');w.append(el('div','mut',lab));const i=el('input','in');i.type='number';i.inputMode='decimal';i.placeholder=ph||'';i.value=UB[k];i.oninput=()=>{UB[k]=i.value;ubCalc()};w.append(i);g.append(w)};
+ fld('a','Trade-in value of the car you are selling','from the Estimate tab');fld('b','Retail value of the car you are buying','from the Estimate tab');fld('p','Dealer\u2019s asking price for that car','');fld('t','Dealer\u2019s offer for your car (optional)','leave blank to use your own estimate');
+ inp.append(g);R.append(inp);const out=el('div');out.id='ubo';R.append(out);ubCalc()}
+function ubCalc(){const o=$('ubo');if(!o)return;const act=document.activeElement&&document.activeElement.id;o.replaceChildren();const cs=C==='uk'?'\u00a3':'\u20ac',L=UBL[C],M=v=>(v<0?'-':'')+cs+(Math.round(Math.abs(v)/10)*10).toLocaleString('en-IE'),n=k=>UB[k]===''?NaN:+UB[k];
+ const A=n('a'),B=n('b'),P=n('p');let T=n('t');if(isNaN(T))T=A;
+ if(isNaN(A)||isNaN(B)||isNaN(P)||!(B>0)||!(P>0)){o.append(el('p','mut','Enter the three values above to see the results.'));return}
+ const d1=B-A,net=P-T,d2=net-d1;
+ const c1=el('div','card');c1.append(el('h2','','Swap maths'));const u1=el('ul');
+ [['Delta 1 (fair swap difference)',M(d1),'Value of the car you buy minus the trade-in value of your car: what a fair swap should cost.'],
+  ['What the dealer is asking after your trade-in',M(net),'Asking price '+M(P)+' minus the dealer\u2019s offer of '+M(T)+(isNaN(n('t'))?' (your own estimate, as no offer was entered).':'.')],
+  ['Delta 2 (extra the dealer is asking)',M(d2),d2>0?'The dealer is asking '+M(d2)+' more than the fair swap difference.':d2<0?'The dealer\u2019s deal is '+M(-d2)+' below the fair swap difference, which looks good.':'The deal matches the fair swap difference.']].forEach(([l,v,t])=>{const li=el('li');li.append(el('b','',l+': '+v),el('div','mut',t));u1.append(li)});c1.append(u1);o.append(c1);
+ const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v)),acq=.8*B,W=clamp(.025*B,L.war[0],L.war[1]),Rp=clamp(.06*B,L.prep[0],L.prep[1]),Mg=.11*B;
+ const wv=isNaN(n('w'))?W:n('w'),rv=isNaN(n('r'))?Rp:n('r'),mv=isNaN(n('m'))?Mg:n('m');
+ const c2=el('div','card');c2.append(el('h2','','Dealer costs (estimates)'),el('div','mut','Change any figure to match what you know. Blank fields use the estimate shown.'));
+ const g2=el('div','sel2');[['w','Warranty cost to the dealer',W],['r','Preparation cost',Rp],['m','Typical dealer margin',Mg]].forEach(([k,l,v])=>{const w=el('div');w.append(el('div','mut',l));const i=el('input','in');i.id='ubc'+k;i.type='number';i.inputMode='decimal';i.placeholder='about '+M(v);i.value=UB[k];i.oninput=()=>{UB[k]=i.value;ubCalc()};w.append(i);g2.append(w)});c2.append(g2);
+ const u2=el('ul');['Dealer buying cost (about 80% of retail value): '+M(acq),'Warranty: '+M(wv)+' \u00b7 Preparation: '+M(rv)+' \u00b7 Margin: '+M(mv)].forEach(t=>u2.append(el('li','',t)));c2.append(u2);
+ c2.append(el('div','mut','Where the estimates come from: UK trade sources put preparation at about \u00a3200 to \u00a3800 per car (more if paint or mechanical work is needed), dealer warranty cover at roughly \u00a3150 to \u00a3600 per car, and gross margins at about 8% to 15% of the price. I found no separate Irish figures, so the same levels are used in euros. These come from trade guides and surveys, not official statistics.'));o.append(c2);
+ const base=acq+rv+wv,typical=base+mv,floor=base+.03*B,target=base+.5*mv,open=Math.max(floor,base+.25*mv);
+ const c3=el('div','card');c3.append(el('h2','','Negotiation position'));
+ const rows=[['Opening offer',open,'Dealer\u2019s costs plus a thin margin'],['Target price',target,'Costs plus half the typical margin'],['Walk-away price',typical,'Costs plus the full typical margin']];
+ const u3=el('ul');rows.forEach(([l,v,t])=>{const li=el('li');li.append(el('b','',l+': '+M(v)+'  (after your trade-in: '+M(v-T)+')'),el('div','mut',t));u3.append(li)});c3.append(u3);
+ const saving=P-target,mpct=(P-base)/P*100;c3.append(el('p','','Asking price '+M(P)+(saving>0?'. Aiming for the target would save about '+M(saving)+'.':'. It is already at or below the target, so there is little room on price.')));
+ const rs=el('ul');const gap=P-B;
+ [ 'Market: your estimate puts the car\u2019s retail value at about '+M(B)+'. The dealer is asking '+M(Math.abs(gap))+(gap>0?' above':' below')+' that ('+Math.abs(Math.round(gap/B*100))+'%).',
+   'Dealer costs: a dealer would typically buy this car near '+M(acq)+' and spend about '+M(rv)+' on preparation and '+M(wv)+' on warranty cover, so about '+M(base)+' before any profit.',
+   'Margin: the asking price leaves about '+M(P-base)+' ('+Math.round(mpct)+'% of the price) for margin and overheads. Gross margins of about 8% to 15% are commonly quoted, so this looks '+(mpct>15?'high':mpct<8?'low':'typical')+'.',
+   isNaN(n('t'))?'Trade-in: no dealer offer entered. Ask what they will give for your car, and compare it with your estimate of '+M(A)+'.':'Trade-in: the dealer offers '+M(T)+' for your car against your estimate of '+M(A)+(T<A?', which is '+M(A-T)+' short. Ask them to justify the gap or raise it.':'.'),
+   'What to say: ask the dealer to itemise fees, point to comparable listings, and ask for a longer warranty or a service in place of a price cut if they won\u2019t move on price.'
+ ].forEach(t=>rs.append(el('li','',t)));c3.append(el('h2','','The reasoning'),rs);
+ c3.append(el('div','mut','A rough guide only. Real dealer costs and margins vary a lot, and the market value comes from the Estimate tab, which is itself a rough estimate. It is not financial advice.'));o.append(c3);
+ if(act&&act.startsWith('ubc')){const f=$(act);if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}}
 function render(){seg();pills();
- btnRow('tabs',[['brands','Brands'],['compare','Compare'],['rank','Ranking'],['insights','Insights'],['support','Support'],['value','Estimate']],V,k=>{V=k;render()});
- $('tabs').hidden=HELP;['brands','compare','rank','insights','support','value','help','finder'].forEach(v=>$('v-'+v).hidden=(HELP?'help':V)!==v);
- if(HELP)rHelp();else ({brands:rBrands,compare:rCompare,rank:rRank,insights:rInsights,finder:rFinder,support:rSupport,value:rValue})[V]();
+ btnRow('tabs',[['brands','Brands'],['compare','Compare'],['rank','Ranking'],['insights','Insights'],['support','Support'],['value','Estimate'],['used','Used buyer']],V,k=>{V=k;render()});
+ $('tabs').hidden=HELP;['brands','compare','rank','insights','support','value','used','help','finder'].forEach(v=>$('v-'+v).hidden=(HELP?'help':V)!==v);
+ if(HELP)rHelp();else ({brands:rBrands,compare:rCompare,rank:rRank,insights:rInsights,finder:rFinder,support:rSupport,value:rValue,used:rUsed})[V]();
  $('foot').textContent=(C==='uk'?'Mileage limits in the UK are in miles. ':'Irish limits are usually in km (1 mile is about 1.6 km). ')+'Years are read from the warranty text, so check the brand\u2019s '+CN[C]+' site for your car.'}
 $('q').oninput=e=>{Q=e.target.value;rBrands()};
 $('back').onclick=()=>{SEL=null;setHash(true);rBrands()};
