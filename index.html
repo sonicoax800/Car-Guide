@@ -85,31 +85,36 @@ table.cmp{border-collapse:collapse;min-width:520px;width:100%}.cmp th,.cmp td{ve
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px}.cta .back{flex:none;background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--fg);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:50;box-shadow:0 8px 28px rgba(0,0,0,.3);font-size:.92rem}.toast button{border:0;background:var(--acc);color:var(--accfg);font:inherit;font-weight:700;border-radius:10px;padding:8px 12px;cursor:pointer}
 #fnd .rank li{cursor:pointer}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}#tabs button:nth-child(7){grid-column:span 2}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin-top:14px}#tabs button{font-size:.86rem;font-weight:700}#subtabs{margin-top:0}#subtabs button{flex:1;padding:9px 6px;font-size:.84rem;white-space:nowrap}
 ol{padding-left:22px}
 .card ol{list-style:decimal;padding-left:22px}.card ol li{padding-left:4px}.card ol li:before,.card ol li:after{display:none}
 .stack{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:12px 0 8px;background:var(--line)}.stack i{display:block;height:100%}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--mut)}.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.callout{border-left:4px solid var(--acc);background:var(--bg);padding:10px 12px;border-radius:10px;margin:10px 0;font-weight:500}.callout:empty{display:none}
+.sa{background:var(--dir);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.9rem}.tagsa{display:inline-block;margin-top:6px;background:var(--dir);color:var(--acc);font-size:.7rem;font-weight:700;border-radius:99px;padding:3px 9px}
+.card ul.why{list-style:none;padding:0;margin:4px 0 0}.why li{font-size:.8rem;margin:2px 0;padding-left:0}.why li:before,.why li:after{display:none}
 @media (min-width:720px){main{padding-top:28px}.hero{padding:36px 32px 30px}}
 </style></head><body><main>
 <section class="hero">
   
   <div class="eyebrow">New cars · Ireland & UK</div>
   <h1 class="sr">Car Brand Guide</h1><svg class="logo" viewBox="0 0 310 118" role="img" aria-label="Mark Robbins, Car Brand Guide"><g transform="translate(4 0)"><path fill="#fff" d="M4 58C40 50 80 22 130 14C170 8 205 16 232 34C248 44 262 52 280 56C262 54 246 50 230 42C204 28 168 20 130 26C84 32 46 54 4 58Z"/><path fill="#3fd0a0" d="M30 68C90 60 150 56 205 60C240 62 266 66 296 62C268 70 236 70 205 68C150 64 92 68 30 68Z"/><path d="M54 64a15 15 0 0 1 30-3M196 60a15 15 0 0 1 30 1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></g><text x="2" y="96" font-family="Inter,'DM Sans',Helvetica,Arial,sans-serif" font-size="27.5" font-weight="800" letter-spacing="2.2" fill="#fff">MARK <tspan fill="#3fd0a0">ROBBINS</tspan></text><text x="3" y="113" font-family="Inter,'DM Sans',Helvetica,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="6.2" fill="#9fe3c8">CAR BRAND GUIDE</text></svg>
-  <p>See who runs each brand in your country, plus the warranty, mileage limits and benefits that come with it.</p>
+  <p>Compare car brands in Ireland and the UK. Discover who operates each brand, compare warranties and battery cover, see which brands offer service-activated extensions, and find out who gives the strongest long-term protection.</p>
   <button class="hbtn" id="themebtn" aria-label="Theme" title="Theme">🌗</button>
   <button class="hbtn" id="helpbtn" aria-label="Help" title="Help">?</button>
   <div class="seg" id="seg" style="margin-bottom:0"></div>
   <div class="pills" id="pills"></div>
 </section>
-<div class="tabs" id="tabs" style="margin-top:14px"></div>
+<div class="card" id="why"><h2>Why this information matters</h2><p>The company operating a brand in your country often controls warranty claims, goodwill repairs, customer support, recalls and dealer relationships. Some brands are run directly by the manufacturer, while others are distributed by independent importers. Understanding the difference helps you know who stands behind your vehicle.</p></div>
+<div class="tabs" id="tabs"></div><div class="tabs" id="subtabs"></div>
 <div id="v-brands">
+  <div id="hstats"></div>
   <div class="card cta" id="findcta"><div><b>Not sure where to start?</b><div class="mut">Answer three quick questions to get a shortlist.</div></div><button class="back" id="findbtn">Help me choose</button></div>
   <div class="card"><div class="hl" id="hl"></div><input class="in" id="q" type="search" placeholder="Search brands…" aria-label="Search brands"><div class="chips" id="chips"></div></div>
   <div id="list"></div>
   <div id="detail" hidden>
     <button class="back" id="back">← All brands</button>
-    <div class="card"><h2 id="bn"></h2><span id="bb" class="badge"></span>
+    <div class="card"><h2 id="bn"></h2><span id="bb" class="badge"></span><div class="callout" id="bsum"></div><div id="bsa"></div>
       <p id="bw" style="margin:8px 0 0"></p><p id="bnote" class="mut" style="margin:6px 0 0"></p><div class="chips" id="links"></div></div>
     <div class="card" id="keyf"></div>
     <div class="card" id="conf"></div>
@@ -119,7 +124,7 @@ ol{padding-left:22px}
 <div id="v-insights" hidden><div id="ins"></div></div>
 <div id="v-finder" hidden><button class="back" id="fback">← Back to brands</button><div id="fnd" style="margin-top:12px"></div></div>
 <div id="v-support" hidden><div class="card"><h2>Government support and tax</h2><div class="chips" id="sch"></div></div><div id="sl"></div></div>
-<div id="v-value" hidden><div class="card" id="vtools"></div><div class="card"><h2>Estimate <span class="beta">BETA</span></h2><p class="mut" style="margin:0 0 12px">An experimental rule-of-thumb tool, separate from the researched brand information.</p><div class="sel2" id="vform"></div></div><div id="vres"></div></div>
+<div id="v-value" hidden><div class="card" id="vtools"></div><div class="card"><h2>Value Check <span class="beta">BETA</span></h2><p class="mut" style="margin:0 0 12px">An experimental rule-of-thumb tool, separate from the researched brand information.</p><div class="sel2" id="vform"></div></div><div id="vres"></div></div>
 <div id="v-help" hidden><button class="back" id="helpback">← Back to the guide</button><div class="card" id="helpbody" style="margin-top:12px"></div></div>
 <div id="v-used" hidden><div id="ubx"></div></div>
 <div id="v-compare" hidden><div class="card"><h2>Compare brands</h2><div class="sel2" id="cps"></div><div style="overflow-x:auto" id="ctab"></div></div></div>
@@ -151,10 +156,10 @@ function toDocs(rows){const h=rows[0].map(x=>x.trim().toLowerCase());const ix=n=
   if(!n||!d)return;const k=c==='ireland'?'ie':(c==='uk'||c==='united kingdom')?'uk':null;if(!k)return;
   const b=M[n]=M[n]||{n};const x=b[k]=b[k]||{r:'direct',w:'',note:'',wty:[],perks:[],srcs:[],items:[],slinks:{}};
   const CM={Verified:'Researched',Unconfirmed:'Not verified','Conflicting sources':'Sources differ',Assumed:'Not verified'},f0=iF>=0?(r[iF]||'').trim():'',f=CM[f0]||f0;
-  const sfx=f&&f.toLowerCase()!=='researched'&&f.toLowerCase()!=='sources differ'&&!/differ|disagree/i.test(d)?' ('+f.toLowerCase()+')':'';
+  const sfx=f&&f.toLowerCase()!=='researched'&&f.toLowerCase()!=='sources differ'&&!/differ|disagree/i.test(d)?' ('+(f==='Not verified'?'not yet verified':f.toLowerCase())+')':'';
   if(s==='run by'){x.r=/^imp/i.test(d)?'importer':'direct';x.rc=f}
   else if(s==='website'||s==='offers'||s==='approved used'){if(/^https:\/\//.test(d))x[s==='offers'?'off':s==='approved used'?'used':'web']={u:d,c:f}}else if(s==='operator')x.w=d;else if(s==='note')x.note=d;
-  else if(s==='warranty'||s==='benefit'){(s==='warranty'?x.wty:x.perks).push(d+sfx);x.items.push({s:s,d:d,f:f,u:iLk>=0?(r[iLk]||'').trim():'',k:iT>=0?(r[iT]||'').trim():'',c:iCa>=0?(r[iCa]||'').trim():'',t:iSt>=0?(r[iSt]||'').trim():''})}
+  else if(s==='warranty'||s==='benefit'){if(!(s==='benefit'&&MKT(d,iCa>=0?(r[iCa]||'').trim():''))){(s==='warranty'?x.wty:x.perks).push(d+sfx);x.items.push({s:s,d:d,f:f,u:iLk>=0?(r[iLk]||'').trim():'',k:iT>=0?(r[iT]||'').trim():'',c:iCa>=0?(r[iCa]||'').trim():'',t:iSt>=0?(r[iSt]||'').trim():''})}}
   const src=iR>=0?(r[iR]||'').trim():'',lk=iLk>=0?(r[iLk]||'').trim():'';if(/^https:\/\//.test(lk)){if(src&&!x.slinks[src])x.slinks[src]=lk;if(s==='run by'||s==='operator'||s==='note')x.ou=x.ou||lk}if(src&&!x.srcs.includes(src))x.srcs.push(src);
   const t=iT>=0?(r[iT]||'').trim():'';if(t&&(!x.checked||t>x.checked))x.checked=t});
  return Object.values(M).sort((a,b)=>a.n.localeCompare(b.n))}
@@ -173,14 +178,14 @@ function derive(x){const w=x.wty||[],core=w.filter(t=>!SKIP.test(t));
  x.std=si?si.d:'';x.sy=x.std?(num(x.std)[0]||0):0;x.other=wi.filter(i=>i!==si&&!SKIP.test(i.d)).map(i=>i.d);
  x.my=Math.max(0,...[x.std,...x.other].flatMap(t=>num(t)),...(x.perks||[]).filter(t=>/up to \d+ years/i.test(t)&&!/battery/i.test(t)).flatMap(num));
  x.by=Math.max(0,...x.items.filter(i=>i.c==='Battery').flatMap(i=>num(i.d)));if(!x.by&&/battery/i.test(x.std))x.by=x.sy;
- x.ext=x.my>x.sy&&[...x.other,x.std,...(x.perks||[])].some(t=>/servic|relax|up to \d+|extend|we care|renew/i.test(t))}
+ x.sa=saName(x);x.ext=x.my>x.sy&&[...x.other,x.std,...(x.perks||[])].some(t=>/servic|relax|up to \d+|extend|we care|renew/i.test(t))}
 const L=()=>D.filter(b=>b[C]);
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e}
 function fill(id,arr){const u=$(id);u.replaceChildren();arr.forEach(x=>u.append(el('li','',x)))}
 function btnRow(id,items,cur,fn){const r=$(id);r.replaceChildren();items.forEach(([k,l])=>{const b=el('button','',l);if(k===cur)b.className='on';b.onclick=()=>fn(k);r.append(b)})}
 function seg(){const s=$('seg');s.replaceChildren();['ie','uk'].forEach(k=>{const b=el('button',k===C?'on':'',k==='ie'?'Ireland':'United Kingdom');
  b.onclick=()=>{C=k;try{localStorage.setItem('cc',k)}catch(e){}SEL=null;setHash(false);render()};s.append(b)})}
-const FL=[['direct','Direct manufacturer'],['importer','Importers'],['y7','7+ year warranty'],['b10','Battery 10+ years'],['ext','Extended cover'],['bat','EV battery cover'],['src','Sourced only']];
+const FL=[['direct','Direct manufacturer'],['importer','Importers'],['y7','7+ year warranty'],['b10','Battery 10+ years'],['ext','Extended cover'],['bat','EV battery cover'],['src','Confirmed only']];
 const FP={direct:x=>x.r==='direct',importer:x=>x.r==='importer',y7:x=>x.sy>=7,b10:x=>x.by>=10,ext:x=>x.ext,bat:x=>x.by>0,src:x=>allSrc(x)};
 function pass(b){const x=b[C];return F.every(k=>FP[k](x))}
 function qmatch(b,q){const x=b[C];q=q.trim().toLowerCase();if(!q)return true;if(!x.hay)return b.n.toLowerCase().includes(q);
@@ -193,10 +198,12 @@ function mono(n,sz){const t=n.replace(/\(.*?\)/g,'').trim(),w=t.split(/[\s-]+/).
  const e=el('span','mono',ini);e.style.background='hsl('+k+',42%,36%)';if(sz){e.style.width=e.style.height=sz+'px';e.style.fontSize=(sz*.36)+'px'}return e}
 const GI={'Standard cover':'\u{1F6E1}\uFE0F','EV battery':'\u{1F50B}','Extended cover':'\u23F1\uFE0F','Benefits':'\u{1F6DF}','Corrosion and paint':'\u{1F3A8}','Other cover':'\u{1F4C4}'};
 const PI={'Electric':'\u26A1','Plug-in hybrid':'\u{1F50C}','Hybrid':'\u{1F33F}','Petrol and diesel':'\u26FD'};
+const CLB=f=>f==='Not verified'?'not yet verified':f==='Older source'?'older source':f==='Sources differ'?'sources differ':'confirmed';
+function MKT(d,c){return c==='Charging'||/\b(envy|trim|alloys?|digital cluster|rear camera|equipment)\b|home charger|\bcharger\b|aviva|insurance|energia|gift card|voucher|discount|\boffers?\b|deposit contribution|\bapr\b/i.test(d)}
 const TI=f=>!f||f==='Researched'?'\u2705':f==='Not verified'?'\u2753':'\u26a0\ufe0f';
 const allSrc=x=>x.rc!=='Not verified'&&x.items.every(i=>!i.f||i.f==='Researched');
 function line(it){const li=el('li');li.append(el('span','ti',TI(it.f)+' '),document.createTextNode(it.d));
- if(it.f&&it.f!=='Researched'&&!/differ|disagree/i.test(it.d))li.append(el('span','mut',' ('+it.f.toLowerCase()+')'));
+ if(it.f&&it.f!=='Researched'&&!/differ|disagree/i.test(it.d))li.append(el('span','mut',' ('+CLB(it.f)+')'));
  if(/^https:\/\//.test(it.u||'')){const a=el('a','',' source \u2197');a.href=it.u;a.target='_blank';a.rel='noopener noreferrer';a.style.fontSize='.8rem';li.append(a)}return li}
 function group(card,title,its,fold){if(!its.length)return;const box=fold?el('details'):el('div');
  const ic=(GI[title]||'')+' ',hd=fold?el('summary','',ic+title+' ('+its.length+')'):el('h2','',ic+title);box.append(hd);const ul=el('ul');its.forEach(i=>ul.append(line(i)));box.append(ul);card.append(box)}
@@ -210,7 +217,7 @@ function rDetail(x){const k=$('keyf'),g=$('wgroups');k.replaceChildren();g.repla
  group(g,'Standard cover',by('Standard'));group(g,'EV battery',by('Battery'));group(g,'Extended cover',by('Extended'));
  group(g,'Benefits',it.filter(i=>i.s==='benefit'));
  group(g,'Corrosion and paint',[...by('Corrosion'),...by('Paint')],true);group(g,'Other cover',it.filter(i=>i.s==='warranty'&&i.c==='Other'),true);
- g.append(el('div','mut','\u2705 sourced \u00b7 \u26a0\ufe0f older source or sources differ \u00b7 \u2753 not verified'));
+ g.append(el('div','mut','\u2705 Confirmed: verified from a manufacturer or official source. \u26a0\ufe0f Sources differ: different sources disagree. \u26a0\ufe0f Older source: from an older report, so it may have changed. \u2753 Not yet verified: found, but not independently confirmed.'));
  if(x.srcs.length){const sd=el('div','mut','Sources: ');x.srcs.forEach((s,i)=>{if(i)sd.append('; ');if(x.slinks[s]){const a=el('a','',s);a.href=x.slinks[s];a.target='_blank';a.rel='noopener noreferrer';sd.append(a)}else sd.append(s)});sd.append('.');g.append(sd)}}
 function stats(){const a=L(),g=f=>a.filter(b=>f(b[C]));
  const top=(k,n)=>a.filter(b=>b[C][k]>0).sort((p,q)=>q[C][k]-p[C][k]||p.n.localeCompare(q.n)).slice(0,n);
@@ -231,9 +238,9 @@ function findings(s){const o=[],a=s.a;
  const imp=mode(a.filter(b=>b[C].r==='importer'&&b[C].w).map(b=>b[C].w));if(imp&&imp.c>1)o.push(imp.v+' is the most common importer here, handling '+imp.c+' brands.');
  const share=k=>{const l=D.filter(b=>b[k]);return{n:l.filter(b=>b[k].r==='importer').length,t:l.length}},ie=share('ie'),uk=share('uk');
  if(ie.t&&uk.t)o.push('Importers run '+ie.n+' of '+ie.t+' brands in Ireland ('+Math.round(ie.n/ie.t*100)+'%), against '+uk.n+' of '+uk.t+' in the UK ('+Math.round(uk.n/uk.t*100)+'%).');
- const rs=a.reduce((t,b)=>t+b[C].items.length,0),ok=a.reduce((t,b)=>t+b[C].items.filter(i=>!i.f||i.f==='Researched').length,0);if(rs)o.push(Math.round(ok/rs*100)+'% of the warranty and benefit facts for '+CN[C]+' have a source.');
+ const rs=a.reduce((t,b)=>t+b[C].items.length,0),ok=a.reduce((t,b)=>t+b[C].items.filter(i=>!i.f||i.f==='Researched').length,0);if(rs)o.push(Math.round(ok/rs*100)+'% of the warranty and benefit facts for '+CN[C]+' are confirmed from a source.');
  return o}
-function rInsights(){const r=$('ins');r.replaceChildren();const s=stats();if(!s.n){r.append(el('p','mut','No data yet.'));return}
+function rInsights(){const r=$('ins');r.replaceChildren();const s=stats();if(!s.n){r.append(el('p','mut','This section will appear once data has been loaded successfully.'));return}
  const ov=el('div','card');ov.append(el('h2','','Dataset overview \u00b7 '+CN[C]));const g=el('div','sc');
  [[s.n,'Brands researched'],[s.direct,'Direct manufacturers'],[s.imp,'Importer-operated brands'],[s.ext,'With extended cover']].forEach(([n,l])=>{const d=el('div','stat');d.append(el('b','',String(n)),el('span','',l));g.append(d)});ov.append(g);
  ov.append(el('div','mut','Across Ireland and the UK there are '+new Set(D.map(b=>b.n)).size+' brands in the data.'));r.append(ov);
@@ -242,14 +249,14 @@ function rInsights(){const r=$('ins');r.replaceChildren();const s=stats();if(!s.
  const exl=s.a.filter(b=>b[C].ext&&b[C].my>b[C].sy).sort((p,q)=>q[C].my-p[C].my||p.n.localeCompare(q.n)).slice(0,8);
  const c4=el('div','card');c4.append(el('h2','','Extended warranty leaders'),el('p','mut','The most cover you can reach by servicing with the brand.'),
   rankList(exl,'my',b=>{const x=b[C],i=x.items.find(i=>/servic|relax|extend|we care|renew|care|up to \d+/i.test(i.d)&&!/battery/i.test(i.d));return i?i.d:x.std},v=>'up to '+v+' years'));r.append(c4);
- r.append(fresh(s));
+ r.append(groupsCard(s));r.append(fresh(s));
  const c5=el('div','card');c5.append(el('h2','','Interesting findings'));const ul=el('ul');findings(s).forEach(t=>ul.append(el('li','',t)));c5.append(ul);r.append(c5)}
 function rConf(x){const c=$('conf');c.replaceChildren();const it=x.items,all=[...it.map(i=>i.f||'Researched'),x.rc||'Researched'];
  const src=all.filter(f=>f==='Researched').length,nv=all.filter(f=>f==='Not verified').length,old=all.length-src-nv,pct=Math.round(src/all.length*100);
  const dt=it.map(i=>i.k).filter(Boolean).sort().pop()||x.checked;
- c.append(el('h2','','Research confidence'));const hd=el('div','confhd');hd.append(el('b','big',pct+'% sourced'),el('span','mut',all.length+' facts checked'));c.append(hd);
+ c.append(el('h2','','Research confidence'));const hd=el('div','confhd');hd.append(el('b','big',pct+'% confirmed'),el('span','mut',all.length+' facts checked'));c.append(hd);
  const bar=el('div','bar'),fi=el('i');fi.style.width=pct+'%';bar.append(fi);c.append(bar);
- const ul=el('ul');['\u2705 '+src+' sourced fact'+(src===1?'':'s'),'\u26a0\ufe0f '+old+' older source or sources differ','\u2753 '+nv+' not verified item'+(nv===1?'':'s'),dt?'Last checked: '+fmt(dt):''].filter(Boolean).forEach(t=>ul.append(el('li','',t)));if(dt&&(Date.now()-new Date(dt+'T12:00:00'))/864e5>90)ul.append(el('li','','\u26a0\ufe0f Last checked over 90 days ago, so it may be out of date'));c.append(ul)}
+ const ul=el('ul');['\u2705 '+src+' confirmed fact'+(src===1?'':'s'),'\u26a0\ufe0f '+old+' older source or sources differ','\u2753 '+nv+' not yet verified',dt?'Last checked: '+fmt(dt):''].filter(Boolean).forEach(t=>ul.append(el('li','',t)));if(dt&&(Date.now()-new Date(dt+'T12:00:00'))/864e5>90)ul.append(el('li','','\u26a0\ufe0f Last checked over 90 days ago, so it may be out of date'));c.append(ul)}
 function pills(){const p=$('pills');p.replaceChildren();if(!D.length)return;
  [new Set(D.map(b=>b.n)).size+' brands researched','Ireland & UK',UPD?'Updated '+new Date(UPD+'T12:00:00').toLocaleDateString('en-IE',{month:'long',year:'numeric'}):'Updated regularly'].forEach(t=>p.append(el('span','pill',t)))}
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -263,7 +270,7 @@ async function shareBrand(n){const url=location.href.split('#')[0]+'#/'+C+'/'+sl
  try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){toast('Copy this link: '+url,'',null,true)}}
 function openBrand(n){V='brands';SEL=n;setHash(true);render();scrollTo(0,0)}
 let FQ={p:[],t:'any',m:0};
-const FPR=[['sy','Longest standard warranty'],['my','Most cover with servicing'],['by','Strong battery warranty'],['dir','Run directly by the manufacturer'],['src','Well-sourced information']];
+const FPR=[['sy','Longest standard warranty'],['my','Most cover with servicing'],['by','Strong battery warranty'],['dir','Run directly by the manufacturer'],['src','Mostly confirmed information']];
 function rFinder(){const r=$('fnd');r.replaceChildren();
  const q=(t,s)=>{const c=el('div','card');c.append(el('h2','',t));if(s)c.append(el('div','mut',s));return c};
  const chips=(c,items,on,fn)=>{const row=el('div','chips');items.forEach(([k,l])=>{const b=el('button',on(k)?'on':'',l);b.onclick=()=>fn(k);row.append(b)});c.append(row)};
@@ -273,10 +280,10 @@ function rFinder(){const r=$('fnd');r.replaceChildren();
  const a=L(),mx=k=>Math.max(1,...a.map(b=>b[C][k])),M={sy:mx('sy'),my:mx('my'),by:mx('by')},pr=FQ.p.length?FQ.p:['sy','my'];
  const sc=b=>{const x=b[C];return pr.reduce((t,k)=>t+(k==='dir'?(x.r==='direct'?1:0):k==='src'?(x.items.length?x.items.filter(i=>!i.f||i.f==='Researched').length/x.items.length:0):x[k]/M[k]),0)/pr.length};
  const rows=a.filter(b=>b[C].sy>=FQ.m&&(FQ.t!=='ev'||b[C].by>0)).map(b=>({b,s:sc(b)})).sort((p,q)=>q.s-p.s||p.b.n.localeCompare(q.b.n)).slice(0,6);
- const c4=el('div','card');c4.append(el('h2','','Your shortlist \u00b7 '+CN[C]));
- if(!rows.length)c4.append(el('p','mut','No brands match those choices. Try a lower minimum warranty.'));
+ const c4=el('div','card');c4.append(el('h2','','Your shortlist \u00b7 '+CN[C]),el('div','mut','The match percentage shows how closely each brand fits your choices. The ticks show why it was recommended.'));
+ if(!rows.length)c4.append(el('p','mut','No brands match those choices. Try a lower minimum warranty or fewer priorities.'));
  else{const ol=el('ol','rank');rows.forEach((o,i)=>{const x=o.b[C],li=el('li'),d=el('div','rk');li.style.cursor='pointer';
-  d.append(el('b','',o.b.n),el('div','mut',[x.sy?x.sy+' yrs standard':'',x.my>x.sy?'up to '+x.my+' with servicing':'',x.by?x.by+' yrs battery':'',x.r==='direct'?'direct':'importer'].filter(Boolean).join(' \u00b7 ')));
+  d.append(el('b','',o.b.n),el('div','mut','Why recommended:'));{const ul2=el('ul','why');why(x).forEach(t=>ul2.append(el('li','',t)));d.append(ul2)}
   li.append(el('span','n',i<3?MED[i]:String(i+1)),mono(o.b.n,34),d,el('span','v',Math.round(o.s*100)+'% match'));li.onclick=()=>openBrand(o.b.n);ol.append(li)});c4.append(ol)}
  c4.append(el('div','mut','Matches are worked out only from the warranty and operator data in this app. They don\u2019t reflect the cars themselves. Tap a brand for details.'));r.append(c4)}
 function fresh(s){const dts=s.a.map(b=>({b,d:b[C].items.map(i=>i.k).filter(Boolean).sort().pop()||b[C].checked})).filter(o=>o.d);
@@ -284,32 +291,70 @@ function fresh(s){const dts=s.a.map(b=>({b,d:b[C].items.map(i=>i.k).filter(Boole
  const blk=(t,list)=>{c.append(el('b','',t));const ul=el('ul');list.forEach(o=>ul.append(el('li','',o.b.n+' \u2013 '+fmt(o.d))));c.append(ul)};
  blk('Most recently checked',[...dts].sort((p,q)=>q.d.localeCompare(p.d)||p.b.n.localeCompare(q.b.n)).slice(0,5));
  blk('Longest since checked',[...dts].sort((p,q)=>p.d.localeCompare(q.d)||p.b.n.localeCompare(q.b.n)).slice(0,3));return c}
+function saName(x){const t=[...x.items.map(i=>i.d),...(x.perks||[]),x.std||''].join(' | '),m=t.match(/toyota relax|lexus relax|we care|peugeot care|service[- ]activated|dacia zen|relax/i);if(!m)return'';const s=m[0].toLowerCase();
+ return s==='toyota relax'?'Toyota Relax':s==='lexus relax'?'Lexus Relax':s==='we care'?'We Care':s==='peugeot care'?'Peugeot Care':s==='dacia zen'?'Dacia Zen':s==='relax'?'Relax':'Service Activated Warranty'}
+function roadYrs(x){const r=x.items.find(i=>i.s==='benefit'&&i.c==='Roadside');return r?(num(r.d)[0]||0):0}
+function brandSummary(x){const a=L().map(b=>b[C].sy).filter(v=>v>0),avg=a.reduce((t,v)=>t+v,0)/(a.length||1);
+ if(!x.sy&&!x.my)return'Warranty details for this brand are still being researched.';
+ let lead;const tail=[];
+ if(x.sy>=7)lead='One of the strongest standard warranties available, with '+x.sy+' years of cover from new';
+ else if(x.sa&&x.my>=x.sy+3&&x.sy<=5){lead=(x.sy>=avg?'Solid':'Average')+' standard warranty ('+x.sy+' years) but excellent long-term protection through '+x.sa+' service-activated cover, up to '+x.my+' years'}
+ else if(x.sy>=6)lead='A strong '+x.sy+'-year standard warranty';
+ else if(x.by>=8&&x.sy&&x.sy<=4)lead='A strong battery warranty ('+x.by+' years), though standard vehicle cover ('+x.sy+' years) is shorter than some rivals';
+ else if(x.sy>=5)lead='A good '+x.sy+'-year standard warranty';
+ else lead=x.sy?'A '+x.sy+'-year standard warranty':'Standard warranty details are still being researched';
+ if(x.by>=8&&!/battery warranty/.test(lead))tail.push((/^(8|11|18)/.test(String(x.by))?'an ':'a ')+x.by+'-year battery warranty');
+ const ry=roadYrs(x);if(ry>=3)tail.push(ry+' years of roadside assistance');
+ if(x.sa&&x.my>x.sy&&!/service-activated/.test(lead))tail.push('service-activated cover up to '+x.my+' years');
+ return lead+(tail.length?', with '+tail.join(' and '):'')+'. '+(x.r==='direct'?'Run directly by the manufacturer.':'Operated by an independent importer'+(x.w?' ('+x.w+')':'')+'.')}
+const SANOTE='Warranty cover can be renewed when the vehicle is serviced at authorised dealers, subject to manufacturer conditions.';
+function takeaways(s){const o=[],ms=s.maxN('sy'),mm=s.maxN('my');
+ if(ms.m)o.push(nl(ms.names)+(ms.names.length>1?' offer':' offers')+' the longest standard warranty ('+ms.m+' years).');
+ if(mm.m>ms.m)o.push(nl(mm.names)+' offer'+(mm.names.length>1?'':'s')+' the longest cover with dealer servicing, up to '+mm.m+' years.');
+ const bl=s.a.filter(b=>b[C].by>0),bm=mode(bl.map(b=>b[C].by));if(bm&&bm.c/bl.length>=.5)o.push('Most EV battery warranties are '+bm.v+' years ('+bm.c+' of '+bl.length+' brands).');
+ if(s.n)o.push('Importers run '+s.imp+' of '+s.n+' brands in '+CN[C]+' ('+Math.round(s.imp/s.n*100)+'%).');return o}
+function homeStats(){const b=$('hstats');b.replaceChildren();const s=stats();if(!s.n)return;
+ const g=el('div','sc');g.style.margin='14px 0';[[s.n,'Brands researched'],[s.direct,'Direct manufacturer operations'],[s.imp,'Importer-operated brands'],[s.maxN('my').m+' yrs','Longest cover found']].forEach(([n,l])=>{const d=el('div','stat');d.append(el('b','',String(n)),el('span','',l));g.append(d)});b.append(g);
+ const c=el('div','card');c.append(el('h2','','Key takeaways \u00b7 '+CN[C]));const ul=el('ul');takeaways(s).forEach(t=>ul.append(el('li','',t)));c.append(ul);b.append(c)}
+function groupsCard(s){const m={};s.a.forEach(b=>{const w=(b[C].w||'').trim();if(w)(m[w]=m[w]||[]).push(b.n)});
+ const gs=Object.entries(m).filter(([w,l])=>l.length>1).sort((p,q)=>q[1].length-p[1].length||p[0].localeCompare(q[0]));
+ const c=el('div','card');c.append(el('h2','','Major automotive groups'),el('div','mut','Brands that share an operator in '+CN[C]+'. One company often looks after several brands, so it is worth knowing who stands behind them.'));
+ if(!gs.length){c.append(el('p','mut','No shared operators found for this country.'));return c}
+ const ul=el('ul');gs.forEach(([w,l])=>{const li=el('li');li.append(el('b','',w+' ('+l.length+' brands)'),el('div','mut',l.join(', ')));ul.append(li)});c.append(ul);return c}
+function why(x){const pr=FQ.p.length?FQ.p:['sy','my'],o=[],add=(ok,t)=>o.push((ok?'\u2713 ':'\u2013 ')+t);
+ if(x.sy>=5)add(true,x.sy+' year standard warranty');else if(pr.includes('sy'))add(false,x.sy?'Shorter standard warranty ('+x.sy+' years)':'Standard warranty not found');
+ if(x.by>=8)add(true,x.by+' year battery warranty');else if(pr.includes('by')||FQ.t==='ev')add(false,x.by?'Battery warranty of '+x.by+' years':'No battery warranty found');
+ if(x.r==='direct')add(true,'Manufacturer operated');else if(pr.includes('dir'))add(false,'Run by an independent importer');
+ if(x.sa)add(true,'Service activated extension available (up to '+x.my+' years)');else if(pr.includes('my'))add(false,'No service-activated extension found');
+ const ok=x.items.filter(i=>!i.f||i.f==='Researched').length,p=x.items.length?Math.round(ok/x.items.length*100):0;
+ if(x.items.length&&p>=80)add(true,p+'% of facts confirmed');else if(pr.includes('src'))add(false,x.items.length?p+'% of facts confirmed':'No confirmed facts yet');
+ return o}
 function rBrands(){const d=SEL&&L().find(b=>b.n===SEL);
- $('list').hidden=!!d;$('detail').hidden=!d;$('q').parentElement.hidden=!!d;
+ $('list').hidden=!!d;$('detail').hidden=!d;$('hstats').hidden=!!d;$('findcta').hidden=!!d;if(!d)homeStats();$('q').parentElement.hidden=!!d;
  if(d){const x=d[C];$('bn').replaceChildren(mono(d.n,46),d.n);const bb=$('bb');bb.className='badge '+x.r;
-  bb.textContent=(x.r==='direct'?'Run directly by the manufacturer':'Run by an import agent')+(x.rc==='Not verified'?' (not verified)':'');
-  $('bw').textContent=x.w;$('bnote').textContent=x.note;const lk=$('links');lk.replaceChildren();[['web','\u{1F310} Official website'],['used','\u{1F698} Approved used'],['off','\u{1F3F7}\uFE0F Latest offers and finance']].forEach(([k,l])=>{const v=x[k];if(!v)return;const a=el('a','back',l+(v.c==='Not verified'?' (link not checked)':''));a.href=v.u;a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';lk.append(a)});if(!x.used){const a=el('a','back','\u{1F698} Approved used (web search) \u2197');a.href='https://www.google.com/search?q='+encodeURIComponent(d.n+' approved used cars '+CN[C]);a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';lk.append(a)}
+  bb.textContent=(x.r==='direct'?'Run directly by the manufacturer':'Run by an import agent')+(x.rc==='Not verified'?' (not yet verified)':'');
+  $('bsum').textContent=brandSummary(x);{const sa=$('bsa');sa.replaceChildren();if(x.sa){const d2=el('div','sa');d2.append(el('b','','\u{1F527} Service Activated Warranty'+(x.sa!=='Service Activated Warranty'?' ('+x.sa+')':'')),el('div','mut',SANOTE));sa.append(d2)}}$('bw').textContent=x.w;$('bnote').textContent=x.note;const lk=$('links');lk.replaceChildren();[['web','\u{1F310} Official website'],['used','\u{1F698} Approved used'],['off','\u{1F3F7}\uFE0F Latest offers and finance']].forEach(([k,l])=>{const v=x[k];if(!v)return;const a=el('a','back',l+(v.c==='Not verified'?' (link not checked)':''));a.href=v.u;a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';lk.append(a)});if(!x.used){const a=el('a','back','\u{1F698} Approved used (web search) \u2197');a.href='https://www.google.com/search?q='+encodeURIComponent(d.n+' approved used cars '+CN[C]);a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';lk.append(a)}
  if(x.ou){const a=el('a','back','Operator source \u2197');a.href=x.ou;a.target='_blank';a.rel='noopener noreferrer';a.style.textDecoration='none';lk.append(a)}rDetail(x);{const sb=el('button','back','Share \u2197');sb.onclick=()=>shareBrand(d.n);$('links').append(sb)}return}
  {const s=stats(),m=s.maxN('sy'),hl=$('hl');hl.replaceChildren();if(m.m){hl.append('Longest standard warranty: ',el('b','',nl(m.names)),' \u2013 '+m.m+' years')}}
  const cr=$('chips');cr.replaceChildren();const ab=el('button',F.length?'':'on','All');ab.onclick=()=>{F=[];rBrands()};cr.append(ab);
  FL.forEach(([k,l])=>{const b=el('button',F.includes(k)?'on':'',l);b.onclick=()=>{if(F.includes(k))F=F.filter(z=>z!==k);else{F=F.filter(z=>!(k==='direct'&&z==='importer')&&!(k==='importer'&&z==='direct'));F.push(k)}rBrands()};cr.append(b)});
  const q=Q.trim().toLowerCase(),l=$('list');l.replaceChildren();
  const rows=L().filter(b=>pass(b)&&qmatch(b,q));
- if(!rows.length)l.append(el('p','mut','No brands match.'));
+ if(!rows.length)l.append(el('p','mut','No brands match your search or filters. Try removing a filter or searching by manufacturer name.'));
  rows.forEach(b=>{const x=b[C],i=el('button','item');const t=el('div');t.append(el('b','',b.n+' '+TI(allSrc(x)?'Researched':'Older source')));
-  const st=el('div','stats');[['Standard',x.sy?x.sy+' yrs':'\u2014'],['Maximum',x.my?x.my+' yrs':'\u2014'],['Battery',x.by?x.by+' yrs':'\u2014']].forEach(([l,v])=>{const d=el('div');d.append(el('b','',v),l);st.append(d)});t.append(st);
+  const st=el('div','stats');[['Standard',x.sy?x.sy+' yrs':'\u2014'],['Maximum',x.my?x.my+' yrs':'\u2014'],['Battery',x.by?x.by+' yrs':'\u2014']].forEach(([l,v])=>{const d=el('div');d.append(el('b','',v),l);st.append(d)});t.append(st);if(x.sa){const tg=el('span','tagsa','\u{1F527} Service activated');tg.title=SANOTE;t.append(tg)}
   i.append(mono(b.n),t,el('span','tag '+x.r,x.r==='direct'?'Direct':'Importer'));i.onclick=()=>{SEL=b.n;setHash(true);rBrands();scrollTo(0,0)};l.append(i)})}
 function rCompare(){const box=$('cps');box.replaceChildren();
  CP.forEach((v,i)=>{const s=el('select');s.append(new Option(i?'Add another brand (optional)':'Choose a brand',''));
   L().forEach(b=>s.append(new Option(b.n,b.n)));s.value=v;s.onchange=()=>{CP[i]=s.value;rCompare()};box.append(s)});
  const cols=CP.map(n=>L().find(b=>b.n===n)).filter(Boolean),t=$('ctab');t.replaceChildren();
- if(cols.length<2){t.append(el('p','mut','Pick at least two brands to compare.'));return}
+ if(cols.length<2){t.append(el('p','mut','Choose at least two brands above to see them side by side.'));return}
  const sm=el('div','sum');
  const best=(k,lab)=>{const m=Math.max(0,...cols.map(b=>b[C][k]));if(!m)return lab+': not found';return lab+': '+nl(cols.filter(b=>b[C][k]===m).map(b=>b.n))+' ('+m+' years)'};
  const ex=cols.filter(b=>b[C].my>b[C].sy),exm=Math.max(0,...ex.map(b=>b[C].my));
  [best('sy','Best standard warranty'),best('by','Best battery warranty'),exm?'Best extended cover: '+nl(ex.filter(b=>b[C].my===exm).map(b=>b.n))+' (up to '+exm+' years)':'Best extended cover: no extension found'].forEach(s=>{const i=s.indexOf(':'),d=el('div');d.append(el('b','',s.slice(0,i+1)),s.slice(i+1));sm.append(d)});t.append(sm);
  const tb=el('table','cmp'),hr=el('tr');hr.append(el('th'));cols.forEach(b=>{const th=el('th');th.append(mono(b.n,32),el('div','',b.n));hr.append(th)});tb.append(hr);
- const rows=[['Run by',x=>[(x.r==='direct'?'Direct':'Importer')+(x.rc==='Not verified'?' (not verified)':'')]],['Operator',x=>[x.w]],
+ const rows=[['Run by',x=>[(x.r==='direct'?'Direct':'Importer')+(x.rc==='Not verified'?' (not yet verified)':'')]],['Operator',x=>[x.w]],
   ['Standard',x=>[x.std||'Not found'],'sy'],['Longest cover',x=>[x.my>x.sy?'Up to '+x.my+' years with servicing':'No extension found'],'my'],['Other cover',x=>x.other.length?x.other:['None found']],['EV battery',x=>x.bt.length?x.bt:['None found'],'by'],['Benefits',x=>x.perks.length?x.perks:['None found']]];
  rows.forEach(([lab,f,key])=>{const r=el('tr');r.append(el('th','r',lab));const vals=key?cols.map(b=>b[C][key]):[],m=Math.max(0,...vals);
   cols.forEach((b,ci)=>{const td=el('td');if(key&&m>0&&vals[ci]===m&&vals.filter(v=>v===m).length<cols.length)td.className='win';f(b[C]).forEach((s,i)=>{if(i)td.append(el('br'),el('br'));td.append(s)});r.append(td)});tb.append(r)});t.append(tb)}
@@ -321,14 +366,14 @@ function rRank(){btnRow('rk',RKL,RK,k=>{RK=k;rRank()});$('rctx').textContent=RCT
   const li=el('li'),d=el('div','rk');d.append(el('b','',b.n));d.append(el('div','mut',RK==='by'?x.bt[0]||x.std:x.std));
   const bar=el('div','bar'),fi=el('i');fi.style.width=Math.max(6,Math.round(x[RK]/mx*100))+'%';bar.append(fi);d.append(bar);
   li.append(el('span','n',ds[i]<=3?MED[ds[i]-1]:String(ds[i])),mono(b.n,34),d,el('span','v',x[RK]+' years'));o.append(li)});
- if(!o.children.length)o.append(el('li','mut','No data for this country yet.'))}
+ if(!o.children.length)o.append(el('li','mut','No brands have data for this ranking yet. Try another ranking mode, or switch country.'))}
 let SC=[],PT='all';
 const PL=[['all','All'],['Electric','Electric'],['Plug-in hybrid','Plug-in hybrid'],['Hybrid','Hybrid'],['Petrol and diesel','Petrol and diesel']];
 function parseSchemes(rows){const h=rows[0].map(x=>x.trim().toLowerCase()),i=n=>h.indexOf(n);
  return rows.slice(1).map(r=>({c:(r[i('country')]||'').trim(),p:(r[i('powertrain')]||'').trim(),s:(r[i('scheme')]||'').trim(),d:(r[i('detail')]||'').trim(),f:(r[i('confidence')]||'').trim(),src:(r[i('source')]||'').trim(),t:(r[i('last checked')]||'').trim()})).filter(x=>x.c&&x.d)}
 function rSupport(){btnRow('sch',PL,PT,k=>{PT=k;rSupport()});const l=$('sl');l.replaceChildren();
  const cn=C==='uk'?'UK':'Ireland',rows=SC.filter(x=>x.c.toLowerCase()===cn.toLowerCase()&&(PT==='all'||x.p===PT));
- if(!rows.length)l.append(el('p','mut','Nothing listed for this selection yet.'));
+ if(!rows.length)l.append(el('p','mut','No schemes are listed for this selection. Try another type of car, or switch country.'));
  rows.forEach(x=>{const c=el('div','card');c.append(el('h2','',(PI[x.p]||'')+' '+x.p),el('b','',x.s),el('p','',x.d));
   c.append(el('div','mut',(x.f&&x.f!=='Researched'?x.f+'. ':'')+(x.src?x.src+'. ':'')+(x.t?'Checked '+fmt(x.t)+'.':'')));l.append(c)});
  l.append(el('p','mut','Schemes and tax rules change often, so check the government website before you buy.'))}
@@ -375,7 +420,7 @@ function rValue(){vTools();if(!$('vform').children.length)buildValue();
 function calc(){const r=$('vres');r.replaceChildren();
  const price=+$('vprice').value,yr=+$('vyear').value,miles=+$('vmiles').value,avg=+$('vavg').value||1,uk=C==='uk',cur=uk?'\u00a3':'\u20ac',u=uk?'miles':'km';
  const mt=$('vmiles').value;
- if(!price||!yr||mt===''||yr<1970){r.append(el('p','mut','Enter the year, mileage and price to see an estimate.'));return}
+ if(!price||!yr||mt===''||yr<1970){r.append(el('p','mut','Enter the year, mileage and original price above to see a value.'));return}
  const age=PLATE&&PLATE.year===yr?PLATE.age:yrs(new Date(yr,5,30)),fuel=FUELS.find(x=>x[0]===$('vfuel').value)[2];
  const e=estimate({age,miles,avg,price,fuel,make:$('vmake').value}),rd=v=>cur+(Math.round(v/50)*50).toLocaleString('en-IE');
  const c=el('div','card');c.append(el('h2','','Rough estimate (beta)'),el('b','','Retail value about '+rd(e.mid*.85)+' to '+rd(e.mid*1.15)),el('p','','Likely trade-in offer about '+rd(e.mid*.75)+' to '+rd(e.mid*.85)));
@@ -402,18 +447,18 @@ function rUsed(){const R=$('ubx'),sv=ubGet(),cs=C==='uk'?'\u00a3':'\u20ac';
  if(!UBS){UBS=true;if(sv.sell&&sv.sell.c===C)UB.a=String(sv.sell.trade);if(sv.buy&&sv.buy.c===C)UB.b=String(sv.buy.trade)}
  R.replaceChildren();
  const how=el('div','card');how.append(el('h2','','How this works'),el('p','','A dealer adds a markup to what they paid for a car. This page estimates how much of that markup is reasonable, and how much you can challenge.'));
- const ol=el('ol');['In the Estimate tab, enter your own car and tap \u201cUse as the car I\u2019m selling\u201d.','Enter the car you want to buy and tap \u201cUse as the car I\u2019m buying\u201d. Both cars are valued at trade-in price, so neither includes a dealer\u2019s profit.','Below, enter the dealer\u2019s asking price (the full price they are advertising) and, if you have one, their offer for your car.','Read the summary, then the negotiation position.'].forEach(t=>ol.append(el('li','',t)));how.append(ol);
- const sn=[sv.sell&&sv.sell.c===C?'Your car: '+(sv.sell.label||'saved'):'',sv.buy&&sv.buy.c===C?'Car you want: '+(sv.buy.label||'saved'):''].filter(Boolean);if(sn.length)how.append(el('div','mut','Saved from the Estimate tab. '+sn.join(' \u00b7 ')));R.append(how);
+ const ol=el('ol');['In the Value Check tab, enter your own car and tap \u201cUse as the car I\u2019m selling\u201d.','Enter the car you want to buy and tap \u201cUse as the car I\u2019m buying\u201d. Both cars are valued at trade-in price, so neither includes a dealer\u2019s profit.','Below, enter the dealer\u2019s asking price (the full price they are advertising) and, if you have one, their offer for your car.','Read the summary, then the negotiation position.'].forEach(t=>ol.append(el('li','',t)));how.append(ol);
+ const sn=[sv.sell&&sv.sell.c===C?'Your car: '+(sv.sell.label||'saved'):'',sv.buy&&sv.buy.c===C?'Car you want: '+(sv.buy.label||'saved'):''].filter(Boolean);if(sn.length)how.append(el('div','mut','Saved from the Value Check tab. '+sn.join(' \u00b7 ')));R.append(how);
  const inp=el('div','card');inp.append(el('h2','','Your numbers ('+cs+')'));const g=el('div','sel2');
  const fld=(k,lab,help,ph)=>{const w=el('div');w.append(el('b','',lab),el('div','mut',help));const i=el('input','in');i.type='number';i.inputMode='decimal';i.placeholder=ph||'';i.value=UB[k];i.style.marginTop='6px';i.oninput=()=>{UB[k]=i.value;ubCalc()};w.append(i);g.append(w)};
- fld('a','Trade-in value of your car','What a dealer would pay for it. From the Estimate tab.','e.g. 7,800');
- fld('b','Trade-in value of the car you want','Roughly what the dealer paid for it, with no profit added. From the Estimate tab.','e.g. 11,700');
+ fld('a','Trade-in value of your car','What a dealer would pay for it. From the Value Check tab.','e.g. 7,800');
+ fld('b','Trade-in value of the car you want','Roughly what the dealer paid for it, with no profit added. From the Value Check tab.','e.g. 11,700');
  fld('p','Dealer\u2019s asking price','The full price the dealer is advertising.','e.g. 16,500');
  fld('t','Dealer\u2019s offer for your car (optional)','Leave blank to assume they pay your estimate.','');
  inp.append(g);R.append(inp);const out=el('div');out.id='ubo';R.append(out);ubCalc()}
 function ubCalc(){const o=$('ubo');if(!o)return;const act=document.activeElement&&document.activeElement.id;o.replaceChildren();const cs=C==='uk'?'\u00a3':'\u20ac',L=UBL[C],M=v=>(v<0?'-':'')+cs+(Math.round(Math.abs(v)/10)*10).toLocaleString('en-IE'),n=k=>UB[k]===''?NaN:+UB[k];
  const A=n('a'),B=n('b'),P=n('p');const noOffer=isNaN(n('t'));let T=n('t');if(noOffer)T=A;
- if(isNaN(A)||isNaN(B)||isNaN(P)||!(B>0)||!(P>0)){o.append(el('p','mut','Enter the first three values above to see the results.'));return}
+ if(isNaN(A)||isNaN(B)||isNaN(P)||!(B>0)||!(P>0)){o.append(el('p','mut','Enter the value of your car, the car you want and the dealer\u2019s asking price above to see the results.'));return}
  const d1=B-A,mk=P-B,loss=A-T,tot=(P-T)-d1,mkp=Math.round(mk/B*100);
  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v)),R0=B/.8,W=clamp(.025*R0,L.war[0],L.war[1]),Rp=clamp(.06*R0,L.prep[0],L.prep[1]),Mg=.11*R0;
  const wv=isNaN(n('w'))?W:n('w'),rv=isNaN(n('r'))?Rp:n('r'),mv=isNaN(n('m'))?Mg:n('m'),tl=rv+wv+mv,excess=mk-tl;
@@ -446,11 +491,12 @@ function ubCalc(){const o=$('ubo');if(!o)return;const act=document.activeElement
   noOffer?'Your car: no dealer offer entered. Ask what they will give for it and compare it with your estimate of '+M(A)+'.':'Your car: the dealer offers '+M(T)+' against your estimate of '+M(A)+(T<A?', which is '+M(A-T)+' short. Ask them to justify the gap or raise it.':'.'),
   'What to say: point to comparable listings, ask for the price breakdown, and ask for extras in place of a price cut if they will not move on price.'
  ].forEach(t=>rs.append(el('li','',t)));c3.append(el('h2','','Arguments you can use'),rs);
- c3.append(el('div','mut','A rough guide only. Real dealer costs and margins vary a lot, and both car values come from the Estimate tab, which is itself a rough estimate. It is not financial advice.'));o.append(c3);
+ c3.append(el('div','mut','A rough guide only. Real dealer costs and margins vary a lot, and both car values come from the Value Check tab, which is itself a rough estimate. It is not financial advice.'));o.append(c3);
  if(act&&act.startsWith('ubc')){const f=$(act);if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}}
 function render(){seg();pills();
- btnRow('tabs',[['brands','Brands'],['compare','Compare'],['rank','Ranking'],['insights','Insights'],['support','Support'],['value','Estimate'],['used','Used buyer']],V,k=>{V=k;render()});
- $('tabs').hidden=HELP;['brands','compare','rank','insights','support','value','used','help','finder'].forEach(v=>$('v-'+v).hidden=(HELP?'help':V)!==v);
+ const GR=[['research','Research',[['brands','Brands'],['compare','Compare'],['rank','Ranking']]],['buying','Buying',[['value','Value Check'],['used','Used buyer']]],['info','Information',[['insights','Insights'],['support','Government support']]]],cg=GR.find(g=>g[2].some(t=>t[0]===V))||GR[0];
+ btnRow('tabs',GR.map(g=>[g[0],g[1]]),cg[0],k=>{V=GR.find(z=>z[0]===k)[2][0][0];render()});btnRow('subtabs',cg[2],V,k=>{V=k;render()});
+ $('tabs').hidden=HELP;$('subtabs').hidden=HELP;['brands','compare','rank','insights','support','value','used','help','finder'].forEach(v=>$('v-'+v).hidden=(HELP?'help':V)!==v);
  if(HELP)rHelp();else ({brands:rBrands,compare:rCompare,rank:rRank,insights:rInsights,finder:rFinder,support:rSupport,value:rValue,used:rUsed})[V]();
  $('foot').textContent=(C==='uk'?'Mileage limits in the UK are in miles. ':'Irish limits are usually in km (1 mile is about 1.6 km). ')+'Years are read from the warranty text, so check the brand\u2019s '+CN[C]+' site for your car.'}
 $('q').oninput=e=>{Q=e.target.value;rBrands()};
