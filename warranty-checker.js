@@ -17,7 +17,7 @@
 
   const CMAP = { Verified: 'Researched', Unconfirmed: 'Not verified', 'Conflicting sources': 'Sources differ', Assumed: 'Not verified' };
   const KM_PER_MILE = 1.609344;
-  const SUPPLIED = /source not stated|supplied data update/i;
+  const SUPPLIED = /source not stated|supplied data update|^assumed\b/i;
 
   /* Is a source independently identifiable? A clickable link is not required:
      a named, credible source is enough. Supplied material with no stated

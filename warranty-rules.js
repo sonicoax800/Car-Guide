@@ -57,9 +57,10 @@
   function sourceCategory(row, runBy) {
     const t = (row['Source type'] || '').toLowerCase();
     if (t === 'assumed') return 'No published source (assumed)';
-    if (!row['Source link'] && /source not stated|supplied data update/i.test(row.Source || '')) return 'Supplied data, source not stated';
+    if (!row['Source link'] && /source not stated|supplied data update|^assumed\b/i.test(row.Source || '')) return 'Supplied data, source not stated';
     if (t === 'official or company') return runBy === 'Importer' ? 'Official importer documentation' : 'Manufacturer documentation';
     if (t === 'press or guide') return 'Independent automotive reporting';
+    if (t === 'dealer or retailer') return 'Other published information';
     if (/gov|seai|revenue|dvla|ofgem/i.test(row['Source'] || '')) return 'Government documentation';
     return 'Other published information';
   }
@@ -150,7 +151,7 @@
       if (C === 'Standard') return 'Standard';
       if (C === 'Battery') {
         if (/components/i.test(t)) return 'Other';
-        if (/^(phev|hybrid)\b/i.test(t)) return 'Hybrid or PHEV battery';
+        if (/^(phev|hybrid|plug-in hybrid)\b/i.test(t)) return 'Hybrid or PHEV battery';
         return 'EV battery';
       }
       if (C === 'Corrosion') return 'Corrosion';

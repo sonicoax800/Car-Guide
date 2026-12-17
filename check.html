@@ -20,7 +20,7 @@ small{color:#5d6d7e}
 <script src="warranty-rules.js"></script>
 <script src="warranty-checker.js"></script>
 <script>
-const SEC=['Run by','Operator','Note','Website','Offers','Approved used','Warranty','Benefit','Powertrain'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
+const SEC=['Run by','Operator','Note','Website','Offers','Approved used','Warranty','Benefit','Powertrain'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Dealer or retailer','Assumed'],CTRY=['Ireland','UK'];
 const WC=['Standard','Battery','Corrosion','Paint','Extended','Other'],BC=['Roadside','Charging','Servicing','Other'];
 const HDR=['Brand','Country','Section','Detail','Confidence','Source','Last checked','Category','Source type','Source link'];
 function parse(t){t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],f='',q=false;
@@ -48,7 +48,7 @@ function check(text){const E=[],W=[];const rows=parse(text);if(!rows.length)retu
   const t=g(c.t);if(!/^\d{4}-\d{2}-\d{2}$/.test(t)||isNaN(new Date(t)))E.push(lab+': last checked must look like 2026-12-04');else{const dt=new Date(t+'T12:00:00');if(dt>new Date(today.getTime()+2*864e5))W.push(lab+': last checked is more than a day in the future');if((today-dt)/864e5>90)old++}
   if(c.k>=0){const k=g(c.k);if(S==='Warranty'&&!WC.includes(k))E.push(lab+': warranty category "'+k+'" is not recognised');if(S==='Benefit'&&!BC.includes(k))E.push(lab+': benefit category "'+k+'" is not recognised')}
   if(c.y>=0&&!ST.includes(g(c.y)))W.push(lab+': source type "'+g(c.y)+'" is not recognised');
-  if(S==='Run by'&&!['Direct','Importer'].includes(D))E.push(lab+': Run by must be Direct or Importer');
+  if(S==='Run by'&&!['Direct','Importer','Retailer'].includes(D))E.push(lab+': Run by must be Direct, Importer or Retailer');
   if(S==='Powertrain'&&!D.split(/[;,]/).map(x=>x.trim()).filter(Boolean).every(x=>['Petrol','Diesel','Hybrid','Plug-in hybrid','Battery electric'].includes(x)))E.push(lab+': Powertrain must list Petrol, Diesel, Hybrid, Plug-in hybrid or Battery electric, separated by semicolons');
   if((S==='Website'||S==='Offers'||S==='Approved used')&&!/^https:\/\//.test(D))E.push(lab+': link must start with https://');
   const u=g(c.u);if(u&&!/^https:\/\/\S+$/.test(u))E.push(lab+': source link must start with https:// and have no spaces');
