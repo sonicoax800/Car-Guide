@@ -261,7 +261,7 @@ const UNIT=()=>C==='uk'?'miles':'km';
 function miTxt(r){if(!r)return'';if(r.ml==='Unlimited')return'unlimited mileage';if(r.ml)return fmtN(r.ml)+' '+r.mu;return''}
 function figTxt(r,pre){if(!r||!r.y)return'';const m=miTxt(r);return(pre||'')+r.y+' years'+(m?' / '+m:'')}
 const STATUS=r=>!r?null:!r.yok?'Needs review':r.f==='Researched'?'Confirmed':r.f==='Not verified'?'Not yet verified':r.f==='Sources differ'?'Sources differ':'Older source';
-const SIC={Confirmed:'\u2705','Not yet verified':'\u2753','Sources differ':'\u26a0\ufe0f','Older source':'\u26a0\ufe0f','Needs review':'\u26a0\ufe0f'};
+const SIC={Confirmed:'\u2705','Not yet verified':'\u2753','Sources differ':'\u26a0\ufe0f','Older source':'\u26a0\ufe0f','Needs review':'\u26a0\ufe0f',Provisional:'\u26a0\ufe0f'};
 function stTag(s){const t=el('span','st'+(s==='Confirmed'?' ok':s?' wa':''),s||'Not confirmed');return t}
 const SRC_CAT=(t,x)=>t==='Official or company'?(x&&x.r==='importer'?'Official importer documentation':'Manufacturer documentation'):t==='Press or guide'?'Independent automotive reporting':t==='Assumed'?'No published source (assumed)':'Other published information';
 
@@ -532,7 +532,7 @@ function rCompare(){const box=$('cps');box.replaceChildren();const sel=cpGet(),C
 const RKL=[['sy','Standard warranty'],['my','Longest obtainable'],['by','EV battery warranty']];
 const RCTX={sy:'The manufacturer\u2019s standard warranty on a new car, in years. Unknown durations are left out, not counted as zero.',my:'The longest cover you can reach without paying for it: the standard warranty or a service-activated extension earned by servicing at an authorised dealer. Paid extensions are not included. Extensions whose type is not confirmed are shown as provisional.',by:'EV battery warranty, in years. Plug-in hybrid and hybrid battery cover is listed separately on brand pages.'};
 function fig(x,key){if(!WOK){const v=x[key];return v?{v,s:'Confirmed',how:'',sub:key==='by'?x.bt[0]||x.std:x.std}:null}
- const mk=(r,how,prov)=>r&&r.y?{v:r.y,r,s:prov?'Needs review':STATUS(r),how,sub:[figTxt(r),r.ap,r.mn,key==='by'&&r.cond?r.cond:''].filter(Boolean).join(' \u00b7 ')}:null;
+ const mk=(r,how,prov)=>r&&r.y?{v:r.y,r,s:prov?'Provisional':STATUS(r),how,sub:[figTxt(r),r.ap,r.mn,key==='by'&&r.cond?r.cond:''].filter(Boolean).join(' \u00b7 ')}:null;
  if(key==='sy')return mk(x.stdR,'Standard warranty');
  if(key==='by')return mk(x.batR,'EV battery');
  const c=[mk(x.stdR,'Standard warranty'),...x.saAll.map(r=>mk(r,'With '+(x.sa||'service-activated cover'))),x.unkR?mk(x.unkR,'Extension, type not confirmed',true):null].filter(Boolean);
