@@ -37,3 +37,7 @@ Checks and reports
 - With Node installed: node tests/run-tests.js runs the automated tests, and
   node tools/verification-report.js writes VERIFICATION-REPORT.md (records needing
   manual verification, and rows labelled Verified with no identifiable source).
+
+Status (optional section in data.csv)
+- A row with Section "Status" and Detail "Aftersales only" marks a brand that sells
+  no new cars in that country. It is labelled in the app and left out of Help me choose.

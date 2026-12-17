@@ -147,6 +147,12 @@ test('Mitsubishi Ireland: no service-activated programme in the checker', () => 
 test('Peugeot UK: Peugeot Care is service-activated, 8 years / 100,000 miles, latest all-electric models only', () => { const p = forBrand('Peugeot', 'UK').find(r => r.p === 'Service-activated'); assert.ok(p && p.y === 8 && p.ml === 100000 && /all-electric/.test(p.ap)); assert.ok(!forBrand('Peugeot', 'UK').some(r => r.p === 'Purchased extension')) });
 test('Rebuilding warranty.csv keeps the manual corrections', () => { const res = R.build(data, wrows.map(r => Object.assign({}, r))); assert.strictEqual(res.added.length, 0); assert.strictEqual(res.dropped.length, 0); const p = res.records.find(r => r.Brand === 'Peugeot' && r.Country === 'UK' && r.Programme === 'Service-activated'); assert.ok(p && p.Years === '8'); assert.ok(res.records.some(r => r.Brand === 'Mitsubishi' && r.Country === 'Ireland' && r.Programme === 'Extension (type not stated)')) });
 
+console.log('Mitsubishi (17 December 2026 update)');
+test('Mitsubishi Ireland is marked aftersales only', () => { assert.ok(data.some(d => d.Brand === 'Mitsubishi' && d.Country === 'Ireland' && d.Section === 'Status' && d.Detail === 'Aftersales only')) });
+test('Mitsubishi UK standard warranty stays 5 years / 62,500 miles, from the manufacturer manual', () => { const r = forBrand('Mitsubishi', 'UK').find(r => r.p === 'Standard'); assert.ok(r && r.y === 5 && r.ml === 62500 && /Warranty Manual/.test(r.src)) });
+test('Mitsubishi UK new Outlander 8-year package is not assumed to be service-activated', () => { const m = forBrand('Mitsubishi', 'UK'); assert.ok(m.some(r => r.p === 'Extension (type not stated)' && r.y === 8)); assert.ok(!m.some(r => r.p === 'Service-activated')) });
+test('Mitsubishi UK: under 62,500 miles in year 4 is potentially active; over it, potentially expired', () => { assert.strictEqual(orig(check('Mitsubishi', 'UK', { year: 2023, month: 6, mileage: 50000 })).status, 'Potentially active'); assert.strictEqual(orig(check('Mitsubishi', 'UK', { year: 2023, month: 6, mileage: 70000 })).status, 'Cannot determine') });
+
 console.log('Footer wording (correction 7)');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 test('The unavailable-data footer no longer says years are read from the text', () => { assert.ok(!/Years are read from the warranty text/.test(html)); assert.ok(html.includes('Structured warranty figures are unavailable. Descriptive warranty information remains accessible, but numerical calculations are disabled.')) });
