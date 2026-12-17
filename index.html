@@ -784,7 +784,7 @@ function ubCalc(){const o=$('ubo');if(!o)return;const act=document.activeElement
  if(act&&act.startsWith('ubc')){const f=$(act);if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}}
 
 /* Used Car Warranty Checker */
-let WC={make:'',year:'',month:'',miles:'',pt:'',svc:'',sa:''};
+let WC={make:'',year:'',month:'',miles:'',pt:'',svc:'',sa:'',owner:''};
 function rWcheck(){const R=$('wcx');R.replaceChildren();const u=UNIT(),list=L();if(WC.make&&!list.some(b=>b.n===WC.make))WC.make='';
  R.append(el('div','disc','This checker shows what may still apply, from the warranty terms in this app. It never guarantees that a particular car is covered.'));
  const c=el('div','card');c.append(el('h2','','Used Car Warranty Checker \u00b7 '+CN[C]),el('div','mut','Enter what you know about the car. Results use the researched terms for new cars in '+CN[C]+'.'));
@@ -796,15 +796,16 @@ function rWcheck(){const R=$('wcx');R.replaceChildren();const u=UNIT(),list=L();
  const mi=fld('wmiles','Mileage ('+u+')',numIn('','e.g. 48000',0,2000000));mi.value=WC.miles;
  const pt=fld('wpt','Powertrain',el('select'));[['','Not sure'],['ice','Petrol or diesel'],['hev','Hybrid'],['phev','Plug-in hybrid'],['ev','Electric']].forEach(([k,l])=>pt.append(new Option(l,k)));pt.value=WC.pt;
  const sv=fld('wsvc','Has it been serviced at authorised dealers throughout?',el('select'));[['','Not sure'],['yes','Yes, with records'],['no','No, or there are gaps']].forEach(([k,l])=>sv.append(new Option(l,k)));sv.value=WC.svc;
+ const ow=fld('wown','Is the car still with its first owner?',el('select'));[['','Not sure'],['first','Yes, it has never changed owner'],['later','No, it has had or will have another owner']].forEach(([k,l])=>ow.append(new Option(l,k)));ow.value=WC.owner||'';
  const sa=fld('wsa','Is a service-activated programme relevant to you?',el('select'));[['','Not sure'],['yes','Yes, show it'],['no','No']].forEach(([k,l])=>sa.append(new Option(l,k)));sa.value=WC.sa;
- [ms,yi,mo,mi,pt,sv,sa].forEach(n=>{const ev=n.tagName==='SELECT'?'onchange':'oninput';n[ev]=()=>{WC={make:ms.value,year:yi.value,month:mo.value,miles:mi.value,pt:pt.value,svc:sv.value,sa:sa.value};wcCalc()}});
+ [ms,yi,mo,mi,pt,sv,ow,sa].forEach(n=>{const ev=n.tagName==='SELECT'?'onchange':'oninput';n[ev]=()=>{WC={make:ms.value,year:yi.value,month:mo.value,miles:mi.value,pt:pt.value,svc:sv.value,owner:ow.value,sa:sa.value};wcCalc()}});
  c.append(g);R.append(c);const out=el('div');out.id='wco';R.append(out);wcCalc()}
 const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function wcCalc(){const o=$('wco');if(!o)return;o.replaceChildren();const u=UNIT();
  if(!WOK){o.append(el('p','warn',UNAV));return}
  const b=L().find(z=>z.n===WC.make);
  const qn=b&&WV?WV.issues.filter(i=>i.kind==='quarantined'&&i.brand===b.n&&i.country===(C==='uk'?'UK':'Ireland')).map(i=>i.programme):[];
- const res=WCK.evaluate({quarantined:qn,records:b?b[C].W:[],unit:u,brand:b?b.n:'',saName:b?b[C].sa:'',year:WC.year,month:WC.month,mileage:WC.miles,pt:WC.pt,svc:WC.svc,sa:WC.sa},todayIso());
+ const res=WCK.evaluate({quarantined:qn,records:b?b[C].W:[],unit:u,brand:b?b.n:'',saName:b?b[C].sa:'',year:WC.year,month:WC.month,mileage:WC.miles,pt:WC.pt,svc:WC.svc,sa:WC.sa,owner:WC.owner||''},todayIso());
  res.errors.forEach(t=>o.append(el('p','err',t)));
  if(!b||!res.ready){if(!res.errors.length)o.append(el('p','mut','Choose a manufacturer and enter the registration year and mileage to see the results.'));return}
  const x=b[C],mo=+WC.month||0,card=el('div','card');
@@ -825,7 +826,7 @@ function render(){seg();pills();
  $('csec').textContent=HELP?'Help':V==='brands'&&SEL?SEL:SECN[V]||'';
  $('tabs').hidden=HELP;$('subtabs').hidden=HELP;['brands','compare','rank','insights','support','value','used','help','finder','wcheck'].forEach(v=>$('v-'+v).hidden=(HELP?'help':V)!==v);
  if(HELP)rHelp();else ({brands:rBrands,compare:rCompare,rank:rRank,insights:rInsights,finder:rFinder,support:rSupport,value:rValue,used:rUsed,wcheck:rWcheck})[V]();
- $('foot').textContent=(C==='uk'?'Mileage limits in the UK are in miles. ':'Irish limits are usually in km (1 mile is about 1.6 km). ')+(WOK?'Warranty figures come from structured records of the researched wording, each with its own status, so check the brand\u2019s '+CN[C]+' site for your car.':'Years are read from the warranty text, so check the brand\u2019s '+CN[C]+' site for your car.')}
+ $('foot').textContent=(C==='uk'?'Mileage limits in the UK are in miles. ':'Irish limits are usually in km (1 mile is about 1.6 km). ')+(WOK?'Warranty figures come from structured records of the researched wording, each with its own status, so check the brand\u2019s '+CN[C]+' site for your car.':'Structured warranty figures are unavailable. Descriptive warranty information remains accessible, but numerical calculations are disabled.')}
 $('q').oninput=e=>{Q=e.target.value.slice(0,80);rBrands()};
 $('back').onclick=()=>{SEL=null;setHash(true);render()};
 $('whybtn').onclick=()=>xp('whybtn','whyx','Read more \u2193','Show less \u2191');$('infobtn').onclick=()=>{HELP=true;HA='disclaimer';render()};

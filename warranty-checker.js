@@ -51,7 +51,7 @@
       txt: g('Original text'), rev, yok: yv !== null && !rev
     };
   }
-  const STATUS = r => !r ? null : r.rev ? 'Needs review' : !r.yok ? 'Needs review' : r.f === 'Researched' ? 'Confirmed'
+  const STATUS = r => !r ? null : r.rev ? 'Needs review' : r.f === 'Researched' ? 'Confirmed'
     : r.f === 'Not verified' ? 'Not yet verified' : r.f === 'Sources differ' ? 'Sources differ'
     : r.f === 'Unverified source' ? 'Source not independently verified' : 'Older source';
 
@@ -115,10 +115,22 @@
     if (ts === 'expired') return { s: 'expired', why: 'The ' + r.y + '-year period has ended for any registration date you entered.' };
     if (ts === 'unclear') return { s: 'unclear', why: 'The car is close to the end of the ' + r.y + '-year period, so it depends on the exact registration date.' };
     if (ms.s === 'at' || ms.s === 'phase') return { s: 'unclear', why: cap(ms.why) + ', so it depends on the exact terms.' };
-    if (ms.s === 'unknown') return { s: 'within', why: 'The car is inside the ' + r.y + '-year period, but ' + ms.why + '.', qualified: true };
+    if (ms.s === 'unknown') return { s: 'unclear', why: 'The car is inside the ' + r.y + '-year period, but the mileage limit for this cover has not been established, so it cannot be confirmed. A blank limit is not treated as unlimited.' };
     return { s: 'within', why: 'The car is inside the ' + r.y + '-year period and ' + ms.why + '.' };
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  /* Positive results need confirmed terms and, for first-owner-only cover, a known
+     ownership position. Returns null when the positive result can stand. */
+  const restricted = r => r.tr === 'Restricted' || /first owner/i.test(r.cond || '');
+  function gate(r, owner) {
+    const st = STATUS(r);
+    if (st !== 'Confirmed') return { s: 'unclear', why: 'The recorded terms would keep the car inside this cover, but their status is "' + st.toLowerCase() + '", so cover cannot be confirmed from this information.' };
+    if (restricted(r)) {
+      if (owner === 'later') return { s: 'notransfer', why: 'This cover is recorded as first owner only, so it does not pass to a later owner, subject to confirmation of the applicable terms.' };
+      if (owner !== 'first') return { s: 'unclear', why: 'This cover is recorded as first owner only, and it is not known whether the car is still with its first owner.' };
+    }
+    return null;
+  }
   /* Which records cover this registration range? */
   function applicable(recs, range) {
     const s = toIso(range.s), e = toIso(range.e);
@@ -128,7 +140,7 @@
   }
 
   /* Main entry point.
-     inp: {records, unit:'km'|'miles', country, brand, saName, year, month, mileage, pt:''|'ice'|'hev'|'phev'|'ev', svc:''|'yes'|'no', sa:''|'yes'|'no'}
+     inp: {records, unit:'km'|'miles', country, brand, saName, year, month, mileage, pt:''|'ice'|'hev'|'phev'|'ev', svc:''|'yes'|'no', sa:''|'yes'|'no', owner:''|'first'|'later'}
      today: 'YYYY-MM-DD'. Returns {errors, ready, age, sections:[{key, head, status, tone, lines, recs}]} */
   function evaluate(inp, today) {
     const v = validate(inp, today);
@@ -154,7 +166,7 @@
       else {
         const r = ap.sure[0]; used = [r];
         if (!r.y) { status = 'Cannot determine'; lines.push('The length of cover is not confirmed.') }
-        else { const a = assess(r, range, v.mi, unit, today); status = a.s === 'within' ? 'Potentially active' : a.s === 'expired' ? 'Potentially expired' : 'Cannot determine'; tone = a.s === 'within' ? 'g' : a.s === 'expired' ? 'a' : ''; lines.push(a.why, terms(r), stNote(r)) }
+        else { let a = assess(r, range, v.mi, unit, today); const gt = a.s === 'within' ? gate(r, inp.owner) : null; const why0 = a.why; if (gt) a = gt; status = a.s === 'within' ? 'Potentially active' : a.s === 'expired' ? 'Potentially expired' : a.s === 'notransfer' ? 'Does not transfer to a later owner' : 'Cannot determine'; tone = a.s === 'within' ? 'g' : a.s === 'expired' || a.s === 'notransfer' ? 'a' : ''; lines.push(gt ? why0 : '', a.why, terms(r), stNote(r)) }
       }
       add('original', 'Original manufacturer warranty', status, tone, lines, used);
     }
@@ -169,10 +181,11 @@
         const a = assess(r, range, v.mi, unit, today), name = inp.saName || 'The programme';
         if (a.s === 'expired') { status = 'Eligibility not established'; lines.push('The car may be past the programme limit. ' + a.why) }
         else if (a.s === 'unclear') { status = 'Eligibility not established'; lines.push(a.why) }
-        else if (inp.svc === 'yes' && !r.ap && STATUS(r) === 'Confirmed' && !a.qualified) { status = 'Programme potentially available'; tone = 'g'; lines.push(name + ' may offer additional cover, subject to programme eligibility.') }
+        else if (inp.svc === 'yes' && !r.ap && !gate(r, inp.owner)) { status = 'Programme potentially available'; tone = 'g'; lines.push(name + ' may offer additional cover, subject to programme eligibility.') }
+        else if (restricted(r) && inp.owner === 'later') { status = 'Does not transfer to a later owner'; tone = 'a'; lines.push(gate(r, 'later').why) }
         else {
           status = 'Eligibility not established';
-          lines.push(r.ap ? 'The programme applies to: ' + r.ap + '.' : '', inp.svc === 'no' ? 'Gaps in authorised servicing can end eligibility.' : inp.svc === 'yes' ? '' : 'Eligibility depends on the service history, which you have not confirmed.', a.qualified ? a.why : '', stNote(r));
+          const gt = gate(r, inp.owner); lines.push(r.ap ? 'The programme applies to: ' + r.ap + '.' : '', inp.svc === 'no' ? 'Gaps in authorised servicing can end eligibility.' : inp.svc === 'yes' ? '' : 'Eligibility depends on the service history, which you have not confirmed.', gt ? gt.why : '', stNote(r));
         }
         lines.push(terms(r));
       }
@@ -191,7 +204,7 @@
         if (!withY.length) { status = 'Insufficient vehicle-specific information'; lines.push('No ' + (inp.pt === 'ev' ? 'EV' : 'hybrid or plug-in hybrid') + ' battery warranty with a confirmed period is recorded.') }
         else if (withY.length > 1 || withY.some(r => r.ap && !/plug-in/i.test(r.ap)) || withY.some(r => /varies/i.test(r.cond + r.mn))) { status = 'Insufficient vehicle-specific information'; lines.push('Battery terms depend on the model: ' + withY.map(r => r.y + ' years' + (r.ap ? ' (' + r.ap + ')' : '')).join('; ') + '. Check the terms for your exact model.') }
         else if (/depend|conditional/i.test(withY[0].cond)) { const r = withY[0]; status = 'Insufficient vehicle-specific information'; lines.push('Cover of up to ' + r.y + ' years may be available, but only under conditions.', r.cond, 'Check the applicable model-specific terms.') }
-        else { const r = withY[0], a = assess(r, range, v.mi, unit, today); status = a.s === 'within' ? 'Potentially active' : a.s === 'expired' ? 'Potentially expired' : 'Insufficient vehicle-specific information'; tone = a.s === 'within' ? 'g' : a.s === 'expired' ? 'a' : ''; lines.push(a.why, terms(r) + (r.cap ? ', minimum ' + r.cap + ' capacity' : ''), stNote(r)) }
+        else { const r = withY[0]; let a = assess(r, range, v.mi, unit, today); const gt = a.s === 'within' ? gate(r, inp.owner) : null; const why0 = a.why; if (gt) a = gt; status = a.s === 'within' ? 'Potentially active' : a.s === 'expired' ? 'Potentially expired' : a.s === 'notransfer' ? 'Does not transfer to a later owner' : 'Insufficient vehicle-specific information'; tone = a.s === 'within' ? 'g' : a.s === 'expired' || a.s === 'notransfer' ? 'a' : ''; lines.push(gt ? why0 : '', a.why, terms(r) + (r.cap ? ', minimum ' + r.cap + ' capacity' : ''), stNote(r)) }
         if (flagged.length) lines.push('Not used, because they are waiting for a manual check: ' + flagged.map(r => r.txt).join(' | '));
       }
       add('battery', head, status, tone, lines, used);
@@ -200,8 +213,12 @@
     {
       const tr = recs.filter(r => r.p === 'Transferability' && !r.rev), rs = recs.filter(r => r.tr === 'Restricted' && !r.rev);
       let status, tone = '', lines;
-      if (rs.length || tr.some(r => r.tr !== 'Yes')) { status = 'Confirmed restrictions'; tone = 'a'; lines = [...rs, ...tr.filter(r => r.tr !== 'Yes')].map(r => r.p + ': ' + (r.cond || r.txt)) }
-      else if (tr.length) { status = 'Confirmed transferable'; tone = 'g'; lines = tr.map(r => (r.ap ? r.ap + ': ' : '') + r.txt + (STATUS(r) !== 'Confirmed' ? ' (' + STATUS(r).toLowerCase() + ')' : '')) }
+      const conf = a => a.every(r => STATUS(r) === 'Confirmed');
+      const restr = [...rs, ...tr.filter(r => r.tr !== 'Yes')];
+      if (restr.length && conf(restr)) { status = 'Confirmed restrictions'; tone = 'a'; lines = restr.map(r => r.p + ': ' + (r.cond || r.txt)) }
+      else if (restr.length) { status = 'Not verified'; lines = ['A restriction is recorded but its source is not confirmed: ' + restr.map(r => r.p + ': ' + (r.cond || r.txt) + ' (' + STATUS(r).toLowerCase() + ')').join('; ')] }
+      else if (tr.length && conf(tr)) { status = 'Confirmed transferable'; tone = 'g'; lines = tr.map(r => (r.ap ? r.ap + ': ' : '') + r.txt) }
+      else if (tr.length) { status = 'Not verified'; lines = ['Transfer to later owners is recorded, but not confirmed: ' + tr.map(r => r.txt + ' (' + STATUS(r).toLowerCase() + ')').join('; ')] }
       else { status = 'Not verified'; lines = ['Transfer terms are not recorded in this app.'] }
       add('transfer', 'Warranty transferability', status, tone, lines, [...tr, ...rs]);
     }

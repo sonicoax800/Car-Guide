@@ -103,5 +103,84 @@ test('When most rows are unreadable the whole file is unusable', () => { const r
 test('After a correction the file validates cleanly again (no stale problems)', () => { const rows = clone(), i = findRow(rows, 'Kia', 'UK', 'Standard'), keep = rows[i][col('Years')]; rows[i][col('Years')] = 'x'; assert.ok(vd(rows).issues.length); rows[i][col('Years')] = keep; const v = vd(rows); assert.strictEqual(v.stats.quarantined, 0); assert.strictEqual(v.conflicts.length, 0) });
 test('The validation report lists row, manufacturer, country, programme, problem, value and action', () => { const rows = clone(), i = findRow(rows, 'Kia', 'UK', 'Standard'); rows[i][col('Years')] = '99'; const md = W.reportMarkdown(vd(rows)); assert.ok(md.includes('| ' + (i + 1) + ' | Kia | UK | Standard |')); assert.ok(/Recommended action/.test(md)) });
 
-console.log('\n' + pass + ' passed, ' + fail + ' failed');
-process.exit(fail ? 1 : 0);
+console.log('Unknown mileage limits (correction 1)');
+const fx = (over) => Object.assign({ brand: 'Test', country: 'UK', p: 'Standard', y: 3, ml: 60000, mu: 'miles', mn: '', ap: '', rf: '', rb: '', cond: '', cap: '', tr: '', cost: 'Included', f: 'Researched', src: 'Test source', u: '', cat: '', k: '2026-12-01', txt: 'Test wording', rev: '', yok: true }, over);
+const ev = (recs, inp) => W.evaluate(Object.assign({ records: recs, unit: 'miles', brand: 'Test', year: 2025, month: 3, mileage: 10000, pt: '', svc: '', sa: '', owner: '' }, inp), TODAY);
+test('Known duration, unknown mileage limit: cannot determine, duration still shown', () => { const s = orig(ev([fx({ ml: null })])); assert.strictEqual(s.status, 'Cannot determine'); has(s, 'mileage limit for this cover has not been established'); has(s, 'Terms: 3 years') });
+test('Known duration, explicitly unlimited mileage: potentially active', () => { assert.strictEqual(orig(ev([fx({ ml: 'Unlimited' })])).status, 'Potentially active') });
+test('Known duration, mileage below a confirmed limit: potentially active', () => { assert.strictEqual(orig(ev([fx({})])).status, 'Potentially active') });
+test('Mileage exactly at a confirmed limit: cannot determine', () => { assert.strictEqual(orig(ev([fx({})], { mileage: 60000 })).status, 'Cannot determine') });
+test('Mileage above a confirmed limit: potentially expired', () => { assert.strictEqual(orig(ev([fx({})], { mileage: 60001 })).status, 'Potentially expired') });
+test('Battery with unknown mileage limit: insufficient information', () => { assert.strictEqual(sec(ev([fx({ p: 'EV battery', y: 8, ml: null })], { pt: 'ev' }), 'battery').status, 'Insufficient vehicle-specific information') });
+test('Smart Ireland (no mileage limits recorded): standard warranty cannot be determined', () => { const s = orig(check('Smart', 'Ireland', { year: 2025, month: 3, mileage: 10000 })); assert.strictEqual(s.status, 'Cannot determine'); has(s, 'Terms: 3 years') });
+test('Smart Ireland battery: insufficient information, not active', () => { assert.strictEqual(sec(check('Smart', 'Ireland', { year: 2025, month: 3, mileage: 10000, pt: 'ev' }), 'battery').status, 'Insufficient vehicle-specific information') });
+test('An expired period is still reported even when the mileage limit is unknown', () => { assert.strictEqual(orig(ev([fx({ ml: null })], { year: 2020, month: 1 })).status, 'Potentially expired') });
+
+console.log('Confidence of warranty terms (correction 2)');
+[['Verified', 'Potentially active'], ['Researched', 'Potentially active'], ['Older source', 'Cannot determine'], ['Unconfirmed', 'Cannot determine'], ['Conflicting sources', 'Cannot determine']].forEach(([conf, want]) => {
+  test('Confidence "' + conf + '" gives ' + want, () => { const r = W.normalize({ Brand: 'Test', Country: 'UK', Programme: 'Standard', Years: '3', 'Mileage limit': '60000', 'Mileage unit': 'miles', Confidence: conf, Source: 'Named source', 'Original text': 't' }); assert.strictEqual(orig(ev([r])).status, want) });
+});
+test('Supplied data with no stated source gives cannot determine', () => { const r = W.normalize({ Brand: 'Test', Country: 'UK', Programme: 'Standard', Years: '3', 'Mileage limit': '60000', 'Mileage unit': 'miles', Confidence: 'Verified', Source: 'Supplied data update, 9 Dec 2026 (source not stated)', 'Original text': 't' }); assert.strictEqual(orig(ev([r])).status, 'Cannot determine') });
+test('A record marked Sources differ gives cannot determine', () => { assert.strictEqual(orig(ev([fx({ f: 'Sources differ', conflict: true })])).status, 'Cannot determine') });
+test('A record needing review is not used at all', () => { assert.strictEqual(orig(ev([fx({ rev: 'Needs review: test', yok: false })])).status, 'Cannot determine') });
+test('Changing a record from Researched to Not verified removes the positive result', () => { const a = orig(ev([fx({ f: 'Researched' })])).status, b = orig(ev([fx({ f: 'Not verified' })])).status; assert.strictEqual(a, 'Potentially active'); assert.strictEqual(b, 'Cannot determine') });
+test('Unverified terms still report a supported expiry', () => { const s = orig(ev([fx({ f: 'Older source' })], { year: 2020, month: 1 })); assert.strictEqual(s.status, 'Potentially expired'); has(s, 'older source') });
+test('Unverified service-activated terms never give "programme potentially available"', () => { assert.strictEqual(sec(ev([fx({ p: 'Service-activated', y: 10, ml: 100000, f: 'Not verified' })], { svc: 'yes' }), 'sa').status, 'Eligibility not established') });
+test('Unverified battery terms give insufficient information', () => { assert.strictEqual(sec(ev([fx({ p: 'EV battery', y: 8, ml: 100000, f: 'Older source' })], { pt: 'ev' }), 'battery').status, 'Insufficient vehicle-specific information') });
+test('Transferability from an older source is not shown as confirmed', () => { assert.strictEqual(sec(check('Subaru', 'Ireland', { year: 2024, month: 3, mileage: 1000 }), 'transfer').status, 'Not verified') });
+
+console.log('First-owner-only cover (correction 3)');
+const vwp = { year: 2023, month: 3, mileage: 20000, pt: 'phev' };
+test('Volkswagen UK plug-in hybrid battery, original owner: potentially active', () => { assert.strictEqual(sec(check('Volkswagen', 'UK', Object.assign({ owner: 'first' }, vwp)), 'battery').status, 'Potentially active') });
+test('Volkswagen UK plug-in hybrid battery, second owner: does not transfer', () => { const s = sec(check('Volkswagen', 'UK', Object.assign({ owner: 'later' }, vwp)), 'battery'); assert.strictEqual(s.status, 'Does not transfer to a later owner'); has(s, 'first owner only') });
+test('Volkswagen UK plug-in hybrid battery, ownership unknown: insufficient information', () => { const s = sec(check('Volkswagen', 'UK', Object.assign({ owner: '' }, vwp)), 'battery'); assert.strictEqual(s.status, 'Insufficient vehicle-specific information'); has(s, 'first owner') });
+test('The separate transferability explanation is kept', () => { assert.strictEqual(sec(check('Volkswagen', 'UK', Object.assign({ owner: 'later' }, vwp)), 'transfer').status, 'Confirmed restrictions') });
+test('Transferable warranty (Kia UK), later owner: still potentially active', () => { const r = check('Kia', 'UK', { year: 2023, month: 3, mileage: 20000, owner: 'later' }); assert.strictEqual(orig(r).status, 'Potentially active'); assert.strictEqual(sec(r, 'transfer').status, 'Confirmed transferable') });
+test('No transferability recorded (Hyundai Ireland), later owner: result unchanged, transfer not verified', () => { const r = check('Hyundai', 'Ireland', { year: 2023, month: 3, mileage: 20000, owner: 'later' }); assert.strictEqual(orig(r).status, 'Potentially active'); assert.strictEqual(sec(r, 'transfer').status, 'Not verified') });
+
+console.log('Classifications (corrections 4 and 5)');
+test('Mitsubishi Ireland: 5-year standard kept, 8-year extension is "type not stated" and not service-activated', () => { const m = forBrand('Mitsubishi', 'Ireland'); assert.ok(m.some(r => r.p === 'Standard' && r.y === 5 && r.ml === 100000)); assert.ok(m.some(r => r.p === 'Extension (type not stated)' && r.y === 8 && r.ml === 150000 && r.cost !== 'Free with servicing')); assert.ok(!m.some(r => r.p === 'Service-activated')) });
+test('Mitsubishi Ireland: no service-activated programme in the checker', () => { assert.strictEqual(sec(check('Mitsubishi', 'Ireland', { year: 2023, month: 3, mileage: 20000, svc: 'yes' }), 'sa').status, 'No verified programme found') });
+test('Peugeot UK: Peugeot Care is service-activated, 8 years / 100,000 miles, latest all-electric models only', () => { const p = forBrand('Peugeot', 'UK').find(r => r.p === 'Service-activated'); assert.ok(p && p.y === 8 && p.ml === 100000 && /all-electric/.test(p.ap)); assert.ok(!forBrand('Peugeot', 'UK').some(r => r.p === 'Purchased extension')) });
+test('Rebuilding warranty.csv keeps the manual corrections', () => { const res = R.build(data, wrows.map(r => Object.assign({}, r))); assert.strictEqual(res.added.length, 0); assert.strictEqual(res.dropped.length, 0); const p = res.records.find(r => r.Brand === 'Peugeot' && r.Country === 'UK' && r.Programme === 'Service-activated'); assert.ok(p && p.Years === '8'); assert.ok(res.records.some(r => r.Brand === 'Mitsubishi' && r.Country === 'Ireland' && r.Programme === 'Extension (type not stated)')) });
+
+console.log('Footer wording (correction 7)');
+const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+test('The unavailable-data footer no longer says years are read from the text', () => { assert.ok(!/Years are read from the warranty text/.test(html)); assert.ok(html.includes('Structured warranty figures are unavailable. Descriptive warranty information remains accessible, but numerical calculations are disabled.')) });
+test('The Help page has no statement that figures are read from the wording', () => { assert.ok(!/read from the warranty (text|wording)/i.test(fs.readFileSync(path.join(dir, 'help.html'), 'utf8'))) });
+
+/* ---------- Service worker (correction 6), run in a simulated worker ---------- */
+const vm = require('vm');
+function swEnv() {
+  const stores = new Map(), handlers = {}, net = { mode: 'ok', status: 200, body: {} };
+  const abs = k => new URL(typeof k === 'string' ? k : k.url, 'http://localhost/').href;
+  const mkCache = () => { const m = new Map(); return { put: async (k, r) => { m.set(abs(k), r) }, match: async k => { const r = m.get(abs(k)); return r ? r.clone() : undefined }, _m: m } };
+  const caches = { open: async n => { if (!stores.has(n)) stores.set(n, mkCache()); return stores.get(n) }, keys: async () => [...stores.keys()], delete: async n => stores.delete(n), match: async k => { for (const c of stores.values()) { const r = await c.match(k); if (r) return r } } };
+  const fetchFn = async (req) => { const url = abs(req); if (net.mode === 'down') throw new TypeError('Failed to fetch'); const st = typeof net.status === 'function' ? net.status(url) : net.status; return new Response(st === 200 ? 'v:' + (net.body[url] || 'fresh') : 'error', { status: st }) };
+  const self = { addEventListener: (t, f) => handlers[t] = f, skipWaiting: async () => { }, clients: { claim: async () => { } } };
+  vm.runInNewContext(fs.readFileSync(path.join(dir, 'sw.js'), 'utf8'), { self, caches, fetch: fetchFn, Response, URL, location: { origin: 'http://localhost' }, Promise, Error });
+  const run = async (type, extra) => { let p = Promise.resolve(), resp; const e = Object.assign({ waitUntil: x => { p = x }, respondWith: x => { resp = x } }, extra); handlers[type](e); await p.catch(err => { throw err }); return resp ? await resp : undefined };
+  return { stores, net, run, get: (u, mode) => run('fetch', { request: { method: 'GET', url: 'http://localhost/' + u, mode: mode || 'cors' } }) };
+}
+const CACHE_NAME = (fs.readFileSync(path.join(dir, 'sw.js'), 'utf8').match(/CACHE='([^']+)'/) || [])[1];
+const atests = [];
+const atest = (name, fn) => atests.push([name, fn]);
+atest('Install caches every file of the new version', async () => { const s = swEnv(); await s.run('install'); assert.ok(s.stores.has(CACHE_NAME)); assert.ok(s.stores.get(CACHE_NAME)._m.size >= 10) });
+atest('A failed install removes the half-filled cache and keeps the old version', async () => { const s = swEnv(); await (await s.stores.set('car-guide-old', { _m: new Map(), match: async () => undefined, put: async () => { } })); s.net.status = u => /warranty\.csv/.test(u) ? 500 : 200; let failed = false; await s.run('install').catch(() => { failed = true }); assert.ok(failed); assert.ok(!s.stores.has(CACHE_NAME)); assert.ok(s.stores.has('car-guide-old')) });
+atest('Successful network response is returned and cached', async () => { const s = swEnv(); await s.run('install'); s.net.body['http://localhost/data.csv'] = 'new data'; const r = await s.get('data.csv'); assert.strictEqual(await r.text(), 'v:new data'); assert.strictEqual(await (await s.stores.get(CACHE_NAME).match('data.csv')).text(), 'v:new data') });
+atest('HTTP 404 never replaces cached data', async () => { const s = swEnv(); await s.run('install'); s.net.status = 404; const r = await s.get('data.csv'); assert.strictEqual(r.status, 200); assert.strictEqual(await r.text(), 'v:fresh'); assert.strictEqual((await s.stores.get(CACHE_NAME).match('data.csv')).status, 200) });
+atest('HTTP 500 never replaces cached data', async () => { const s = swEnv(); await s.run('install'); s.net.status = 500; const r = await s.get('warranty.csv'); assert.strictEqual(r.status, 200); assert.strictEqual((await s.stores.get(CACHE_NAME).match('warranty.csv')).status, 200) });
+atest('Network unavailable: cached data is used', async () => { const s = swEnv(); await s.run('install'); s.net.mode = 'down'; const r = await s.get('data.csv'); assert.strictEqual(r.status, 200) });
+atest('Successful response after a failure updates the cache', async () => { const s = swEnv(); await s.run('install'); s.net.mode = 'down'; await s.get('data.csv'); s.net.mode = 'ok'; s.net.body['http://localhost/data.csv'] = 'later data'; await s.get('data.csv'); assert.strictEqual(await (await s.stores.get(CACHE_NAME).match('data.csv')).text(), 'v:later data') });
+atest('Offline launch with valid cached data opens the app', async () => { const s = swEnv(); await s.run('install'); s.net.mode = 'down'; const r = await s.get('', 'navigate'); assert.strictEqual(r.status, 200) });
+atest('Offline launch without cached data gives a clear offline response, not an error', async () => { const s = swEnv(); s.net.mode = 'down'; const r = await s.get('', 'navigate'); assert.strictEqual(r.status, 503); assert.ok(/not available offline/.test(await r.text())) });
+atest('A 404 with nothing cached is passed through, not cached', async () => { const s = swEnv(); s.net.status = 404; const r = await s.get('missing.csv'); assert.strictEqual(r.status, 404); assert.ok(!(s.stores.get(CACHE_NAME) && s.stores.get(CACHE_NAME)._m.size)) });
+atest('Update: activating the new version removes older car-guide caches only', async () => { const s = swEnv(); await s.run('install'); await (await s.stores.set('car-guide-v1', { _m: new Map(), match: async () => undefined })); await (await s.stores.set('other-app', { _m: new Map(), match: async () => undefined })); await s.run('activate'); assert.ok(s.stores.has(CACHE_NAME)); assert.ok(!s.stores.has('car-guide-v1')); assert.ok(s.stores.has('other-app')) });
+atest('The cache version has been increased for this release (car-guide-v28 or later)', async () => { assert.ok(+CACHE_NAME.replace(/\D/g, '') >= 28) });
+
+(async () => {
+  console.log('Service worker (simulated)');
+  for (const [name, fn] of atests) { try { await fn(); pass++; console.log('  ok   ' + name) } catch (e) { fail++; console.log('  FAIL ' + name + '\n       ' + (e && e.message)) } }
+  console.log('\n' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();
