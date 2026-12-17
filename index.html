@@ -134,7 +134,7 @@ p.indep{font-size:.78rem;opacity:.75;margin:4px 0 12px}.info{background:none;bor
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #subtabs button{white-space:normal;line-height:1.2}
 input.in:invalid{border-color:#d4553b}
-#fnd .rank li{flex-wrap:wrap}#fnd .rank .fdet{flex:1 0 100%;padding-left:40px;min-width:0}@media (max-width:360px){#fnd .rank .fdet{padding-left:0}}
+#fnd .rank li{flex-wrap:wrap}.kf .tile:last-child:nth-child(odd){grid-column:1/-1}#fnd .rank .fdet{flex:1 0 100%;padding-left:40px;min-width:0}@media (max-width:360px){#fnd .rank .fdet{padding-left:0}}
 .chead .cbrand{letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rk button{white-space:normal;line-height:1.2;min-width:0;padding:8px 4px;font-size:.84rem}
 </style></head><body><main>
@@ -287,7 +287,7 @@ function group(card,title,its,x,fold){if(!its.length)return;const box=fold?el('d
 function tileVal(r,pre){return r&&r.y?(pre||'')+r.y+' years':null}
 function rDetail(x,n){const k=$('keyf'),g=$('wgroups');k.replaceChildren();g.replaceChildren();
  const it=x.items,by=c=>it.filter(i=>i.c===c);
- const tiles=WOK?[['\u{1F6E1}\uFE0F','Standard cover',x.stdR,tileVal(x.stdR)||(x.stdR?'See the wording below':null)],['\u{1F50B}','EV battery',x.batR,tileVal(x.batR)],['\u23F1\uFE0F','With servicing',x.say>x.sy?x.saR:null,x.say>x.sy?tileVal(x.saR,'up to '):null],['\u{1F6DF}','Roadside',x.rsR,x.rsR?(x.rsR.y?x.rsR.y+' years':'Included'):null]]
+ const tiles=WOK?[['\u{1F6E1}\uFE0F','Standard cover',x.stdR,tileVal(x.stdR)||(x.stdR?'See the wording below':null)],['\u{1F50B}','EV battery',x.batR,tileVal(x.batR)],['\u23F1\uFE0F','With servicing',x.say>x.sy?x.saR:null,x.say>x.sy?tileVal(x.saR,'up to '):null],['\u{1F6DF}','Roadside',x.rsR,x.rsR?(x.rsR.y?x.rsR.y+' years':'Included'):null]].concat((()=>{const h=(x.hybAll||[]).filter(r=>r.y).sort((p,q)=>q.y-p.y)[0];return h?[['\u{1F33F}','Hybrid or PHEV battery',h,tileVal(h,/depend|servic/i.test(h.cond+h.cost)?'up to ':'')]]:[]})())
   :[['\u{1F6E1}\uFE0F','Standard cover',null,x.sy?x.sy+' years':null],['\u{1F50B}','EV battery',null,x.by?x.by+' years':null],['\u23F1\uFE0F','With servicing',null,x.my>x.sy?'up to '+x.my+' years':null],['\u{1F6DF}','Roadside',null,null]];
  k.append(el('h2','','Key facts'));const gr=el('div','kf');tiles.forEach(([i,l,r,v])=>{const t=el('div','tile'+(v?'':' none'));t.append(el('span','ic',i),el('div','mut',l),el('b','',v||'Not confirmed'));
   if(r){const m=miTxt(r),parts=[];if(r.y&&m)parts.push(m.replace(/^u/,'U'));if(r.ap)parts.push(r.ap);const s=STATUS(r);parts.push((SIC[s]||'')+' '+s);t.append(el('div','tst',parts.join(' \u00b7 ')))}gr.append(t)});k.append(gr);
