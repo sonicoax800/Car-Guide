@@ -164,7 +164,7 @@
     }
     if (S === 'Benefit') {
       if (C === 'Roadside') return 'Roadside';
-      if (/transfer/i.test(t)) return 'Transferability';
+      if (/transfer|change of owner|stays with the vehicle|follows the car|later owners/i.test(t)) return 'Transferability';
       if (C === 'Servicing') {
         if (/battery/i.test(t)) return 'Hybrid or PHEV battery';
         if (/relax|each service|service activated/i.test(t)) return 'Service-activated';
