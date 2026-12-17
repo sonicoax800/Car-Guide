@@ -290,7 +290,7 @@ function srcLine(o,x){const s=el('span','srcl'),st=o.rev?'Needs review':o.confli
 function line(it,x){const li=el('li'),fl=(x.W||[]).filter(r=>r.txt===it.d&&(r.rev||r.conflict)),qi=WOK&&WV?WV.issues.filter(i=>i.kind==='quarantined'&&i.text===it.d&&i.country===(C==='uk'?'UK':'Ireland')):[];if(qi.length&&!fl.length)fl.push({rev:'The structured record for this could not be read ('+qi.map(i=>i.problem.toLowerCase()).join('; ')+'), so it is waiting to be corrected.'});li.append(el('span','ti',(fl.length?'\u26a0\ufe0f':TI(it.f))+' '),document.createTextNode(it.d));
  if(it.f&&it.f!=='Researched'&&!/differ|disagree/i.test(it.d))li.append(el('span','mut',' ('+CLB(it.f)+')'));
  fl.forEach(r=>{li.append(' ',stTag(r.conflict?'Sources differ':'Needs review'));li.append(el('span','srcl',r.conflict?'Another record gives different terms for the same programme, so neither is used as confirmed.':(r.rev.replace(/^Needs review:\s*/i,'').replace(/^./,m=>m.toUpperCase()))+' It is not used in rankings, comparisons or eligibility results.'))});
- li.append(srcLine(it,x));return li}
+ li.append(srcLine(fl.length?Object.assign({},it,{rev:fl[0].rev||'',conflict:!!fl[0].conflict}):it,x));return li}
 function group(card,title,its,x,fold){if(!its.length)return;const box=fold?el('details'):el('div');
  const ic=(GI[title]||'')+' ',hd=fold?el('summary','',ic+title+' ('+its.length+')'):el('h2','',ic+title);box.append(hd);const ul=el('ul');its.forEach(i=>ul.append(line(i,x)));box.append(ul);if(fold&&ul.querySelector('.st'))box.open=true;card.append(box)}
 function tileVal(r,pre){return r&&r.y?(pre||'')+r.y+' years':null}
