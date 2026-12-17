@@ -595,7 +595,7 @@ function buildValue(){const f=$('vform');f.replaceChildren();
  fld('vavg','Typical yearly mileage assumed',numIn('','',1,200000))}
 const VT={uk:[['Autotrader','https://www.autotrader.co.uk/cars/valuation','Private-sale and part-exchange values from live listings'],['Parkers','https://www.parkers.co.uk/car-valuation/','Long-established price guide'],['Motorway','https://motorway.co.uk','Free valuation; sells to dealers by online auction'],['webuyanycar','https://www.webuyanycar.com','Free valuation; the online figure is a starting point for negotiation'],['Carwow','https://www.carwow.co.uk','Free valuation; dealers can make offers']],
  ie:[['DoneDeal','https://www.donedeal.ie/value-my-car','Uses its own listings data'],['Carzone','https://www.carzone.ie','Cartell-powered, from registration and mileage'],['Cartell','https://www.cartell.ie','Price guide from registration and mileage'],['Autoza','https://autoza.ie/value-car','Uses live Irish dealer listings'],['Motorly','https://motorly.ie/value-my-car','Asking-price range from similar live adverts']]};
-function vTools(){const c=$('vtools');c.replaceChildren();c.append(el('h2','','Free valuation tools \u00b7 '+CN[C]),el('div','mut','Free to use at the time of checking (December 2026). Each opens the site in a new tab. Compare two or three, because they can differ a lot.'));
+function vTools(){const c=$('vtools');c.replaceChildren();c.append(el('h2','','Recommended: free valuation sites \u00b7 '+CN[C]),el('div','mut','The recommended source for trade-in values, and the closest free figures to the trade valuations dealers use. Free to use at the time of checking (December 2026). Each opens the site in a new tab. Compare two or three, because they can differ a lot.'));
  const ul=el('ul');VT[C].forEach(([n,u,d])=>{const li=el('li'),a=el('a','',n+' \u2197');a.href=u;ext(a,n);li.append(a,el('span','mut',' \u2013 '+d));ul.append(li)});c.append(ul);
  c.append(el('div','mut','These sites are independent. This app isn\u2019t affiliated with them.'))}
 function rValue(){vTools();btnRow('vmode',[['quick','Quick Estimate'],['market','Market Comparison']],VM,k=>{VM=k;rValue()});
@@ -634,7 +634,7 @@ function calc(){const r=$('vres'),er=$('verr');r.replaceChildren();er.replaceChi
    'Based on a typical UK depreciation curve: about 25% lost in year one, 15% in year two and 12% in year three, slowing after that. Electric cars are reduced by 12% and plug-in hybrids by 5%. Toyota, Lexus, Honda and Porsche are raised by 8% for strong resale values.',
    'Trade-in is taken as 75% to 85% of the retail value, in line with the gap between retail and trade figures in valuation-service samples.'
  ].forEach(t=>ul.append(el('li','',t)));c.append(ul);
- c.append(el('h2','','Limitations'));const ul2=el('ul');['It cannot see condition, trim, options, service history, colour or local demand.','The depreciation curve is a UK average. Irish values and individual models can behave differently.','For a real figure, use the free valuation tools above or the Market Comparison method.'].forEach(t=>ul2.append(el('li','',t)));c.append(ul2);
+ c.append(el('h2','','Limitations'));const ul2=el('ul');['It cannot see condition, trim, options, service history, colour or local demand.','The depreciation curve is a UK average. Irish values and individual models can behave differently.','For trade-in values, the recommended source is the free valuation sites at the top of this page. Use this estimate only if you can\u2019t get a figure from them.'].forEach(t=>ul2.append(el('li','',t)));c.append(ul2);
  const lab=[$('vmake').value&&$('vmake').value!=='Other'?$('vmake').value:'',$('vmodel').value.trim(),yr].filter(Boolean).join(' '),row=el('div','chips');
  [['sell','Use as the car I\u2019m selling'],['buy','Use as the car I\u2019m buying']].forEach(([k,l])=>{const b=el('button','',l);b.onclick=()=>{saveUB(k,{label:lab,retail:Math.round(e.mid),trade:Math.round(e.mid*.8),c:C,src:'rule'});toast('Saved. Open the Used Buyer tab to continue.','Open',()=>{V='used';render();scrollTo(0,0)})};row.append(b)});
  c.append(el('div','mut','The Used Buyer tab uses the trade-in value ('+rd(e.mid*.8)+', the middle of the trade-in range) for both cars.'),row);r.append(c)}
@@ -696,30 +696,44 @@ $('helpbtn').onclick=()=>{HELP=true;render()};
 $('helpback').onclick=()=>{HELP=false;render()};
 function ubGet(){try{const o=JSON.parse(localStorage.getItem('ub')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
 function saveUB(k,v){const o=ubGet();if(k==='buy'){if(v.src==='market')o.buyM=v;else o.buy=v}else o[k]=v;try{localStorage.setItem('ub',JSON.stringify(o))}catch(e){}
- if(k==='sell')UB.a=String(v.trade);else{UB.b=String(v.trade);UB.bs=v.src||'rule'}UBS=true}
+ if(k==='sell'){UB.a=String(v.trade);UB.as='rule'}else{UB.b=String(v.trade);UB.bs=v.src||'rule'}UBS=true}
 const UBL={uk:{prep:[350,1200],war:[150,600]},ie:{prep:[400,1300],war:[175,650]}};
-let UB={a:'',b:'',p:'',t:'',w:'',r:'',m:'',bs:''},UBS=false;
-function rUsed(){const R=$('ubx'),sv=ubGet(),cs=cur();
- if(!UBS){UBS=true;if(sv.sell&&sv.sell.c===C)UB.a=String(sv.sell.trade);if(sv.buy&&sv.buy.c===C){UB.b=String(sv.buy.trade);UB.bs='rule'}}
+let UB={a:'',b:'',p:'',t:'',w:'',r:'',m:'',as:'',bs:''},UBS=false;
+const SITE=k=>/^site:/.test(k||'');
+const SRCL=k=>SITE(k)?k.slice(5)+' (specialist valuation site)':k==='rule'?'rule-of-thumb Quick Estimate':k==='market'?'market comparison (median asking price \u00d7 80% for a trade-in basis)':k==='own'?'your own figure':'not stated';
+function ubEvid(k,n){if(SITE(k))return['ok','Specialist valuation site','The recommended source. Sites can differ, so checking two or three gives a range.'];
+ if(k==='market'){const e=EVID(n);return['ok',e[0],e[1]+' A few adverts give a useful range, not statistical certainty.']}
+ if(k==='rule')return['wa','Limited evidence','Only the rule-of-thumb estimate. A specialist valuation site is recommended.'];
+ if(k==='own')return['wa','Your own figure','Check it against a specialist valuation site if you can.'];
+ return['wa','Source not stated','Choose where the figure came from. A specialist valuation site is recommended.']}
+function rUsed(){const R=$('ubx'),sv=ubGet(),cs=cur(),s=mcStats();
+ if(!UBS){UBS=true;if(sv.sell&&sv.sell.c===C){UB.a=String(sv.sell.trade);UB.as='rule'}if(sv.buy&&sv.buy.c===C){UB.b=String(sv.buy.trade);UB.bs='rule'}}
+ if(!VT[C].some(v=>'site:'+v[0]===UB.as)&&SITE(UB.as))UB.as='';if(!VT[C].some(v=>'site:'+v[0]===UB.bs)&&SITE(UB.bs))UB.bs='';
  R.replaceChildren();
  R.append(el('div','disc','These figures are negotiation scenarios based on estimated vehicle values and assumed dealer costs. They are not independently verified market valuations.'));
+ const st=el('div','card');st.append(el('h2','','Step 1: get trade-in values (recommended) \u00b7 '+CN[C]),el('p','','For both cars, the recommended source is a free valuation from a specialist site. These are the closest free figures to the trade valuations dealers work from.'));
+ const ul=el('ul');VT[C].forEach(([n,u,d])=>{const li=el('li'),a=el('a','',n+' \u2197');a.href=u;ext(a,n);li.append(a,el('span','mut',' \u2013 '+d));ul.append(li)});st.append(ul);
+ st.append(el('div','mut','Enter the same registration, mileage and condition on each site and use the trade-in or part-exchange figure, not the retail or private-sale price. Try two or three, because they can differ. These sites are independent and this app isn\u2019t affiliated with them.'));
+ st.append(el('div','mut','If you can\u2019t get a figure from a site, use the Value Check tab instead: the Quick Estimate or a Market Comparison of similar adverts.'));R.append(st);
  const how=el('div','card');how.append(el('h2','','How this works'),el('p','','A dealer adds a markup to what they paid for a car. This page estimates how much of that markup a dealer could reasonably need, and how much you can challenge.'));
- const ol=el('ol');['In the Value Check tab, enter your own car and tap \u201cUse as the car I\u2019m selling\u201d.','Value the car you want, either with the Quick Estimate or with a Market Comparison of similar adverts. Both cars are used at trade-in value, so neither includes a dealer\u2019s profit.','Below, enter the dealer\u2019s asking price (the full price they are advertising) and, if you have one, their offer for your car.','Read the summary, then the negotiation scenarios.'].forEach(t=>ol.append(el('li','',t)));how.append(ol);
- const sn=[sv.sell&&sv.sell.c===C?'Your car: '+(sv.sell.label||'saved'):'',sv.buy&&sv.buy.c===C?'Car you want: '+(sv.buy.label||'saved'):''].filter(Boolean);if(sn.length)how.append(el('div','mut','Saved from the Value Check tab. '+sn.join(' \u00b7 ')));R.append(how);
- // Valuation source for the car being bought
- const vs=el('div','card');vs.append(el('h2','','Valuation of the car you want'));const s=mcStats(),q=sv.buy&&sv.buy.c===C?sv.buy:null;
- const opts=[['rule','Rule-of-thumb estimate',q?cs+Number(q.trade).toLocaleString('en-IE')+' trade-in':'Not saved yet. Use the Quick Estimate.',!!q],['market','Market comparison',s.n>=3?'Median asking '+cs+Math.round(s.med).toLocaleString('en-IE')+' \u00d7 80% = '+cs+Math.round(s.med*.8).toLocaleString('en-IE')+' trade-in basis':'Needs at least 3 comparables in Value Check.',s.n>=3]];
- const row=el('div','chips');opts.forEach(([k,l,d,ok])=>{const b=el('button',UB.bs===k?'on':'',l);b.disabled=!ok;b.setAttribute('aria-pressed',String(UB.bs===k));b.onclick=()=>{if(k==='rule'){UB.b=String(q.trade)}else{UB.b=String(Math.round(s.med*.8))}UB.bs=k;rUsed()};row.append(b)});vs.append(row);
- opts.forEach(([k,l,d])=>vs.append(el('div','mut',l+': '+d)));
- vs.append(el('p','',''));vs.append(el('b','','Valuation source: '+(UB.bs==='market'?'market comparison (median asking price, converted to a trade-in basis at 80%)':UB.bs==='rule'?'rule-of-thumb estimate from the Quick Estimate':UB.b?'your own figure':'none yet')));
- const ev=EVID(s.n);vs.append(el('div','',''),el('span','st '+(s.n>=3?'ok':'wa'),ev[0]),el('div','mut',ev[1]+' A few adverts give a useful range, not statistical certainty.'));R.append(vs);
+ const ol=el('ol');['Get trade-in values for your car and for the car you want from the valuation sites above, and enter them below with the site you used. Both cars are used at trade-in value, so neither includes a dealer\u2019s profit.','Enter the dealer\u2019s asking price (the full price they are advertising) and, if you have one, their offer for your car.','Read the summary, then the negotiation scenarios.'].forEach(t=>ol.append(el('li','',t)));how.append(ol);R.append(how);
  const inp=el('div','card');inp.append(el('h2','','Your numbers ('+cs+')'));const g=el('div','sel2');
- const fld=(k,lab,help,ph)=>{const w=el('div'),lb=el('label','',lab);lb.htmlFor='ub'+k;lb.style.fontWeight='700';lb.style.display='block';w.append(lb,el('div','mut',help));const i=el('input','in');i.id='ub'+k;i.type='number';i.inputMode='decimal';i.min='0';i.step='any';i.placeholder=ph||'';i.value=UB[k];i.style.marginTop='6px';i.oninput=()=>{UB[k]=i.value;if(k==='b')UB.bs='own';ubCalc()};w.append(i);g.append(w)};
+ const fld=(k,lab,help,ph)=>{const w=el('div'),lb=el('label','',lab);lb.htmlFor='ub'+k;lb.style.fontWeight='700';lb.style.display='block';w.append(lb,el('div','mut',help));const i=el('input','in');i.id='ub'+k;i.type='number';i.inputMode='decimal';i.min='0';i.step='any';i.placeholder=ph||'';i.value=UB[k];i.style.marginTop='6px';
+  const sk=k==='a'?'as':k==='b'?'bs':null;i.oninput=()=>{UB[k]=i.value;if(sk&&(UB[sk]==='rule'||UB[sk]==='market')){UB[sk]='';const se=$('ub'+sk);if(se)se.value=''}ubCalc();if(sk)ubSrcNote(sk)};w.append(i);
+  if(sk){const lb2=el('label','mut','Where this figure came from');lb2.htmlFor='ub'+sk;lb2.style.display='block';lb2.style.marginTop='6px';const se=el('select');se.id='ub'+sk;
+   se.append(new Option('Choose the source',''));const og=document.createElement('optgroup');og.label='Specialist valuation sites (recommended)';VT[C].forEach(v=>og.append(new Option(v[0],'site:'+v[0])));se.append(og);
+   const saved=k==='a'?sv.sell&&sv.sell.c===C:sv.buy&&sv.buy.c===C;const o2=new Option('Quick Estimate (rule of thumb)'+(saved?'':', not saved yet'),'rule');o2.disabled=!saved;se.append(o2);
+   if(k==='b'){const o3=new Option('Market comparison'+(s.n>=3?'':' (needs 3 comparables)'),'market');o3.disabled=s.n<3;se.append(o3)}
+   se.append(new Option('Other or my own figure','own'));se.value=UB[sk];
+   se.onchange=()=>{UB[sk]=se.value;if(se.value==='rule'){UB[k]=String((k==='a'?sv.sell:sv.buy).trade);i.value=UB[k]}else if(se.value==='market'){UB[k]=String(Math.round(s.med*.8));i.value=UB[k]}ubCalc();ubSrcNote(sk)};
+   w.append(lb2,se);const nt=el('div');nt.id='ubn'+sk;w.append(nt)}
+  g.append(w)};
  fld('a','Trade-in value of your car','What a dealer would pay for it. Raising it lowers what you pay after trade-in.','e.g. 7,800');
  fld('b','Trade-in value of the car you want','Roughly what the dealer paid for it, with no profit added. Every figure below is built on this, so it has the biggest effect.','e.g. 11,700');
  fld('p','Dealer\u2019s asking price','The full price the dealer is advertising.','e.g. 16,500');
  fld('t','Dealer\u2019s offer for your car (optional)','Leave blank to assume they pay your estimate. It changes what you pay after trade-in, not the price scenarios.','');
- inp.append(g);R.append(inp);const out=el('div');out.id='ubo';R.append(out);ubCalc()}
+ inp.append(g);R.append(inp);const out=el('div');out.id='ubo';R.append(out);ubSrcNote('as');ubSrcNote('bs');ubCalc()}
+function ubSrcNote(sk){const d=$('ubn'+sk);if(!d)return;d.replaceChildren();const e=ubEvid(UB[sk],mcStats().n);d.append(el('span','st '+e[0],e[1]),el('div','mut',e[2]))}
 function ubCalc(){const o=$('ubo');if(!o)return;const act=document.activeElement&&document.activeElement.id;o.replaceChildren();const cs=cur(),L=UBL[C],M=v=>(v<0?'-':'')+cs+(Math.round(Math.abs(v)/10)*10).toLocaleString('en-IE'),n=k=>UB[k]===''?NaN:+UB[k];
  const neg=['a','b','p','t','w','r','m'].filter(k=>UB[k]!==''&&!(n(k)>=0));if(neg.length){o.append(el('p','err','Values can\u2019t be negative or empty text. Check the boxes you have filled in.'));return}
  const A=n('a'),B=n('b'),P=n('p');const noOffer=isNaN(n('t'));let T=n('t');if(noOffer)T=A;
@@ -730,6 +744,7 @@ function ubCalc(){const o=$('ubo');if(!o)return;const act=document.activeElement
  const c0=el('div','card');c0.append(el('h2','','Summary'));
  if(P<B)c0.append(el('p','warn','The asking price is below your estimate of the car\u2019s trade-in value. Check both figures: the estimate may be too high.'));
  c0.append(el('p','','The dealer is asking '+M(P)+' for a car estimated at about '+M(B)+' at trade-in value. That is a markup of '+M(mk)+' ('+mkp+'% on top).'));
+ c0.append(el('div','mut','Trade-in values from: the car you want, '+SRCL(UB.bs)+'; your car, '+SRCL(UB.as)+'.'));
  c0.append(el('p','','Under the assumptions below, about '+M(tl)+' of it could be needed: '+M(rv)+' for preparation, '+M(wv)+' for warranty and '+M(mv)+' for dealer margin.'));
  c0.append(el('p','',excess>0?'That leaves about '+M(excess)+' that you could challenge.':'The markup is within these assumptions, so there may be little room on price. Look at the warranty, servicing and fees instead.'));
  const parts=[[B,'#8da0b3','Trade-in value'],[rv,'#5b9bd5','Preparation'],[wv,'#7b61c4','Warranty'],[mv,'#3fb68b','Dealer margin'],[Math.max(excess,0),'#e0763c','Above these assumptions']].filter(x=>x[0]>0),tot0=parts.reduce((t,x)=>t+x[0],0);
