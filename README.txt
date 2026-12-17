@@ -3,7 +3,8 @@ Car Brand Guide by Mark Robbins
 Files: index.html (the app), data.csv (ALL the information shown in the app),
 warranty.csv (structured warranty figures built from data.csv), schemes.csv,
 help.html, sw.js, manifest.webmanifest and the icon PNG files.
-check.html and warranty-rules.js are maintenance tools.
+check.html, warranty-rules.js and the tools and tests folders are maintenance tools.
+warranty-checker.js holds the Warranty Checker logic and the warranty.csv validation used by the app.
 
 To update the information: edit data.csv (Excel, Numbers or Google Sheets),
 save it as CSV UTF-8, then open check.html, choose data.csv and your current
@@ -26,3 +27,13 @@ Powertrain (optional section in data.csv)
 - Only rows with Confidence Verified or Researched are used. Help me choose
   uses them to filter by type of car. Brands without a row stay on the list,
   marked "range not verified".
+
+Checks and reports
+- The app validates warranty.csv every time it loads. Unreadable records are left
+  out, contradictory records are marked Sources differ, and if the file cannot be
+  used the app says so and switches off warranty figures. It never falls back to
+  reading figures from the wording. Problems are logged in the browser console.
+- check.html shows the same validation and can download a validation report.
+- With Node installed: node tests/run-tests.js runs the automated tests, and
+  node tools/verification-report.js writes VERIFICATION-REPORT.md (records needing
+  manual verification, and rows labelled Verified with no identifiable source).

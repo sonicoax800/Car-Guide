@@ -45,6 +45,8 @@
 <ul>
 <li>It gives separate results for the original manufacturer warranty, any service-activated warranty, the EV battery warranty and transferability.</li>
 <li>Results are worded as "potentially active", "potentially expired" or "cannot determine", because cover also depends on the exact model, registration date, service history, previous claims and country-specific terms.</li>
+<li>Where warranty terms changed on a date (for example Mazda UK on 1 September 2025, or Opel Ireland on 1 October 2025), the checker uses the terms for the registration date you enter. If you give only the year, or the month could fall either side of the change, the result is "cannot determine" rather than a guess.</li>
+<li>A car is only shown as "potentially active" when every possible registration date in the month or year you entered is still inside the warranty period and the mileage is under the limit. Near the end of the period, exactly at the mileage limit, or over a limit that only applies later in the period, the result is "cannot determine".</li>
 <li>It never guarantees that a car is covered. Always confirm cover with the manufacturer or an authorised dealer, using the vehicle identification number (VIN) and the service history.</li>
 </ul>
 
@@ -79,7 +81,8 @@
 <li>⚠️ <b>Sources differ</b>: different sources disagree, so check with the brand.</li>
 <li>⚠️ <b>Older source</b>: the figure comes from an older report and may have changed.</li>
 <li>❓ <b>Not yet verified</b>: information found but not independently confirmed.</li>
-<li>⚠️ <b>Needs review</b>: the wording could be read more than one way, so the figure is waiting for a manual check and is not used to rank brands.</li>
+<li>⚠️ <b>Needs review</b>: the wording could be read more than one way, or the record could not be read, so it is waiting for a manual check. It stays visible but is not used in rankings, comparisons, Help me choose or the Warranty Checker.</li>
+<li>❓ <b>Source not independently verified</b>: the information was supplied without saying where it came from, so it is shown but not counted as confirmed, even if it was labelled verified.</li>
 </ul>
 
 <h2 id="sources">Sources and how facts are checked</h2>
@@ -91,8 +94,10 @@
 <li><b>Independent automotive reporting</b>: motoring press, buying guides and warranty comparison sites.</li>
 <li><b>Other published information</b>: anything else, such as dealer pages.</li>
 </ul>
+<p>Information supplied without an identifiable source (for example, recorded as "source not stated") is shown as <b>Source not independently verified</b>. A label saying it was verified is not treated as proof on its own. A source does not need a link: a named document, page or organisation is enough.</p>
 <p>No source type is treated as automatically right. A fact is marked confirmed when it has been checked against a source, and it keeps the date of that check. Facts not checked for more than six months show a warning. Older information stays visible with that warning: it is not assumed to be wrong.</p>
-<p>Warranty figures used for rankings and comparisons are kept as structured records: standard warranty, service-activated warranty, paid extension, EV battery, hybrid or plug-in hybrid battery, roadside assistance and transferability are kept apart, because they are different products. A figure is only filled in when the wording states it plainly. Where wording could be read more than one way, the figure is left blank for a person to check, rather than guessed.</p>
+<p>Warranty figures used for rankings and comparisons are kept as structured records: standard warranty, service-activated warranty, paid extension, EV battery, hybrid or plug-in hybrid battery, roadside assistance and transferability are kept apart, because they are different products. A figure is only filled in when the wording states it plainly. Where wording could be read more than one way, the figure is left blank for a person to check, rather than guessed. For example, a plug-in hybrid period that does not say which parts it covers is not treated as battery cover.</p>
+<p>The structured records are checked every time the app loads. A record that cannot be read is left out and marked Needs review, and the rest carry on working. If two records give different terms for the same thing, both are kept, marked <b>Sources differ</b>, and neither is used as confirmed. If the structured file cannot be used at all, a warning appears: you can still browse the researched wording, but warranty figures, rankings, Help me choose and the Warranty Checker's results are switched off. Figures are never worked out from the wording instead.</p>
 
 <h2>Service Activated Warranty</h2>
 <p>Some brands let you renew or extend your warranty when the car is serviced at authorised dealers, subject to the manufacturer's conditions. Examples include Toyota Relax, Lexus Relax, Dacia Zen, Citroën We Care, and the Honda, Suzuki and Nissan service-activated warranties. Brands with this show a 🔧 badge. Where the research does not say whether an extension depends on servicing or is paid for, it is not counted as service-activated until that is confirmed.</p>

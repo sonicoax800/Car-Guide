@@ -18,6 +18,7 @@ small{color:#5d6d7e}
 <div class="card"><b>2. Current warranty.csv (optional)</b><p><small>Choose it so that any corrections you have made to it are kept. Leave it out to rebuild every structured warranty record from data.csv.</small></p><input type="file" id="w" accept=".csv,text/csv"></div>
 <div id="out"></div>
 <script src="warranty-rules.js"></script>
+<script src="warranty-checker.js"></script>
 <script>
 const SEC=['Run by','Operator','Note','Website','Offers','Approved used','Warranty','Benefit','Powertrain'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
 const WC=['Standard','Battery','Corrosion','Paint','Extended','Other'],BC=['Roadside','Charging','Servicing','Other'];
@@ -60,6 +61,7 @@ function check(text){const E=[],W=[];const rows=parse(text);if(!rows.length)retu
  if(mojibake)E.push(mojibake+' row(s) contain garbled characters. Save the file again as "CSV UTF-8".');
  if(old)W.push(old+' row(s) were last checked more than 90 days ago.');
  if(nolink)W.push(nolink+' warranty or benefit row(s) have no source link yet.');
+ if(typeof WarrantyChecker!=='undefined'){const un=rows.slice(1).filter(r=>{const g=j=>j<0?'':(r[j]||'').trim();return['Verified','Researched'].includes(g(c.f))&&WarrantyChecker.unverifiedSource(g(c.r),g(c.y),/^https:\/\//.test(g(c.u))?g(c.u):'')}).length;if(un)W.push(un+' row(s) are labelled Verified or Researched but have no identifiable source (for example "source not stated"). The app shows them as "Source not independently verified" and does not count them as confirmed. Record the real source to restore them.')}
  const brands=new Set(Object.values(G).map(o=>o.b)).size;
  return{E,W,n:rows.length-1,groups:Object.keys(G).length,brands,old,nolink}}
 function show(r){const o=document.getElementById('out');
@@ -78,6 +80,9 @@ function run(){if(!DATA)return;const r=check(DATA);show(r);if(r.E.length||typeof
   '<h2>Records that need a person to check them ('+v.W.length+')</h2><p><small>Blank figures are deliberate: the wording could be read more than one way. Fill in the right value in warranty.csv, clear the Review cell, and keep the Original text unchanged so your correction is kept next time.</small></p>'+li(v.W)+
   '<h2>Brand checks</h2>'+li(b.notes)+(b.dropped.length?'<h2>Dropped</h2>'+li(b.dropped.map(r=>r.Brand+' ('+r.Country+'), '+r.Programme+': '+r['Original text'])):'')+
   '<p><button id="dl" style="font:inherit;font-weight:700;padding:12px 16px;border-radius:12px;border:0;background:#0b7a58;color:#fff;cursor:pointer">Download warranty.csv</button></p><p><small>Upload it to GitHub together with data.csv.</small></p>';
+ if(typeof WarrantyChecker!=='undefined'){const vr=WarrantyChecker.validateDataset(R.parseCSV(R.toCSV(b.records)),data),c2=document.createElement('div');c2.className='card';
+  c2.innerHTML='<h2>Validation of the structured records</h2><p class="'+(vr.fatal?'err':vr.stats.quarantined||vr.conflicts.length?'wr':'ok')+'">'+(vr.fatal?esc(vr.fatal):vr.stats.valid+' usable, '+vr.stats.quarantined+' quarantined, '+vr.conflicts.length+' contradiction(s), '+vr.stats.flagged+' usable but flagged.')+'</p>'+li(vr.issues.map(i=>'Row '+i.row+' ('+i.brand+', '+i.country+', '+i.programme+'): '+i.kind+'. '+i.problem+'. Value: '+(i.value||'blank')+'. Action: '+i.action))+'<p><button id="rep" style="font:inherit;font-weight:700;padding:10px 14px;border-radius:12px;border:1px solid #0b7a58;background:#fff;color:#0b7a58;cursor:pointer">Download validation report</button></p>';
+  o.append(c2);document.getElementById('rep').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([WarrantyChecker.reportMarkdown(vr)],{type:'text/markdown;charset=utf-8'}));a.download='warranty-validation-report.md';document.body.append(a);a.click();a.remove()}}
  o.append(c);document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([R.toCSV(b.records)],{type:'text/csv;charset=utf-8'}));a.download='warranty.csv';document.body.append(a);a.click();a.remove()}}
 const rdr=(f,cb)=>{const rd=new FileReader();rd.onload=()=>cb(rd.result);rd.readAsText(f,'utf-8')};
 document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;rdr(f,t=>{DATA=t;run()})};

@@ -56,6 +56,8 @@
   }
   function sourceCategory(row, runBy) {
     const t = (row['Source type'] || '').toLowerCase();
+    if (t === 'assumed') return 'No published source (assumed)';
+    if (!row['Source link'] && /source not stated|supplied data update/i.test(row.Source || '')) return 'Supplied data, source not stated';
     if (t === 'official or company') return runBy === 'Importer' ? 'Official importer documentation' : 'Manufacturer documentation';
     if (t === 'press or guide') return 'Independent automotive reporting';
     if (/gov|seai|revenue|dvla|ofgem/i.test(row['Source'] || '')) return 'Government documentation';
@@ -213,6 +215,7 @@
         let prog = kind;
         if (kind === 'EXT') prog = /\bpaid\b|purchase/i.test(s) ? 'Purchased extension' : SA.test(s) ? 'Service-activated' : 'Extension (type not stated)';
         if (kind === 'EV battery' && /^plug-in hybrids?:/i.test(s)) prog = 'Hybrid or PHEV battery';
+        const unnamed = /^plug-in hybrids?:/i.test(s) && !/battery/i.test(s);
         const r = mk(prog, s, i + 1);
         const u = upTo(s); const ys = yearsIn(s.replace(/\(.*?\)/g, ''));
         r.Years = u != null ? u : (ys[0] != null ? ys[0] : '');
@@ -227,6 +230,7 @@
         if (/^Battery and drive unit/i.test(s)) r['Applies to'] = 'Battery and drive unit';
         if (/\(([\d,]+\s*km) on ([^)]+)\)/i.test(s)) { const m = s.match(/\(([\d,]+\s*km) on ([^)]+)\)/i); r['Mileage note'] = m[1] + ' on ' + m[2] + '.' }
         if (/\bmodel\b|depending on model/i.test(s) && !r['Applies to']) addCond(r, 'Varies by model.');
+        if (unnamed) flag(r, 'Needs review: the wording gives a plug-in hybrid period without saying which parts it covers, so it is not confirmed as battery cover.');
         if (kind === 'EV battery' && !r['Mileage limit'] && !r.Review && !/varies/i.test(r['Mileage note'])) r['Mileage note'] = r['Mileage note'] || 'No mileage limit stated.';
         out.push(r);
       });
@@ -268,7 +272,7 @@
     } else {
       const ys = yearsIn(t); r.Years = ys[0] != null ? ys[0] : '';
       setMileage(r, t);
-      if (/^plug-in hybrids?:/i.test(t)) { r['Applies to'] = 'Plug-in hybrids'; flag(r, 'The wording does not say which parts this covers (it may be the hybrid battery).') }
+      if (/^plug-in hybrids?:/i.test(t)) { r['Applies to'] = 'Plug-in hybrids'; flag(r, 'Needs review: the wording gives a plug-in hybrid period without saying which parts it covers, so it is not confirmed as battery cover.') }
       if (/components/i.test(t)) { appliesTo(r, t); flag(r, 'Covers battery-electric components, not clearly the battery itself.') }
       if (/powertrain/i.test(t)) r['Applies to'] = 'Hybrid and electric powertrain';
     }
@@ -295,7 +299,7 @@
       if (row.Section !== 'Warranty' && row.Section !== 'Benefit') return;
       const k = [row.Brand, row.Country, row.Detail].join('|');
       if (keepByText.has(k)) {
-        keepByText.get(k).forEach(r => { const c = Object.assign({}, r); c.Confidence = row.Confidence; c.Source = row.Source; c['Source link'] = row['Source link'] || ''; c['Last checked'] = row['Last checked']; out.push(c) });
+        keepByText.get(k).forEach(r => { const c = Object.assign({}, r); delete c._row; c.Confidence = row.Confidence; c.Source = row.Source; c['Source link'] = row['Source link'] || ''; c['Last checked'] = row['Last checked']; c['Source category'] = sourceCategory(row, runBy[row.Brand + '|' + row.Country]); out.push(c) });
         used.add(k); return;
       }
       fromRow(row, runBy[row.Brand + '|' + row.Country]).forEach(r => { out.push(r); fresh.push(r) });
