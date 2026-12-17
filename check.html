@@ -13,11 +13,13 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}.s{display:flex;gap:10px;flex-
 small{color:#5d6d7e}
 </style></head><body><main>
 <h1>Car Brand Guide: data checker</h1>
-<p>Choose your data.csv and this page checks it for problems before you upload it to GitHub. The file never leaves your device.</p>
-<div class="card"><input type="file" id="f" accept=".csv,text/csv"></div>
+<p>Choose your data.csv and this page checks it for problems before you upload it to GitHub. The files never leave your device.</p>
+<div class="card"><b>1. data.csv</b><input type="file" id="f" accept=".csv,text/csv"></div>
+<div class="card"><b>2. Current warranty.csv (optional)</b><p><small>Choose it so that any corrections you have made to it are kept. Leave it out to rebuild every structured warranty record from data.csv.</small></p><input type="file" id="w" accept=".csv,text/csv"></div>
 <div id="out"></div>
+<script src="warranty-rules.js"></script>
 <script>
-const SEC=['Run by','Operator','Note','Website','Offers','Approved used','Warranty','Benefit'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
+const SEC=['Run by','Operator','Note','Website','Offers','Approved used','Warranty','Benefit','Powertrain'],CONF=['Verified','Researched','Older source','Unconfirmed','Conflicting sources','Not verified','Sources differ'],ST=['Official or company','Press or guide','Assumed'],CTRY=['Ireland','UK'];
 const WC=['Standard','Battery','Corrosion','Paint','Extended','Other'],BC=['Roadside','Charging','Servicing','Other'];
 const HDR=['Brand','Country','Section','Detail','Confidence','Source','Last checked','Category','Source type','Source link'];
 function parse(t){t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],f='',q=false;
@@ -46,6 +48,7 @@ function check(text){const E=[],W=[];const rows=parse(text);if(!rows.length)retu
   if(c.k>=0){const k=g(c.k);if(S==='Warranty'&&!WC.includes(k))E.push(lab+': warranty category "'+k+'" is not recognised');if(S==='Benefit'&&!BC.includes(k))E.push(lab+': benefit category "'+k+'" is not recognised')}
   if(c.y>=0&&!ST.includes(g(c.y)))W.push(lab+': source type "'+g(c.y)+'" is not recognised');
   if(S==='Run by'&&!['Direct','Importer'].includes(D))E.push(lab+': Run by must be Direct or Importer');
+  if(S==='Powertrain'&&!D.split(/[;,]/).map(x=>x.trim()).filter(Boolean).every(x=>['Petrol','Diesel','Hybrid','Plug-in hybrid','Battery electric'].includes(x)))E.push(lab+': Powertrain must list Petrol, Diesel, Hybrid, Plug-in hybrid or Battery electric, separated by semicolons');
   if((S==='Website'||S==='Offers'||S==='Approved used')&&!/^https:\/\//.test(D))E.push(lab+': link must start with https://');
   const u=g(c.u);if(u&&!/^https:\/\/\S+$/.test(u))E.push(lab+': source link must start with https:// and have no spaces');
   if((S==='Warranty'||S==='Benefit')&&!u)nolink++;
@@ -64,5 +67,19 @@ function show(r){const o=document.getElementById('out');
  o.innerHTML='<div class="card"><div class="s"><div><b>'+r.n+'</b>rows</div><div><b>'+(r.brands||0)+'</b>brands</div><div><b class="'+(r.E.length?'err':'ok')+'">'+r.E.length+'</b>errors</div><div><b class="'+(r.W.length?'wr':'ok')+'">'+r.W.length+'</b>warnings</div></div>'+
  '<p class="'+(r.E.length?'err':'ok')+'">'+(r.E.length?'Fix the errors before uploading.':'No errors. Safe to upload.')+'</p></div>'+
  '<div class="card"><h2>Errors</h2>'+li(r.E)+'</div><div class="card"><h2>Warnings</h2>'+li(r.W)+'</div>'}
-document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>show(check(rd.result));rd.readAsText(f,'utf-8')};
+let DATA='',WTXT='';
+const esc=x=>String(x).replace(/[<>&"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]));
+function run(){if(!DATA)return;const r=check(DATA);show(r);if(r.E.length||typeof WarrantyRules==='undefined')return;
+ const R=WarrantyRules,data=R.toObjects(R.parseCSV(DATA)),ex=WTXT?R.toObjects(R.parseCSV(WTXT)):[],b=R.build(data,ex),v=R.validate(b.records);
+ const o=document.getElementById('out'),c=document.createElement('div');c.className='card';
+ const li=a=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p><small>None.</small></p>';
+ c.innerHTML='<h2>Structured warranty records (warranty.csv)</h2><p>'+b.records.length+' records: '+b.added.length+' built from new or changed wording'+(ex.length?', '+(b.records.length-b.added.length)+' kept from your warranty.csv':'')+'.'+(b.dropped.length?' '+b.dropped.length+' old record(s) dropped because their wording no longer appears in data.csv.':'')+'</p>'+
+  '<p class="'+(v.E.length?'err':'ok')+'">'+(v.E.length?v.E.length+' error(s) in the structured records.':'No errors in the structured records.')+'</p>'+li(v.E)+
+  '<h2>Records that need a person to check them ('+v.W.length+')</h2><p><small>Blank figures are deliberate: the wording could be read more than one way. Fill in the right value in warranty.csv, clear the Review cell, and keep the Original text unchanged so your correction is kept next time.</small></p>'+li(v.W)+
+  '<h2>Brand checks</h2>'+li(b.notes)+(b.dropped.length?'<h2>Dropped</h2>'+li(b.dropped.map(r=>r.Brand+' ('+r.Country+'), '+r.Programme+': '+r['Original text'])):'')+
+  '<p><button id="dl" style="font:inherit;font-weight:700;padding:12px 16px;border-radius:12px;border:0;background:#0b7a58;color:#fff;cursor:pointer">Download warranty.csv</button></p><p><small>Upload it to GitHub together with data.csv.</small></p>';
+ o.append(c);document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([R.toCSV(b.records)],{type:'text/csv;charset=utf-8'}));a.download='warranty.csv';document.body.append(a);a.click();a.remove()}}
+const rdr=(f,cb)=>{const rd=new FileReader();rd.onload=()=>cb(rd.result);rd.readAsText(f,'utf-8')};
+document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;rdr(f,t=>{DATA=t;run()})};
+document.getElementById('w').onchange=e=>{const f=e.target.files[0];WTXT='';if(!f){run();return}rdr(f,t=>{WTXT=t;run()})};
 </script></main></body></html>
