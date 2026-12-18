@@ -112,7 +112,7 @@ test('Known duration, mileage below a confirmed limit: potentially active', () =
 test('Mileage exactly at a confirmed limit: cannot determine', () => { assert.strictEqual(orig(ev([fx({})], { mileage: 60000 })).status, 'Cannot determine') });
 test('Mileage above a confirmed limit: potentially expired', () => { assert.strictEqual(orig(ev([fx({})], { mileage: 60001 })).status, 'Potentially expired') });
 test('Battery with unknown mileage limit: insufficient information', () => { assert.strictEqual(sec(ev([fx({ p: 'EV battery', y: 8, ml: null })], { pt: 'ev' }), 'battery').status, 'Insufficient vehicle-specific information') });
-test('Smart Ireland (no mileage limits recorded): standard warranty cannot be determined', () => { const s = orig(check('Smart', 'Ireland', { year: 2025, month: 3, mileage: 10000 })); assert.strictEqual(s.status, 'Cannot determine'); has(s, 'Terms: 3 years') });
+test('No mileage limit recorded (fixed sample record; Smart Ireland now records unlimited): standard warranty cannot be determined', () => { const s = orig(ev([fx({ ml: null })], { year: 2025, month: 3, mileage: 10000 })); assert.strictEqual(s.status, 'Cannot determine'); has(s, 'Terms: 3 years') });
 test('Smart Ireland battery: insufficient information, not active', () => { assert.strictEqual(sec(check('Smart', 'Ireland', { year: 2025, month: 3, mileage: 10000, pt: 'ev' }), 'battery').status, 'Insufficient vehicle-specific information') });
 test('An expired period is still reported even when the mileage limit is unknown', () => { assert.strictEqual(orig(ev([fx({ ml: null })], { year: 2020, month: 1 })).status, 'Potentially expired') });
 
