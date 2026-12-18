@@ -4,7 +4,7 @@ Generated 2026-12-18 by tools/verification-report.js. check.html shows the same 
 
 ## 1. Structured warranty records (warranty.csv)
 
-Rows: 330. Usable: 330. Quarantined: 0. Usable but flagged: 0. Contradictions: 0.
+Rows: 331. Usable: 331. Quarantined: 0. Usable but flagged: 0. Contradictions: 0.
 
 No problems found.
 
