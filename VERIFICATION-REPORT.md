@@ -1,10 +1,10 @@
 # Car Brand Guide verification report
 
-Generated 2026-12-17 by tools/verification-report.js. check.html shows the same checks in the browser.
+Generated 2026-12-18 by tools/verification-report.js. check.html shows the same checks in the browser.
 
 ## 1. Structured warranty records (warranty.csv)
 
-Rows: 264. Usable: 264. Quarantined: 0. Usable but flagged: 0. Contradictions: 0.
+Rows: 324. Usable: 324. Quarantined: 0. Usable but flagged: 0. Contradictions: 0.
 
 No problems found.
 
