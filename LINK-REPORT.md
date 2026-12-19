@@ -1,11 +1,10 @@
 # Source link check
 
-Checked 2026-12-19: 327 links. Broken: 0. Blocked automated checks (check by hand): 5.
+Checked 2026-12-19: 327 links. Broken: 1. Blocked automated checks (check by hand): 5.
 
 ## Broken links
 
-None.
-
+- https://kia.com/uk/about/7-year-warranty (unreachable): Kia UK (Warranty, data.csv); Kia UK (Transferability, warranty.csv)
 
 ## Blocked automated checks
 
