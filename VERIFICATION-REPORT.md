@@ -53,13 +53,13 @@ Who runs the brand, not yet confirmed from an official source (56):
 - Genesis (UK): Direct, source: Genesis UK legal information; Companies House
 - GWM (UK): Importer, source: Automotive trade press (am-online)
 - Hyundai (UK): Direct, source: Hyundai newsroom, 2005
-- INEOS (Ireland): Importer, source: CompleteCar.ie: the Grenadier and Quartermaster are imported and distributed by Orangeworks Automotive
-- Jaguar (Ireland): Importer, source: CompleteCar.ie: OHM Group, the Irish importer for Jaguar Land Rover
+- INEOS (Ireland): Importer, source: Fleet.ie and CompleteCar.ie, 2025-2026: Orangeworks Automotive is the importer and distributor of INEOS in Ireland
+- Jaguar (Ireland): Importer, source: The Irish Times, 30 April 2025: OHM Group has been the distributor for Jaguar and Land Rover in Ireland for much of the last two decades
 - Jaguar (UK): Direct, source: Jaguar Land Rover company history
 - Jeep (UK): Direct, source: Stellantis UK Companies House record
 - KGM (SsangYong) (Ireland): Importer, source: Irish press reports and company sites
 - Lamborghini (Ireland): Retailer, source: Charles Hurst: Lamborghini Belfast
-- Land Rover (Ireland): Importer, source: CompleteCar.ie: OHM Group, the Irish importer for Jaguar Land Rover
+- Land Rover (Ireland): Importer, source: The Irish Times, 30 April 2025: OHM Group has been the distributor for Jaguar and Land Rover in Ireland for much of the last two decades
 - Land Rover (UK): Direct, source: Jaguar Land Rover company history
 - Leapmotor (Ireland): Importer, source: The Irish Times, 27 May 2025: Leapmotor joins the Chinese ranks in Ireland, with Gowan Auto as importer
 - Leapmotor (UK): Direct, source: Stellantis UK press information
