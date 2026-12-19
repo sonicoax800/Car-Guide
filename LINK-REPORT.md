@@ -1,11 +1,55 @@
 # Source link check
 
-Checked 2026-12-19: 178 links. Broken: 1. Blocked automated checks (check by hand): 1.
+Checked 2026-12-19: 178 links. Broken: 9. Blocked automated checks (check by hand): 37.
 
 ## Broken links
 
-- https://www.lexus.ie/owners/warranty (404): Lexus Ireland (Warranty, data.csv); Lexus Ireland (Benefit, data.csv); Lexus Ireland (Standard, warranty.csv); Lexus Ireland (Hybrid or PHEV battery, warranty.csv)
+- https://bmw.ie/privacy (unreachable): BMW Ireland (Run by, data.csv); BMW Ireland (Operator, data.csv); MINI Ireland (Run by, data.csv); MINI Ireland (Operator, data.csv)
+- https://www.bmw.ie/en/topics/owners/service-workshop/warranties.html (unreachable): BMW Ireland (Warranty, data.csv); BMW Ireland (Benefit, data.csv); BMW Ireland (Standard, warranty.csv); BMW Ireland (EV battery, warranty.csv); BMW Ireland (Roadside, warranty.csv)
+- https://www.bmw.co.uk/en/topics/owners/service-workshop/warranties.html (unreachable): BMW UK (Warranty, data.csv); BMW UK (Standard, warranty.csv); BMW UK (EV battery, warranty.csv); BMW UK (Hybrid or PHEV battery, warranty.csv)
+- https://www.mini.ie/en_IE/home/services/service-and-repair/warranties.html (unreachable): MINI Ireland (Warranty, data.csv); MINI Ireland (Standard, warranty.csv); MINI Ireland (EV battery, warranty.csv)
+- https://www.mini.co.uk/en/customers/mini-warranties.html (unreachable): MINI UK (Warranty, data.csv); MINI UK (Standard, warranty.csv)
+- https://www.autotrade.ie/index.php/mitsubishi-to-relaunch-in-the-uk/76973 (unreachable): Mitsubishi Ireland (Note, data.csv); Mitsubishi Ireland (Status, data.csv); Mitsubishi UK (Note, data.csv)
+- https://www.rolls-roycemotorcars.com (unreachable): Rolls-Royce UK (Run by, data.csv); Rolls-Royce UK (Operator, data.csv)
+- https://www.rolls-roycemotorcars.com/en-GB/ownership/recalls.html (unreachable): Rolls-Royce UK (Warranty, data.csv); Rolls-Royce UK (Standard, warranty.csv)
+- https://www.rolls-roycemotorcars.com/en-GB/ownership.html (unreachable): Rolls-Royce UK (Benefit, data.csv)
 
 ## Blocked automated checks
 
+- https://www.citroen.ie/about-citroen/news/Gowan-Auto-unveils-New-Citywest-HQ.html (403): Alfa Romeo Ireland (Run by, data.csv); Alfa Romeo Ireland (Operator, data.csv); Citroën Ireland (Run by, data.csv); Citroën Ireland (Operator, data.csv); DS Ireland (Run by, data.csv); DS Ireland (Operator, data.csv); Honda Ireland (Run by, data.csv); Honda Ireland (Operator, data.csv); Jeep Ireland (Run by, data.csv); Jeep Ireland (Operator, data.csv); Opel Ireland (Run by, data.csv); Opel Ireland (Operator, data.csv); Peugeot Ireland (Run by, data.csv); Peugeot Ireland (Operator, data.csv)
+- https://www.alfaromeo.ie/warrranty (403): Alfa Romeo Ireland (Warranty, data.csv); Alfa Romeo Ireland (Standard, warranty.csv); Alfa Romeo Ireland (EV battery, warranty.csv); Alfa Romeo Ireland (Hybrid or PHEV battery, warranty.csv); Alfa Romeo Ireland (Corrosion, warranty.csv); Alfa Romeo Ireland (Paint, warranty.csv)
+- https://www.alfaromeo.co.uk/mopar/warranty (403): Alfa Romeo UK (Warranty, data.csv); Alfa Romeo UK (Standard, warranty.csv)
+- https://www.alfaromeo.co.uk/mopar/alfa-romeo-faq-glossary (403): Alfa Romeo UK (Warranty, data.csv); Alfa Romeo UK (Corrosion, warranty.csv); Alfa Romeo UK (Paint, warranty.csv)
+- https://www.audi.co.uk/en/owners/warranty/ (403): Audi UK (Warranty, data.csv); Audi UK (Standard, warranty.csv); Audi UK (EV battery, warranty.csv); Audi UK (Hybrid or PHEV battery, warranty.csv)
+- https://www.bentleymotors.com/en/pages/privacy-policy.html (403): Bentley UK (Run by, data.csv); Bentley UK (Operator, data.csv)
+- https://www.citroen.ie/maintain/citroen-warranty.html (403): Citroën Ireland (Warranty, data.csv); Citroën Ireland (Benefit, data.csv); Citroën Ireland (Standard, warranty.csv); Citroën Ireland (Roadside, warranty.csv)
+- https://www.citroen.co.uk/tools/contact-us.html (403): Citroën UK (Run by, data.csv); Citroën UK (Operator, data.csv)
+- https://www.citroen.co.uk/owners/citroen-warranty.html (403): Citroën UK (Warranty, data.csv); Citroën UK (Standard, warranty.csv)
+- https://www.citroen.co.uk/owners/citroen-we-care.html (403): Citroën UK (Warranty, data.csv); Citroën UK (Service-activated, warranty.csv)
+- https://www.dsautomobiles.co.uk/legal/terms-and-conditions (403): DS UK (Run by, data.csv); DS UK (Operator, data.csv)
+- https://dsautomobiles.co.uk/ds-services/warranty (403): DS UK (Warranty, data.csv); DS UK (Standard, warranty.csv); DS UK (Corrosion, warranty.csv); DS UK (Paint, warranty.csv)
+- https://dsautomobiles.co.uk/owners/maintain/electric-maintenance.html (403): DS UK (Warranty, data.csv); DS UK (EV battery, warranty.csv)
 - https://www.ferrari.com/en-US/auto/car-part-services-warranty-maintenance (403): Ferrari Ireland (Warranty, data.csv); Ferrari Ireland (Standard, warranty.csv)
+- https://www.fiat.ie/privacy (403): Fiat Ireland (Run by, data.csv); Fiat Ireland (Operator, data.csv)
+- https://www.fiat.ie/owners/warrranty (403): Fiat Ireland (Warranty, data.csv); Fiat Ireland (Standard, warranty.csv); Fiat Ireland (EV battery, warranty.csv); Fiat Ireland (Hybrid or PHEV battery, warranty.csv); Fiat Ireland (Corrosion, warranty.csv); Fiat Ireland (Paint, warranty.csv); Fiat Ireland (Other, warranty.csv)
+- https://www.fiat.co.uk/owners/warranty (403): Fiat UK (Warranty, data.csv); Fiat UK (Standard, warranty.csv)
+- https://www.jeep.co.uk/owner/manufacturer-warranty (403): Jeep UK (Run by, data.csv); Jeep UK (Operator, data.csv); Jeep UK (Warranty, data.csv); Jeep UK (Standard, warranty.csv); Jeep UK (EV battery, warranty.csv); Jeep UK (Hybrid or PHEV battery, warranty.csv)
+- https://www.media.stellantis.com/uk-en/leapmotor/press/leapmotor-lands-in-the-uk-with-value-without-compromise-electric-vehicles (403): Leapmotor UK (Run by, data.csv); Leapmotor UK (Operator, data.csv)
+- https://www.maserati.com/cy/en/dealers/modena-automobile/ownership/service-assistance/extended-warranty (403): Maserati Ireland (Warranty, data.csv); Maserati Ireland (Standard, warranty.csv)
+- https://www.opel.ie/owners/warranty0.html (403): Opel Ireland (Warranty, data.csv); Opel Ireland (Standard, warranty.csv)
+- https://www.peugeot.ie/owners/assistance-warranty/warranty.html (403): Peugeot Ireland (Warranty, data.csv); Peugeot Ireland (Benefit, data.csv); Peugeot Ireland (Standard, warranty.csv); Peugeot Ireland (Transferability, warranty.csv)
+- https://www.peugeot.co.uk/contact-us/ (403): Peugeot UK (Run by, data.csv); Peugeot UK (Operator, data.csv)
+- https://www.peugeot.co.uk/owners/allure-care.html (403): Peugeot UK (Warranty, data.csv); Peugeot UK (Service-activated, warranty.csv); Peugeot UK (Transferability, warranty.csv)
+- https://www.peugeot.co.uk/about-us/peugeot-promise.html (403): Peugeot UK (Warranty, data.csv); Peugeot UK (EV battery, warranty.csv)
+- https://dealer.porsche.com/gb/porschecentreportsmouth/en-GB/Legal-Information/Regulatory (403): Porsche UK (Run by, data.csv); Porsche UK (Operator, data.csv); Porsche Ireland (Run by, data.csv); Porsche Ireland (Operator, data.csv); Porsche Ireland (Note, data.csv)
+- https://www.porsche.com/uk/_ireland_/accessoriesandservice/porscheservice/vehicleinformation/ (403): Porsche UK (Warranty, data.csv); Porsche UK (EV battery, warranty.csv)
+- https://www.porsche.com/australia/accessoriesandservice/porscheservice/vehicleinformation/porsche-warranty-for-new-vehicles/ (403): Porsche UK (Warranty, data.csv); Porsche UK (Hybrid or PHEV battery, warranty.csv)
+- https://www.tesla.com/en_IE/contact (403): Tesla Ireland (Run by, data.csv); Tesla Ireland (Operator, data.csv)
+- https://www.tesla.com/en_EU/support/Vehicle-warranty (403): Tesla Ireland (Warranty, data.csv); Tesla Ireland (Standard, warranty.csv); Tesla Ireland (EV battery, warranty.csv); Tesla Ireland (Corrosion, warranty.csv)
+- https://www.tesla.com/en_GB/contact (403): Tesla UK (Run by, data.csv); Tesla UK (Operator, data.csv)
+- https://www.tesla.com/en_GB/support/vehicle-warranty (403): Tesla UK (Warranty, data.csv); Tesla UK (EV battery, warranty.csv); Tesla UK (Corrosion, warranty.csv)
+- https://www.vauxhall.co.uk/marketing-from-vauxhall.html (403): Vauxhall UK (Run by, data.csv); Vauxhall UK (Operator, data.csv)
+- https://www.vauxhall.co.uk/owners/insurance-and-warranty/warranty.html (403): Vauxhall UK (Warranty, data.csv); Vauxhall UK (Standard, warranty.csv); Vauxhall UK (EV battery, warranty.csv)
+- https://volvocars.com/ie/legal/privacy/privacy-terms-business-information (403): Volvo Ireland (Run by, data.csv); Volvo Ireland (Operator, data.csv)
+- https://www.volvocars.com/ie/l/care-offer/ (403): Volvo Ireland (Warranty, data.csv); Volvo Ireland (Benefit, data.csv); Volvo Ireland (Standard, warranty.csv); Volvo Ireland (EV battery, warranty.csv); Volvo Ireland (Transferability, warranty.csv)
+- https://volvocars.com/uk/l/volvo-warranty/ (403): Volvo UK (Warranty, data.csv); Volvo UK (Standard, warranty.csv); Volvo UK (EV battery, warranty.csv)
