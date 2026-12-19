@@ -23,6 +23,10 @@ const figures = d => {
   for (const m of t.matchAll(/\b(\d)\s*(?:-|\s)?(?:year|yr)/g)) out.add(m[1]);
   return [...out];
 };
+// A figure counts as found if the digits appear (not as part of a longer number),
+// or, for 1 to 12, the number word ("three") appears.
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const found = (f, t) => new RegExp('(?<![\\d.])' + f + '(?![\\d])').test(t) || (+f <= 12 && new RegExp('\\b' + WORDS[+f] + '\\b').test(t));
 async function read(u) {
   try {
     const res = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (Car Brand Guide fact check)' }, signal: AbortSignal.timeout(30000) });
@@ -51,7 +55,7 @@ async function read(u) {
   }
   for (const r of facts) {
     const p = pages[r['Source link']]; if (!p || p.error) continue;
-    const miss = figures(r.Detail).filter(f => !new RegExp('\\b' + f + '\\b').test(p.text));
+    const miss = figures(r.Detail).filter(f => !found(f, p.text));
     if (miss.length) missing.push(`- ${r.Brand} ${r.Country}, ${r.Section}${r.Category ? ' (' + r.Category + ')' : ''}: "${r.Detail}" (figures not found on the page: ${miss.join(', ')}) ${r['Source link']}`);
   }
   const who = u => [...new Set(facts.filter(r => r['Source link'] === u).map(r => r.Brand + ' ' + r.Country + ' ' + r.Section))].join('; ');
