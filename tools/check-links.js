@@ -23,7 +23,7 @@ async function check(u) {
 }
 // Brand websites: also confirm the page really is the brand's site (brand name in the final address or page title).
 const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
-const sites = read('data.csv').filter(r => r.Section === 'Website' && /^https:\/\//.test(r.Detail || ''));
+const sites = read('data.csv').filter(r => ['Website', 'Approved used', 'Offers'].includes(r.Section) && /^https:\/\//.test(r.Detail || ''));
 async function siteCheck(r) {
   try {
     const res = await fetch(r.Detail, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (Car Brand Guide link check)' }, signal: AbortSignal.timeout(20000) });
@@ -44,7 +44,7 @@ async function siteCheck(r) {
   const L = ['# Source link check', '', 'Checked ' + new Date().toISOString().slice(0, 10) + ': ' + urls.length + ' links. Broken: ' + bad.length + '. Blocked automated checks (check by hand): ' + blocked.length + '.', ''];
   const list = (h, us) => { L.push('## ' + h, ''); if (!us.length) L.push('None.', ''); us.forEach(u => { const w = rows.filter(r => r.u === u).map(r => r.b + ' ' + r.c + ' (' + r.s + ', ' + r.f + ')'); L.push('- ' + u + ' (' + st[u] + '): ' + [...new Set(w)].join('; ')) }); L.push('') };
   list('Broken links', bad); list('Blocked automated checks', blocked);
-  L.push('## Brand websites that need a look', '', 'Checked ' + sites.length + ' brand websites.', ''); if (!ws.length) L.push('None.'); L.push(...ws.sort(), '');
+  L.push('## Brand and approved-used websites that need a look', '', 'Checked ' + sites.length + ' brand and approved-used websites.', ''); if (!ws.length) L.push('None.'); L.push(...ws.sort(), '');
   fs.writeFileSync(path.join(dir, 'LINK-REPORT.md'), L.join('\n'));
   console.log(L.slice(0, 3).join('\n'));
   process.exitCode = bad.length ? 1 : 0;
