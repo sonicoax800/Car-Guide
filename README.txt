@@ -64,4 +64,21 @@ Confirmed and reported (from v48)
 - Source links are checked every Monday by GitHub Actions
   (.github/workflows/check-links.yml); results go in LINK-REPORT.md.
   Run it by hand with: node tools/check-links.js
+  The same weekly run also checks that each brand website, approved-used and
+  offers link still loads and really is that brand's site.
+
+Automatic fact checking (from v56)
+- Every Monday the same workflow also runs tools/check-facts.js. For every fact
+  with an official source link it fetches the page and checks that the fact's
+  key figures (for example 150,000 or 12) still appear there. It also records a
+  fingerprint of each page (tools/source-state.json) and lists pages that have
+  changed since the week before. Results go in FACT-CHECK.md:
+    - "Figures not found": re-check these facts first.
+    - "Changed pages": the brand changed its page; the facts may still be right.
+    - "Could not be read": pages built by script or blocking robots; these
+      need a person (or the monthly Claude check) to look.
+- A monthly scheduled Claude task reads FACT-CHECK.md and LINK-REPORT.md,
+  re-checks flagged facts against official pages, updates the data and change
+  log, and publishes. Anything it cannot confirm is left as Reported and listed
+  for a person.
 - Brand pages have a "Report an error" link that opens a GitHub issue.

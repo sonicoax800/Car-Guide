@@ -1,5 +1,6 @@
 # Weekly check that every source link in data.csv and warranty.csv still works.
 # Results are in LINK-REPORT.md (committed back to the repo) and in the run log.
+# It then checks each fact's figures still appear on its official source page (FACT-CHECK.md).
 name: Check source links
 on:
   schedule:
@@ -19,12 +20,17 @@ jobs:
         id: links
         run: node tools/check-links.js
         continue-on-error: true
+      - name: Check facts against their source pages
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null || true
+          node tools/check-facts.js
+        continue-on-error: true
       - name: Save the report
         run: |
           git config user.name "link-check"
           git config user.email "link-check@users.noreply.github.com"
-          git add LINK-REPORT.md
-          git diff --cached --quiet || git commit -m "Weekly source link report"
+          for f in LINK-REPORT.md FACT-CHECK.md tools/source-state.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || git commit -m "Weekly link and fact check report"
           git push
       - name: Fail if links are broken
         if: steps.links.outcome == 'failure'
