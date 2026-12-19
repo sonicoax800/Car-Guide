@@ -27,11 +27,11 @@ Confirmed means an official source (manufacturer, official importer or public bo
 |---|---|---|---|---|
 | Ireland | Run by | 37 | 11 | 0 |
 | Ireland | Operator | 37 | 11 | 0 |
-| Ireland | Warranty | 97 | 33 | 2 |
-| Ireland | Benefit | 15 | 23 | 8 |
+| Ireland | Warranty | 99 | 31 | 2 |
+| Ireland | Benefit | 16 | 22 | 8 |
 | UK | Run by | 50 | 0 | 1 |
 | UK | Operator | 49 | 1 | 1 |
-| UK | Warranty | 122 | 24 | 3 |
+| UK | Warranty | 124 | 22 | 3 |
 | UK | Benefit | 7 | 2 | 0 |
 
 Who runs the brand, not yet confirmed from an official source (12):
