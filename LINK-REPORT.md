@@ -1,6 +1,6 @@
 # Source link check
 
-Checked 2026-12-19: 138 links. Broken: 0. Blocked automated checks (check by hand): 1.
+Checked 2026-12-19: 163 links. Broken: 0. Blocked automated checks (check by hand): 1.
 
 ## Broken links
 
