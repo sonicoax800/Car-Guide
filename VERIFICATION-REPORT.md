@@ -25,21 +25,20 @@ Confirmed means an official source (manufacturer, official importer or public bo
 
 | Country | Section | Confirmed | Reported | Other |
 |---|---|---|---|---|
-| Ireland | Run by | 41 | 7 | 0 |
-| Ireland | Operator | 41 | 7 | 0 |
-| Ireland | Warranty | 100 | 30 | 2 |
-| Ireland | Benefit | 16 | 21 | 8 |
+| Ireland | Run by | 42 | 6 | 0 |
+| Ireland | Operator | 42 | 6 | 0 |
+| Ireland | Warranty | 124 | 7 | 1 |
+| Ireland | Benefit | 30 | 12 | 3 |
 | UK | Run by | 50 | 0 | 1 |
 | UK | Operator | 49 | 1 | 1 |
-| UK | Warranty | 134 | 12 | 3 |
-| UK | Benefit | 8 | 1 | 0 |
+| UK | Warranty | 136 | 10 | 3 |
+| UK | Benefit | 9 | 0 | 0 |
 
-Who runs the brand, not yet confirmed from an official source (8):
+Who runs the brand, not yet confirmed from an official source (7):
 
 - INEOS (Ireland): Importer, source: Fleet.ie and CompleteCar.ie, 2025-2026: Orangeworks Automotive is the importer and distributor of INEOS in Ireland
 - KGM (SsangYong) (Ireland): Importer, source: Irish press reports and company sites
 - Lamborghini (Ireland): Retailer, source: Charles Hurst: Lamborghini Belfast
-- Leapmotor (Ireland): Importer, source: The Irish Times, 27 May 2025: Leapmotor joins the Chinese ranks in Ireland, with Gowan Auto as importer
 - Lepas (UK): Importer, source: UK retailer and press reports, 2026
 - Lotus (Ireland): Retailer, source: Joe Duffy Group: Lotus representation announcement
 - Smart (Ireland): Importer, source: The Irish Times, 11 February 2025: MDL holds the Mercedes-Benz, Smart and BYD franchises
