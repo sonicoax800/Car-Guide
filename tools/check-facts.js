@@ -14,12 +14,18 @@ const facts = data.filter(r => /^https:\/\//.test(r['Source link'] || '') && /^o
 const urls = [...new Set(facts.map(r => r['Source link']))];
 const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : {};
 const today = new Date().toISOString().slice(0, 10);
-const norm = s => (s || '').toLowerCase().replace(/&nbsp;|\u00a0/g, ' ').replace(/(\d)[,.\s](?=\d{3}\b)/g, '$1').replace(/\s+/g, ' ');
+const norm = s => {
+  let t = (s || '').toLowerCase().replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/\s+/g, ' ');
+  for (let i = 0; i < 3; i++) t = t.replace(/(\d)[,.\s'](?=\d{3}(?!\d))/g, '$1');        // 100,000 / 100.000 / 100 000 -> 100000
+  t = t.replace(/(\d+(?:\.\d+)?)\s?million/g, (m, n) => String(Math.round(+n * 1e6)));  // 1 million -> 1000000
+  return t.replace(/\b(\d{1,3})\s?k\b(?! ?w)/g, '$1000');                                // 60k miles -> 60000 (not kW)
+};
 const strip = h => h.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
 // Key figures: numbers of 2+ digits (12, 100,000, 70%), plus single-digit year counts ("5 years").
 const figures = d => {
   const t = norm(d), out = new Set();
-  for (const m of t.matchAll(/\b\d{2,}\b/g)) if (!/^(19|20)\d\d$/.test(m[0])) out.add(m[0]);
+  const dated = t.replace(/\b\d{1,2}(?:st|nd|rd|th)? (?:january|february|march|april|may|june|july|august|september|october|november|december)\b/g, ' ');
+  for (const m of dated.matchAll(/(?<![\d.])\d{2,}(?![\d])/g)) if (!/^(19|20)\d\d$/.test(m[0])) out.add(m[0]);
   for (const m of t.matchAll(/\b(\d)\s*(?:-|\s)?(?:year|yr)/g)) out.add(m[1]);
   return [...out];
 };
