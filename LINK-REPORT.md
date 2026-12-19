@@ -1,11 +1,10 @@
 # Source link check
 
-Checked 2026-12-19: 163 links. Broken: 0. Blocked automated checks (check by hand): 1.
+Checked 2026-12-19: 178 links. Broken: 1. Blocked automated checks (check by hand): 1.
 
 ## Broken links
 
-None.
-
+- https://www.lexus.ie/owners/warranty (404): Lexus Ireland (Warranty, data.csv); Lexus Ireland (Benefit, data.csv); Lexus Ireland (Standard, warranty.csv); Lexus Ireland (Hybrid or PHEV battery, warranty.csv)
 
 ## Blocked automated checks
 
