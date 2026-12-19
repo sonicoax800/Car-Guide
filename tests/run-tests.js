@@ -153,6 +153,27 @@ test('Mitsubishi UK standard warranty stays 5 years / 62,500 miles, from the man
 test('Mitsubishi UK new Outlander 8-year package is not assumed to be service-activated', () => { const m = forBrand('Mitsubishi', 'UK'); assert.ok(m.some(r => r.p === 'Extension (type not stated)' && r.y === 8)); assert.ok(!m.some(r => r.p === 'Service-activated')) });
 test('Mitsubishi UK: under 62,500 miles in year 4 is potentially active; over it, potentially expired', () => { assert.strictEqual(orig(check('Mitsubishi', 'UK', { year: 2023, month: 6, mileage: 50000 })).status, 'Potentially active'); assert.strictEqual(orig(check('Mitsubishi', 'UK', { year: 2023, month: 6, mileage: 70000 })).status, 'Cannot determine') });
 
+console.log('Deal Check (19 December 2026)');
+const DC = require(path.join(dir, 'deal-check.js'));
+const near = (a, b, tol) => Math.abs(a - b) <= (tol || 1);
+test('UK VAT on a margin-scheme margin is 1/6 of the margin', () => { assert.ok(near(DC.vatOnMargin(3495, DC.VAT.uk), 582.5)) });
+test('Ireland VAT on a margin-scheme margin is 23/123 of the margin', () => { assert.ok(near(DC.vatOnMargin(1230, DC.VAT.ie), 230)) });
+test('No VAT when there is no margin', () => { assert.strictEqual(DC.vatOnMargin(-100, 0.2), 0) });
+const ex = DC.calc({ country: 'uk', yours: 7800, trade: 14000, asking: 17495, offer: NaN, prep: 600, warranty: 400, pct: 0.05, floor: 300 });
+test('Worked UK example: lowest likely price about £16,170 and about £1,325 of room', () => { assert.ok(near(ex.lowest, 16170, 2)); assert.ok(near(ex.room, 1325, 2)) });
+test('At the lowest likely price the dealer keeps exactly 5% after VAT and costs', () => { const g = ex.lowest - 14000, net = g - DC.vatOnMargin(g, 0.2) - 1000; assert.ok(near(net, 0.05 * ex.lowest, 0.01)) });
+test('Target is halfway between the lowest likely price and the asking price', () => { assert.ok(near(ex.target, (ex.lowest + 17495) / 2, 0.01)) });
+test('Cheap cars use the minimum margin in money, not 5%', () => { const r = DC.calc({ country: 'uk', yours: 0, trade: 3000, asking: 5000, offer: NaN, prep: 600, warranty: 150, pct: 0.05, floor: 300 }); const g = r.lowest - 3000, net = g - DC.vatOnMargin(g, 0.2) - 750; assert.ok(near(net, 300, 0.01)); assert.ok(r.minMargin >= 300) });
+test('No room when the asking price is below the lowest likely price', () => { const r = DC.calc({ country: 'ie', yours: 5000, trade: 15000, asking: 15500, offer: NaN, prep: 700, warranty: 450, pct: 0.05, floor: 350 }); assert.strictEqual(r.hasRoom, false); assert.strictEqual(r.room, 0); assert.strictEqual(r.target, 15500); assert.strictEqual(r.opening, 15500) });
+test('Part-exchange: a generous offer with a firm price still shows the extra cost to change', () => { const r = DC.calc({ country: 'uk', yours: 7800, trade: 14000, asking: 17495, offer: 8000, prep: 600, warranty: 400, pct: 0.05, floor: 300 }); assert.ok(near(r.dealerChange, 9495, 0.01)); assert.ok(near(r.fairChange, r.target - 7800, 0.01)); assert.ok(r.changeGap > 0) });
+test('Without a dealer offer, your car is taken at its trade-in value', () => { assert.strictEqual(ex.offerGiven, false); assert.strictEqual(ex.offer, 7800) });
+const costs = R.parseCSV(fs.readFileSync(path.join(dir, 'dealer-costs.csv'), 'utf8'));
+test('dealer-costs.csv has a warranty cost for every brand and country in data.csv', () => { const have = new Set(costs.slice(1).map(r => r[0] + '|' + r[1])); const miss = [...new Set(data.map(d => d.Brand + '|' + d.Country))].filter(k => !have.has(k)); assert.deepStrictEqual(miss, []) });
+test('dealer-costs.csv figures are positive and labelled Estimate', () => { costs.slice(1).forEach(r => { assert.ok(+r[3] > 0, r.join(',')); assert.strictEqual(r[4], 'Estimate') }) });
+test('Porsche UK uses the performance estimate of about £1,100', () => { assert.ok(costs.some(r => r[0] === 'Porsche' && r[1] === 'UK' && r[2] === 'Performance' && +r[3] === 1100)) });
+test('The Quick Estimate (depreciation rule of thumb) has been removed', () => { const h = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'); assert.ok(!/Quick Estimate/.test(h)); assert.ok(!/CURVE=/.test(h)) });
+test('The service worker caches the Deal Check files', () => { const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8'); assert.ok(/deal-check\.js/.test(sw) && /dealer-costs\.csv/.test(sw)) });
+
 console.log('Footer wording (correction 7)');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 test('The unavailable-data footer no longer says years are read from the text', () => { assert.ok(!/Years are read from the warranty text/.test(html)); assert.ok(html.includes('Structured warranty figures are unavailable. Descriptive warranty information remains accessible, but numerical calculations are disabled.')) });

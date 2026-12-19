@@ -1,7 +1,7 @@
 <h2>About this app</h2>
 <p>The Car Brand Guide compares car brands in Ireland and the UK. It shows who operates each brand, compares warranties and battery cover, highlights which brands offer service-activated extensions, and helps you see who gives the strongest long-term protection. It also lists government support and has tools to value a car and prepare to negotiate with a dealer.</p>
-<p>The tabs are grouped: <b>Research</b> (Brands, Compare, Ranking), <b>Buying</b> (Value Check, Used Buyer, Warranty Checker) and <b>Information</b> (Insights, Government support).</p>
-<p>The large introduction appears on the Brands page. Other sections use a compact header with the country switch, the section name, Help and the theme button.</p>
+<p>The app has two modes and an information section: <b>New car</b> (Brands, Compare, Ranking), <b>Used car</b> (Deal Check, Price Check, Warranty Checker) and <b>Info</b> (Insights, Government support). The app remembers the section you used last.</p>
+<p>The introduction appears on the Brands page. Other sections use a compact header with the country switch, the section name, Help and the theme button.</p>
 <p>Use the Ireland / United Kingdom switch at the top. Everything in the app follows the country you pick, and the app remembers your choice.</p>
 
 <h2>Brands</h2>
@@ -28,20 +28,25 @@
 <li>On Android, an "Install app" button may appear at the bottom of the page.</li>
 </ul>
 
-<h2>Used Buyer</h2>
-<p>Helps you work out how much room there is to negotiate when buying a used car from a dealer. The figures are negotiation scenarios based on estimated vehicle values and assumed dealer costs. They are not independently verified market valuations.</p>
+<h2>Deal Check</h2>
+<p>Helps you work out how much room there is to negotiate when buying a used car from a dealer, and whether a part-exchange deal is fair. It is a guide built on estimates, not a valuation and not a known dealer profit.</p>
 <ul>
-<li>The recommended source for both trade-in values is a free valuation from a specialist site, such as webuyanycar, Motorway or Autotrader in the UK, or DoneDeal, Carzone or Cartell in Ireland. These are the closest free figures to the trade valuations dealers use. Use the trade-in or part-exchange figure, and try two or three sites. Links are shown on the Used Buyer page.</li>
-<li>Both cars are used at trade-in value, so neither includes a dealer's profit. Choose where each figure came from, and the page shows it in the summary.</li>
-<li>If you can't get a figure from a site, you can use the Value Check tab instead: the rule-of-thumb Quick Estimate, or the median of your Market Comparison. Market asking prices are retail prices, so the median is converted to a trade-in basis at 80%, the same ratio the Quick Estimate uses.</li>
-<li>A label under each figure shows the evidence behind it: <b>Specialist valuation site</b> (recommended), <b>Market comparison available</b> or <b>Additional market evidence</b> (three or four, or five or more comparable asking prices), or <b>Limited evidence</b> (only the rule-of-thumb estimate). A few adverts give a useful range, not statistical certainty.</li>
-<li>Enter the dealer's asking price (the full advertised price) and, if you have one, their offer for your car.</li>
-<li>The page shows the dealer's markup (the asking price minus the trade-in value of the car you want) and how much of it the assumed preparation, warranty and margin could explain. You can change each assumption, and the page explains its effect.</li>
-<li>It then gives three scenarios: a <b>suggested opening offer</b>, an <b>indicative negotiation target</b> and an <b>upper price under these assumptions</b>. None of them is a guaranteed price or a known dealer profit.</li>
+<li><b>Both cars on the same basis.</b> Value your car and the car you want at trade-in value, on the same valuation site, on the same day, with honest mileage and condition. Use the trade-in or part-exchange figure, not a retail, private-sale or asking price. Links to the sites are on the Deal Check page. If the two figures come from different sites, the page warns you.</li>
+<li>Enter the dealer's asking price and, if you have one, their offer for your car. Choose the make and whether the dealer is franchised (approved used) or independent.</li>
+<li><b>Dealer's gross margin</b> = asking price minus the trade-in value of the car you want.</li>
+<li><b>VAT on the margin.</b> Most used cars are sold under the margin scheme, so VAT is due only on the dealer's margin: 1/6 of it in the UK (20% rate) and 23/123 of it in Ireland (23% rate).</li>
+<li><b>Dealer costs.</b> Preparation is estimated at £600 in the UK and €700 in Ireland. The warranty the dealer includes depends on the brand: about £400 / €450 for mainstream brands, £700 / €800 for premium brands and £1,100 / €1,250 for performance and luxury brands, or £150 / €175 for an independent dealer's short warranty. These are estimates, because dealers do not publish their costs. The brand figures are in dealer-costs.csv.</li>
+<li><b>Dealer's minimum margin</b> is 5% of the sale price, with a minimum of £300 / €350 so cheap cars are not shown at an unrealistic price. You can change every assumption for each deal.</li>
+<li><b>Lowest likely price</b> is the price at which the dealer still keeps its minimum margin after VAT and costs. The gap between it and the asking price is the <b>room to negotiate</b>. The page suggests an opening offer (the lowest likely price), a realistic target (halfway to the asking price) and shows the asking price.</li>
+<li><b>Part-exchange check.</b> The fair cost to change is the realistic target price minus your car's trade-in value. The dealer's cost to change is the asking price minus their offer for your car. A generous part-exchange offer with a firm price can still cost you more, so judge the deal on the cost to change.</li>
+<li>Your figures are kept on this device only.</li>
 </ul>
 
+<h2>Price Check</h2>
+<p>Enter three or more similar cars advertised for sale, with their price, year, mileage and fuel type. It shows the lowest, median, mean and highest asking prices, and compares the dealer's asking price from Deal Check with them. Asking prices are compared with asking prices, so it is like for like. Advertised prices are not completed sale prices. The app does not look anything up online: you type the adverts in. Your entries are kept on this device until you remove them or tap Reset.</p>
+
 <h2>Warranty Checker</h2>
-<p>Under Buying, the Used Car Warranty Checker shows what warranty cover may still apply to a used car. Choose the manufacturer and enter the registration year (and month if you know it), mileage, powertrain and whether it has been serviced at authorised dealers.</p>
+<p>Under Used car, the Used Car Warranty Checker shows what warranty cover may still apply to a used car. Choose the manufacturer and enter the registration year (and month if you know it), mileage, powertrain and whether it has been serviced at authorised dealers.</p>
 <ul>
 <li>It gives separate results for the original manufacturer warranty, any service-activated warranty, the EV battery warranty and transferability.</li>
 <li>A positive result is only given when the recorded terms are confirmed. If a figure comes from an older source, an unverified source, sources that disagree, or a record waiting for review, or if the mileage limit has not been established, the result is "cannot determine" and the recorded terms are shown. A blank mileage limit is never treated as unlimited.</li>
@@ -64,18 +69,6 @@
 
 <h2>Support</h2>
 <p>Government schemes and tax rules for each type of car, such as grants for electric cars. These change often, so check the official government website before you buy.</p>
-
-<h2>Value Check (beta)</h2>
-<p>This tool is experimental and separate from the researched brand information. It has two methods.</p>
-<p><b>Quick Estimate</b> is a rule-of-thumb calculation. It is not a live market valuation.</p>
-<ul>
-<li>Enter the year, mileage and the original price when new (or the price of the same car new today). Choose the make and fuel type for a better result.</li>
-<li>If you type a registration, the app works out the year from the plate. In the UK this works for plates from 2001. In Ireland it works from the year digits on the plate. It does not look up the make or model.</li>
-<li>The estimate uses a typical depreciation curve and adjusts for mileage compared with a typical yearly mileage, which you can change. It treats a trade-in offer as roughly 75% to 85% of the retail value.</li>
-<li>It is a rule-of-thumb estimate only. It cannot see condition, trim, options, service history or local demand, so the real price can differ a lot. Use the free valuation tools listed at the top of the Value Check page for a real figure.</li>
-<li>The retail estimate is roughly what a dealer might advertise the car for. The trade-in estimate is roughly what a dealer might pay you. The gap covers the dealer's preparation, warranty, overheads and profit.</li>
-</ul>
-<p><b>Market Comparison</b> lets you enter three or more similar cars advertised for sale, with their price, year, mileage and fuel type. It shows the lowest, median, mean and highest asking prices, and compares them with the Quick Estimate. Advertised prices are not completed sale prices. The app does not look anything up online: you type the adverts in. Your comparables are kept on this device until you remove them or tap Reset.</p>
 
 <h2>What the labels mean</h2>
 <ul>

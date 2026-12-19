@@ -1,7 +1,8 @@
 Car Brand Guide by Mark Robbins
 
-Files: index.html (the app), data.csv (ALL the information shown in the app),
+Files: index.html (the app), data.csv (ALL the brand information shown in the app),
 warranty.csv (structured warranty figures built from data.csv), schemes.csv,
+dealer-costs.csv (Deal Check warranty-cost estimates per brand), deal-check.js (Deal Check maths),
 help.html, sw.js, manifest.webmanifest and the icon PNG files.
 check.html, warranty-rules.js and the tools and tests folders are maintenance tools.
 warranty-checker.js holds the Warranty Checker logic and the warranty.csv validation used by the app.
@@ -41,3 +42,14 @@ Checks and reports
 Status (optional section in data.csv)
 - A row with Section "Status" and Detail "Aftersales only" marks a brand that sells
   no new cars in that country. It is labelled in the app and left out of Help me choose.
+
+Deal Check (Used car > Deal Check)
+- Both cars are valued at trade-in value from the same valuation site. The dealer's
+  gross margin is the asking price minus the trade-in value of the car you want.
+- VAT on the margin (margin scheme): UK 20%, Ireland 23%. Preparation: £600 / €700.
+  Dealer minimum margin: 5% of the price, at least £300 / €350. All are set in
+  deal-check.js (DEFAULTS) and can be changed in the app for each deal.
+- Approved-used warranty cost per brand and country is in dealer-costs.csv
+  (Mainstream £400 / €450, Premium £700 / €800, Performance £1,100 / €1,250).
+  Edit the figure for any brand there. Independent dealers use £150 / €175.
+- Backup of the app before this change: GitHub branch backup-v45-before-deal-check.

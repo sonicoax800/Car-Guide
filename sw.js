@@ -1,5 +1,5 @@
-const CACHE='car-guide-v45';
-const SHELL=['./','index.html','data.csv','schemes.csv','warranty.csv','warranty-checker.js','help.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const CACHE='car-guide-v46';
+const SHELL=['./','index.html','data.csv','schemes.csv','warranty.csv','warranty-checker.js','deal-check.js','dealer-costs.csv','help.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 // Install all files of this version together. If any file fails, the install fails,
 // the half-filled cache is removed and the previous version keeps working.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'reload'}).then(res=>{if(!res.ok)throw new Error(u+' returned '+res.status);return c.put(u,res)})))).then(()=>self.skipWaiting()).catch(err=>caches.delete(CACHE).then(()=>{throw err})))});
