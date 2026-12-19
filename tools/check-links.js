@@ -15,7 +15,7 @@ const urls = [...new Set(rows.map(r => r.u))];
 async function check(u) {
   for (const method of ['HEAD', 'GET']) {
     try {
-      const res = await fetch(u, { method, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36 (Car Brand Guide link check)', 'Accept': 'text/html,application/xhtml+xml,application/pdf,*/*' }, signal: AbortSignal.timeout(20000) });
+      const res = await fetch(u, { method, redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (Car Brand Guide link check)' }, signal: AbortSignal.timeout(20000) });
       if (method === 'HEAD' && res.status >= 400) continue; // some sites answer HEAD wrongly, so try GET
       return res.status;
     } catch (e) { if (method === 'GET') return 'unreachable' }
