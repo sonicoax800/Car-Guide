@@ -23,16 +23,16 @@ Confirmed means an official source (manufacturer, official importer or public bo
 
 | Country | Section | Confirmed | Reported | Other |
 |---|---|---|---|---|
-| Ireland | Run by | 31 | 17 | 0 |
-| Ireland | Operator | 31 | 17 | 0 |
-| Ireland | Warranty | 46 | 84 | 2 |
+| Ireland | Run by | 32 | 16 | 0 |
+| Ireland | Operator | 32 | 16 | 0 |
+| Ireland | Warranty | 57 | 73 | 2 |
 | Ireland | Benefit | 4 | 34 | 8 |
-| UK | Run by | 12 | 36 | 3 |
-| UK | Operator | 13 | 36 | 2 |
-| UK | Warranty | 98 | 47 | 4 |
+| UK | Run by | 13 | 35 | 3 |
+| UK | Operator | 14 | 35 | 2 |
+| UK | Warranty | 99 | 46 | 4 |
 | UK | Benefit | 3 | 6 | 0 |
 
-Who runs the brand, not yet confirmed from an official source (56):
+Who runs the brand, not yet confirmed from an official source (54):
 
 - Abarth (UK): Direct, source: Stellantis UK Companies House record; Stellantis UK brand operations
 - Alfa Romeo (UK): Direct, source: Motorpoint guide to Stellantis; Stellantis &You UK site
@@ -68,13 +68,11 @@ Who runs the brand, not yet confirmed from an official source (56):
 - Lexus (UK): Direct, source: Toyota (GB) PLC company background
 - Lotus (Ireland): Retailer, source: Joe Duffy Group: Lotus representation announcement
 - Maserati (Ireland): Retailer, source: Maserati: Charles Hurst dealership
-- Mercedes-Benz (Ireland): Importer, source: The Irish Times, 10 August 2026: MDL holds the Mercedes-Benz and Xpeng franchises
 - Mercedes-Benz (UK): Direct, source: Mercedes-Benz UK; Companies House: Mercedes-Benz UK Limited
 - MG (UK): Direct, source: MG Motor UK Limited company history
 - MINI (UK): Direct, source: BMW Group company document
 - Mitsubishi (Ireland): Importer, source: AutoTrade.ie: Mitsubishi to relaunch in the UK but not Ireland; Mitsubishi Motors Ireland website
 - Mitsubishi (UK): Importer, source: International Motors website
-- Omoda (UK): Importer, source: Omoda UK warranty policy (published by retailers)
 - Peugeot (UK): Direct, source: Motorpoint guide to Stellantis; Stellantis &You UK site
 - Porsche (UK): Direct, source: Porsche: Porsche Cars Great Britain
 - Renault (UK): Direct, source: Assumed: manufacturer-owned UK arm
