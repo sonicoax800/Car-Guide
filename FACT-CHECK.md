@@ -3,8 +3,8 @@
 Checked 2026-12-19: 556 facts on 208 official pages.
 
 - Facts whose figures were not found on their source page: 30
-- Source pages that changed since the last check: 52
-- Pages that could not be read automatically: 15 (their facts are not checked here)
+- Source pages that changed since the last check: 1
+- Pages that could not be read automatically: 13 (their facts are not checked here)
 
 ## Figures not found on the source page (re-check these)
 
@@ -41,63 +41,10 @@ Checked 2026-12-19: 556 facts on 208 official pages.
 
 ## Source pages that changed since the last check
 
-- https://www.citroen.ie/about-citroen/news/Gowan-Auto-unveils-New-Citywest-HQ.html: Alfa Romeo Ireland Run by; Alfa Romeo Ireland Operator; Alfa Romeo Ireland Note; Citroën Ireland Run by; Citroën Ireland Operator; Citroën Ireland Note; DS Ireland Run by; DS Ireland Operator; DS Ireland Note; Honda Ireland Run by; Honda Ireland Operator; Jeep Ireland Run by; Jeep Ireland Operator; Jeep Ireland Note; Opel Ireland Run by; Opel Ireland Operator; Opel Ireland Note; Peugeot Ireland Run by; Peugeot Ireland Operator
-- https://www.alfaromeo.co.uk/mopar/warranty: Alfa Romeo UK Warranty
-- https://www.alfaromeo.co.uk/mopar/alfa-romeo-faq-glossary: Alfa Romeo UK Warranty
-- https://astonmartin.com/en-gb/dealers/aston-martin-belfast: Aston Martin Ireland Run by; Aston Martin Ireland Operator; Aston Martin Ireland Note
-- https://ec.europa.eu/competition/mergers/cases/decisions/m5219_20080925_20310_en.pdf: Audi Ireland Run by; Audi Ireland Operator; Audi Ireland Note; Cupra Ireland Run by; Cupra Ireland Operator; Cupra Ireland Note; SEAT Ireland Run by; SEAT Ireland Operator; Škoda Ireland Run by; Škoda Ireland Operator; Škoda Ireland Note; Volkswagen Ireland Run by; Volkswagen Ireland Operator; Volkswagen Ireland Note
-- https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:ee404533-0cfe-44dc-b235-cb2bc581b1d2/original/as/AUDI_WARRANTYTERMSANDCONDITIONS_Nov2025.pdf: Audi Ireland Warranty
-- https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:698c9171-a1b0-401a-8c9e-3c396bb5c8c0/original/as/AUDIWARRANTYTERMSANDCONDITIONS.pdf: Audi Ireland Warranty
-- https://www.bydauto.ie/faqs/byd-the-company: BYD Ireland Run by; BYD Ireland Operator; BYD Ireland Note
-- https://www.byd.com/uk/service-maintenance/warranty-policy.html: BYD UK Warranty
-- https://www.changaneurope.com/uk/help-contact/faqs: Changan UK Run by; Changan UK Operator
-- https://www.cherycar.co.uk/warranty: Chery UK Warranty
-- https://www.citroen.ie/maintain/citroen-warranty.html: Citroën Ireland Warranty; Citroën Ireland Benefit
-- https://www.citroen.co.uk/owners/citroen-warranty.html: Citroën UK Warranty
-- https://www.dsautomobiles.co.uk/legal/terms-and-conditions: DS UK Run by; DS UK Operator; DS UK Note
-- https://dsautomobiles.co.uk/ds-services/warranty: DS UK Warranty
-- https://dsautomobiles.co.uk/owners/maintain/electric-maintenance.html: DS UK Warranty
-- https://www.fiat.co.uk/owners/warranty: Fiat UK Warranty
-- https://www.ford.ie/content/dam/guxeu/ie/Documents/Pricelists/Cars/PL-New_Kuga.pdf: Ford Ireland Benefit; Ford Ireland Warranty
-- https://hyundai.ie/privacy: Hyundai Ireland Run by; Hyundai Ireland Operator
-- https://www.hyundai.ie/warranty/: Hyundai Ireland Warranty
-- https://ineosgrenadier.com/en/ie/warranty: INEOS Ireland Warranty
-- https://www.jaguar.ie/ownership/warranty/overview: Jaguar Ireland Warranty; Jaguar Ireland Benefit
-- https://www.jeep.com/ie/after-sales/WARRANTY.html: Jeep Ireland Warranty
-- https://kgm.ie/warranty/: KGM (SsangYong) Ireland Warranty
-- https://www.kgm-motors.co.uk/warranty: KGM (SsangYong) UK Warranty
-- https://www.landrover.ie/ownership/warranties-roadside-assistance/overview: Land Rover Ireland Warranty; Land Rover Ireland Benefit
-- https://www.rangerover.com/en-xi/ownership/warranty.html: Land Rover UK Warranty
-- https://www.leapmotor.net/en-ie/support/maintenance-and-warranty: Leapmotor Ireland Warranty
-- https://www.lexus.ie/owners/warranty: Lexus Ireland Warranty; Lexus Ireland Benefit
-- https://www.lexus.ie/content/dam/lexus/nmsc/ireland/guides/Lexus-RX-PDF-Guide.pdf: Lexus Ireland Warranty
-- https://www.lexus.ie/owners/warranty/lexus-relax: Lexus Ireland Benefit
-- https://lexus.co.uk/owners/warranty/manufacturer-warranty: Lexus UK Warranty; Lexus UK Benefit
-- https://www.lexus.co.uk/owners/warranty: Lexus UK Warranty
-- https://www.mercedes-benz.ie/services/warranty/: Mercedes-Benz Ireland Warranty
-- https://www.mg.ie/faq: MG Ireland Warranty; MG Ireland Benefit
-- https://mg.co.uk/sites/default/files/2024-12/UK_Tax_Strategy_Dec_2024.pdf: MG UK Run by; MG UK Operator; MG UK Note
-- https://mg.co.uk/warranty: MG UK Warranty
-- https://www.nissan.ie/ownership/nissan-services/nissan-warranties.html: Nissan Ireland Warranty; Nissan Ireland Benefit
-- https://omodaauto.co.uk/battery-life: Omoda UK Warranty
-- https://www.opel.ie/owners/warranty0.html: Opel Ireland Warranty
-- https://www.peugeot.ie/owners/assistance-warranty/warranty.html: Peugeot Ireland Warranty; Peugeot Ireland Benefit
-- https://www.peugeot.co.uk/owners/assistance-warranty/warranty.html: Peugeot UK Warranty
-- https://www.polestar.com/dato-assets/95362/1779278361-polestar-modern-slavery-statement-2026-2.pdf: Polestar UK Run by; Polestar UK Operator; Polestar UK Note
-- https://www.renault.ie/warranties.html: Renault Ireland Warranty
-- https://www.subaru.ie/uploads/assets/uploads/subaru-retail-price-list.pdf: Subaru Ireland Warranty
-- https://www.subaru.ie/uploads/assets/uploads/solterra-brochure-march-24-compressed.pdf: Subaru Ireland Benefit
-- https://www.toyota.ie/owners/warranty: Toyota Ireland Warranty; Toyota Ireland Benefit
-- https://toyota.ie/relax: Toyota Ireland Benefit
-- https://toyota.ie/owners/warranty/warranty: Toyota Ireland Warranty
-- https://www.toyota.co.uk/owners/toyota-warranty: Toyota UK Warranty; Toyota UK Benefit
-- https://www.volkswagen.ie/en/owners-and-services/customer-information/warranty.html: Volkswagen Ireland Warranty
-- https://www.volvocars.com/ie/l/care-offer/: Volvo Ireland Warranty; Volvo Ireland Benefit
+- https://www.ccpc.ie/consumers/?p=12552: Mercedes-Benz Ireland Run by; Mercedes-Benz Ireland Operator
 
 ## Pages that could not be read automatically
 
-- https://belfast.ferraridealers.com/en-GB (HTTP 403): Ferrari Ireland Run by; Ferrari Ireland Operator; Ferrari Ireland Note
-- https://www.ferrari.com/en-US/auto/car-part-services-warranty-maintenance (HTTP 403): Ferrari Ireland Warranty
 - https://ford.ie/support/how-tos/warranty/warranties-and-coverage/what-are-the-parameters-of-the-ford-new-vehicle-warranty (page has almost no readable text (built by script)): Ford Ireland Warranty
 - https://www.honda.ie/honda-warranty (HTTP 403): Honda Ireland Warranty
 - https://hyundai.ie/warranty-general/ (page has almost no readable text (built by script)): Hyundai Ireland Warranty

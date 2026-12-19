@@ -540,7 +540,7 @@
   "changed": "2026-12-19"
  },
  "https://www.ccpc.ie/consumers/?p=12552": {
-  "hash": "78c08bc0629b7a07",
+  "hash": "944db68c9e03244d",
   "checked": "2026-12-19",
   "changed": "2026-12-19"
  },
@@ -971,6 +971,11 @@
  },
  "https://xpengcars.co.uk/wp-content/uploads/2025/10/StartingDrivingGuide-OCT20.pdf": {
   "hash": "9ff85f8a405af213",
+  "checked": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "https://www.kia.com/uk/about/7-year-warranty": {
+  "hash": "e56d9c18a38cc7ed",
   "checked": "2026-12-19",
   "changed": "2026-12-19"
  }

@@ -1,15 +1,14 @@
 # Source link check
 
-Checked 2026-12-19: 327 links. Broken: 1. Blocked automated checks (check by hand): 5.
+Checked 2026-12-19: 327 links. Broken: 0. Blocked automated checks (check by hand): 3.
 
 ## Broken links
 
-- https://kia.com/uk/about/7-year-warranty (unreachable): Kia UK (Warranty, data.csv); Kia UK (Transferability, warranty.csv)
+None.
+
 
 ## Blocked automated checks
 
-- https://belfast.ferraridealers.com/en-GB (403): Ferrari Ireland (Run by, data.csv); Ferrari Ireland (Operator, data.csv); Ferrari Ireland (Note, data.csv)
-- https://www.ferrari.com/en-US/auto/car-part-services-warranty-maintenance (403): Ferrari Ireland (Warranty, data.csv); Ferrari Ireland (Standard, warranty.csv)
 - https://www.honda.ie (403): Honda Ireland (Website, data.csv)
 - https://www.honda.ie/honda-warranty (403): Honda Ireland (Warranty, data.csv); Honda Ireland (Standard, warranty.csv); Honda Ireland (Other, warranty.csv)
 - https://www.nissanusedcars.ie/ (403): Nissan Ireland (Approved used, data.csv)
