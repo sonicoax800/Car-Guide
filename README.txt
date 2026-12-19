@@ -53,3 +53,15 @@ Deal Check (Used car > Deal Check)
   (Mainstream £400 / €450, Premium £700 / €800, Performance £1,100 / €1,250).
   Edit the figure for any brand there. Independent dealers use £150 / €175.
 - Backup of the app before this change: GitHub branch backup-v45-before-deal-check.
+
+Confirmed and reported (from v48)
+- A fact counts as Confirmed only when its Source type is "Official or company"
+  (or the warranty.csv Source category is manufacturer or official importer
+  documentation) AND it has a Source link. Other researched facts show as
+  Reported: they are still used in rankings and comparisons, but are not counted
+  as confirmed. To confirm a fact, add the official page in the Source link column.
+- VERIFICATION-REPORT.md section 4 lists what is still only reported.
+- Source links are checked every Monday by GitHub Actions
+  (.github/workflows/check-links.yml); results go in LINK-REPORT.md.
+  Run it by hand with: node tools/check-links.js
+- Brand pages have a "Report an error" link that opens a GitHub issue.

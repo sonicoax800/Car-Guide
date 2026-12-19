@@ -16,5 +16,11 @@ if (un.length) { L.push('| Row | Manufacturer | Country | Section | Detail | Con
 const groups = {}; data.forEach(d => { if (d.Section === 'Run by') groups[d.Brand + '|' + d.Country] = 1 });
 const noStd = Object.keys(groups).filter(k => { const [b, c] = k.split('|'); return data.some(d => d.Brand === b && d.Country === c && d.Section === 'Warranty') && !v.records.some(r => r.brand === b && r.country === c && r.p === 'Standard' && r.y) });
 L.push('', '## 3. Brands with warranty research but no usable standard warranty figure', '', noStd.length ? noStd.map(k => '- ' + k.replace('|', ' (') + ')').join('\n') : 'None.', '');
+const eff = d => W.effectiveConfidence(d.Confidence, d.Source, d['Source type'], /^https:\/\//.test(d['Source link']) ? d['Source link'] : '');
+const facts = data.filter(d => ['Run by', 'Operator', 'Warranty', 'Benefit'].includes(d.Section));
+L.push('## 4. Confirmed or reported (to do: find official, linked sources)', '', 'Confirmed means an official source (manufacturer, official importer or public body) with a link. Reported means a named source without a link, or a press or dealer source.', '', '| Country | Section | Confirmed | Reported | Other |', '|---|---|---|---|---|');
+['Ireland', 'UK'].forEach(c => ['Run by', 'Operator', 'Warranty', 'Benefit'].forEach(sec => { const a = facts.filter(d => d.Country === c && d.Section === sec), ok = a.filter(d => eff(d) === 'Researched').length, rp = a.filter(d => eff(d) === 'Reported').length; L.push('| ' + [c, sec, ok, rp, a.length - ok - rp].join(' | ') + ' |') }));
+const rpRun = facts.filter(d => d.Section === 'Run by' && eff(d) !== 'Researched');
+L.push('', 'Who runs the brand, not yet confirmed from an official source (' + rpRun.length + '):', '', rpRun.map(d => '- ' + d.Brand + ' (' + d.Country + '): ' + d.Detail + ', source: ' + d.Source).join('\n'), '');
 fs.writeFileSync(path.join(dir, 'VERIFICATION-REPORT.md'), L.join('\n'));
 console.log('VERIFICATION-REPORT.md written: ' + v.issues.length + ' warranty issues, ' + un.length + ' unsourced rows, ' + noStd.length + ' brands without a standard figure.');

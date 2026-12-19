@@ -29,10 +29,18 @@
   }
   /* Effective confidence: an imported "Verified"/"Researched" label is not taken
      as proof when no identifiable source is recorded. */
+  /* A researched fact counts as Confirmed only when it comes from an official
+     source (the manufacturer, the official importer or a public body) AND has a
+     link to it. Anything else that is researched is "Reported": usable, but shown
+     as reported rather than confirmed, and not counted as confirmed. */
+  const OFFICIAL = /^(official|manufacturer documentation|government)/i;
   function effectiveConfidence(conf, source, sourceType, link) {
     const f = CMAP[conf] || conf || 'Researched';
-    return f === 'Researched' && unverifiedSource(source, sourceType, link) ? 'Unverified source' : f;
+    if (f !== 'Researched') return f;
+    if (unverifiedSource(source, sourceType, link)) return 'Unverified source';
+    return link && OFFICIAL.test(sourceType || '') ? 'Researched' : 'Reported';
   }
+  const USABLE = s => s === 'Confirmed' || s === 'Reported';
 
   const iso = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : '';
   /* Turn one warranty.csv row (an object keyed by column name) into a record. */
@@ -51,7 +59,7 @@
       txt: g('Original text'), rev, yok: yv !== null && !rev
     };
   }
-  const STATUS = r => !r ? null : r.rev ? 'Needs review' : r.f === 'Researched' ? 'Confirmed'
+  const STATUS = r => !r ? null : r.rev ? 'Needs review' : r.f === 'Researched' ? 'Confirmed' : r.f === 'Reported' ? 'Reported'
     : r.f === 'Not verified' ? 'Not yet verified' : r.f === 'Sources differ' ? 'Sources differ'
     : r.f === 'Unverified source' ? 'Source not independently verified' : 'Older source';
 
@@ -124,7 +132,7 @@
   const restricted = r => r.tr === 'Restricted' || /first owner/i.test(r.cond || '');
   function gate(r, owner) {
     const st = STATUS(r);
-    if (st !== 'Confirmed') return { s: 'unclear', why: 'The recorded terms would keep the car inside this cover, but their status is "' + st.toLowerCase() + '", so cover cannot be confirmed from this information.' };
+    if (!USABLE(st)) return { s: 'unclear', why: 'The recorded terms would keep the car inside this cover, but their status is "' + st.toLowerCase() + '", so cover cannot be confirmed from this information.' };
     if (restricted(r)) {
       if (owner === 'later') return { s: 'notransfer', why: 'This cover is recorded as first owner only, so it does not pass to a later owner, subject to confirmation of the applicable terms.' };
       if (owner !== 'first') return { s: 'unclear', why: 'This cover is recorded as first owner only, and it is not known whether the car is still with its first owner.' };
@@ -151,7 +159,7 @@
     const add = (key, head, status, tone, lines, used) => out.sections.push({ key, head, status, tone, lines: lines.filter(Boolean), recs: (used || []).filter(Boolean) });
     const review = recs.filter(r => r.rev);
     const terms = r => 'Terms: ' + r.y + ' years' + (r.ml === 'Unlimited' ? ', unlimited mileage' : r.ml ? ' / ' + fmtN(r.ml) + ' ' + r.mu : '') + (r.ap ? ' (' + r.ap + ')' : '') + (r.cond ? '. ' + r.cond : '');
-    const stNote = r => STATUS(r) !== 'Confirmed' ? 'Status of these terms: ' + STATUS(r).toLowerCase() + '.' : '';
+    const stNote = r => STATUS(r) === 'Reported' ? 'These terms are reported by a named source but not confirmed from an official one.' : STATUS(r) !== 'Confirmed' ? 'Status of these terms: ' + STATUS(r).toLowerCase() + '.' : '';
 
     // 1. Original manufacturer warranty
     {
@@ -213,7 +221,7 @@
     {
       const tr = recs.filter(r => r.p === 'Transferability' && !r.rev), rs = recs.filter(r => r.tr === 'Restricted' && !r.rev);
       let status, tone = '', lines;
-      const conf = a => a.every(r => STATUS(r) === 'Confirmed');
+      const conf = a => a.every(r => USABLE(STATUS(r)));
       const restr = [...rs, ...tr.filter(r => r.tr !== 'Yes')];
       if (restr.length && conf(restr)) { status = 'Confirmed restrictions'; tone = 'a'; lines = restr.map(r => r.p + ': ' + (r.cond || r.txt)) }
       else if (restr.length) { status = 'Not verified'; lines = ['A restriction is recorded but its source is not confirmed: ' + restr.map(r => r.p + ': ' + (r.cond || r.txt) + ' (' + STATUS(r).toLowerCase() + ')').join('; ')] }
@@ -296,5 +304,5 @@
     return lines.join('\n') + '\n';
   }
 
-  return { CMAP, PROGRAMMES, ESSENTIAL, validateDataset, reportMarkdown, normalize, STATUS, effectiveConfidence, unverifiedSource, evaluate, validate, regRange, timeState, mileState, addYears, toIso, fromIso };
+  return { CMAP, OFFICIAL, USABLE, PROGRAMMES, ESSENTIAL, validateDataset, reportMarkdown, normalize, STATUS, effectiveConfidence, unverifiedSource, evaluate, validate, regRange, timeState, mileState, addYears, toIso, fromIso };
 });

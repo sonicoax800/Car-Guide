@@ -1,4 +1,4 @@
-const CACHE='car-guide-v47';
+const CACHE='car-guide-v48';
 const SHELL=['./','index.html','data.csv','schemes.csv','warranty.csv','warranty-checker.js','deal-check.js','dealer-costs.csv','help.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 // Install all files of this version together. If any file fails, the install fails,
 // the half-filled cache is removed and the previous version keeps working.
