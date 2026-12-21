@@ -1,10 +1,10 @@
 # Fact check
 
-Checked 2026-12-19: 556 facts on 208 official pages.
+Checked 2026-12-21: 556 facts on 208 official pages.
 
 - Facts whose figures were not found on their source page: 30
-- Source pages that changed since the last check: 1
-- Pages that could not be read automatically: 13 (their facts are not checked here)
+- Source pages that changed since the last check: 3
+- Pages that could not be read automatically: 15 (their facts are not checked here)
 
 ## Figures not found on the source page (re-check these)
 
@@ -41,10 +41,14 @@ Checked 2026-12-19: 556 facts on 208 official pages.
 
 ## Source pages that changed since the last check
 
-- https://www.ccpc.ie/consumers/?p=12552: Mercedes-Benz Ireland Run by; Mercedes-Benz Ireland Operator
+- https://lexus.co.uk/privacy-policy: Lexus UK Run by; Lexus UK Operator; Lexus UK Note
+- https://www.nissan.co.uk/owners/car-warranty/nissan-ev-warranty.html: Nissan UK Warranty
+- https://www.nissan.co.uk/owners/car-warranty.html: Nissan UK Warranty
 
 ## Pages that could not be read automatically
 
+- https://belfast.ferraridealers.com/en-GB (HTTP 403): Ferrari Ireland Run by; Ferrari Ireland Operator; Ferrari Ireland Note
+- https://www.ferrari.com/en-US/auto/car-part-services-warranty-maintenance (HTTP 403): Ferrari Ireland Warranty
 - https://ford.ie/support/how-tos/warranty/warranties-and-coverage/what-are-the-parameters-of-the-ford-new-vehicle-warranty (page has almost no readable text (built by script)): Ford Ireland Warranty
 - https://www.honda.ie/honda-warranty (HTTP 403): Honda Ireland Warranty
 - https://hyundai.ie/warranty-general/ (page has almost no readable text (built by script)): Hyundai Ireland Warranty
